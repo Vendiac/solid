@@ -12489,6 +12489,20 @@ class TemplateParser {
                     this.pos += m[0].length;
                     continue;
                 }
+                // Incomplete or malformed closing tag (for example "</", "</h" or "</h2"
+                // while someone is still typing). Report it and always move forward so the
+                // parser never stalls on it.
+                const lc = lineColAt(this.src, closeStart);
+                const partial = /^<\/([a-zA-Z0-9:-]*)/.exec(this.src.slice(closeStart));
+                const partialName = partial ? partial[1] : "";
+                pushDiag(this.diags, "SYNTAX_ERROR", partialName ? `Incomplete closing tag </${partialName}.` : "Incomplete closing tag </.", lc.line, lc.column);
+                let end = closeStart + 2;
+                while (end < this.src.length && this.src[end] !== "<" && this.src[end] !== ">")
+                    end++;
+                if (end < this.src.length && this.src[end] === ">")
+                    end++;
+                this.pos = end;
+                continue;
             }
             // HTML Comment
             if (this.src.startsWith("<!--", this.pos)) {
