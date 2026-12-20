@@ -1,0 +1,147 @@
+<article class="m-product" v-if="product">
+  <div class="m-container">
+    <nav class="m-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/collections/all">Objects</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="m-product__grid">
+      <div class="m-product__gallery">
+        <div class="m-product__main-frame">
+          <img v-if="product.image" class="m-product__main-img" :src="product.image" :alt="product.title" data-gallery-main>
+        </div>
+        <div class="m-product__thumbs" v-if="product.images | length">
+          <button v-for="(src, idx) in product.images" type="button" class="m-thumb" :data-thumb-index="idx" :data-thumb-src="src" aria-label="View product angle">
+            <img :src="src" :alt="product.title" loading="lazy">
+          </button>
+        </div>
+      </div>
+
+      <div class="m-product__info">
+        <div class="m-product__meta-row">
+          <span class="m-eyebrow">{{ product.vendor | default("KŌBŌ STUDIO") | upper }}</span>
+          <span v-if="product.sku" class="m-sku">{{ product.sku }}</span>
+        </div>
+
+        <h1 class="m-product__title">{{ product.title }}</h1>
+
+        <div class="m-product__price-row">
+          <span class="m-product__price" data-product-price-display>{{ product.price | money_with_currency }}</span>
+          <s v-if="product.compare_at_price > product.price" class="m-product__compare">{{ product.compare_at_price | money_with_currency }}</s>
+          <span v-if="product.compare_at_price > product.price" class="m-badge m-badge--save m-badge--inline">SAVE</span>
+        </div>
+
+        <div class="m-product__slot-after-price">
+          <v-slot name="product-after-price" />
+        </div>
+
+        <p v-if="product.description" class="m-product__desc">{{ product.description }}</p>
+
+        <div v-if="product.variants | length" class="m-option-group">
+          <div class="m-option-group__head">
+            <span class="m-option-label">Finish</span>
+            <span class="m-option-selected" data-selected-variant>{{ product.finish | default("Anodized Obsidian") }}</span>
+          </div>
+          <div class="m-pills" role="radiogroup" aria-label="Select finish">
+            <button v-for="(variant, vidx) in product.variants" type="button" class="m-pill" :data-variant-btn="vidx" :data-variant-name="variant.title" :data-variant-price="variant.price">
+              {{ variant.title }}
+            </button>
+          </div>
+        </div>
+
+        <div v-if="product.sizes | length" class="m-option-group">
+          <div class="m-option-group__head">
+            <span class="m-option-label">Edition</span>
+          </div>
+          <div class="m-pills" role="radiogroup" aria-label="Select edition">
+            <button v-for="(sz, sidx) in product.sizes" type="button" class="m-pill" :data-size-btn="sidx" :data-size-name="sz">
+              {{ sz }}
+            </button>
+          </div>
+        </div>
+
+        <div class="m-stock-line">
+          <span v-if="product.in_stock == false" class="m-stock m-stock--out">Currently sold out — next kiln/CNC run ships next month</span>
+          <span v-else-if="product.inventory_quantity < 5" class="m-stock m-stock--low">Low stock — only {{ product.inventory_quantity }} numbered units remaining</span>
+          <span v-else class="m-stock m-stock--in">In stock — dispatches within 24 hours</span>
+        </div>
+
+        <form v-if="product.in_stock != false" class="m-product__form" method="post" action="/cart/add" data-add-to-cart-form :data-product-id="product.id" :data-product-title="product.title" :data-product-price="product.price" :data-product-url="product.url" :data-product-image="product.image">
+          <input type="hidden" name="id" :value="product.id">
+          <div class="m-product__buy-row">
+            <label class="m-sr-only" for="ProductQty">Quantity</label>
+            <input id="ProductQty" class="m-qty-input" type="number" name="quantity" value="1" min="1" max="10">
+            <button class="m-btn m-btn--primary m-btn--full" type="submit">Add to bag</button>
+          </div>
+        </form>
+        <div v-else class="m-product__soldout-box">
+          <button class="m-btn m-btn--outline m-btn--full" type="button" disabled>Sold out</button>
+        </div>
+
+        <div class="m-accordions">
+          <details class="m-accordion" open>
+            <summary class="m-accordion__summary">Specifications &amp; Dimensions</summary>
+            <div class="m-accordion__content">
+              <dl class="m-spec-mini">
+                <div><dt>Material</dt><dd>{{ product.material | default("6061-T6 Anodized Aluminum") }}</dd></div>
+                <div><dt>Dimensions</dt><dd>{{ product.dimensions | default("240 × 120 × 380 mm") }}</dd></div>
+                <div><dt>Origin</dt><dd>{{ product.origin | default("Kyoto / Zurich") }}</dd></div>
+                <div><dt>Released</dt><dd>{{ product.created_at | default("2026-09-15") | date("MMM YYYY") }}</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="m-accordion">
+            <summary class="m-accordion__summary">Care &amp; Longevity</summary>
+            <div class="m-accordion__content">
+              <p>Wipe gently with a dry or slightly damp lint-free microfiber cloth. Avoid abrasive polishes on matte anodized aluminum or raw unlacquered brass.</p>
+            </div>
+          </details>
+          <details class="m-accordion">
+            <summary class="m-accordion__summary">Shipping &amp; 30-Day Returns</summary>
+            <div class="m-accordion__content">
+              <p>Complimentary carbon-neutral express courier on orders over $250. Unopened or studio-tested objects may be returned within 30 days in original molded pulp packaging.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <section class="m-product__reviews">
+      <div class="m-section-head">
+        <div class="m-section-head__left">
+          <p class="m-eyebrow">VERIFIED REVIEWS</p>
+          <h2 class="m-section-title">Client impressions</h2>
+        </div>
+      </div>
+      <v-slot name="app-blocks" />
+    </section>
+
+    <section class="m-product__related" v-if="products | length">
+      <div class="m-section-head">
+        <div class="m-section-head__left">
+          <p class="m-eyebrow">COMPANION OBJECTS</p>
+          <h2 class="m-section-title">Pair with your space</h2>
+        </div>
+        <div class="m-section-head__right">
+          <a class="m-text-link" href="/collections/all">View all objects</a>
+        </div>
+      </div>
+      <div class="m-grid">
+        <div v-for="(item, i) in products" v-if="i < 4" class="m-grid__cell">
+          <v-import name="product-card" :item="item" />
+        </div>
+      </div>
+    </section>
+  </div>
+</article>
+<section v-else class="m-section m-empty-page">
+  <div class="m-container">
+    <p class="m-eyebrow">ARCHIVE</p>
+    <h1 class="m-display-h2">Object not found</h1>
+    <p class="m-section-sub">This numbered edition may have been archived or moved.</p>
+    <a class="m-btn m-btn--primary" href="/collections/all">Browse all objects</a>
+  </div>
+</section>

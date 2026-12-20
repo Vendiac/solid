@@ -1,0 +1,6 @@
+/* Custom CSS for your Vendiac storefront.
+   Changes here apply live across all store pages once saved. */
+
+:root {
+  --vx-custom-radius: 14px;
+}

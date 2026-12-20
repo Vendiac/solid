@@ -1,0 +1,33 @@
+{
+  "name": "@vendiac/cli",
+  "version": "1.0.0",
+  "description": "Vendiac CLI: local development for Vendiac Solid themes (theme init, check, dev, build).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vendiac": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "starter",
+    "mock",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build:solid && tsc -p tsconfig.json && chmod +x dist/cli.js && rm -rf starter && mkdir -p starter dist/mock && cp -R ../../themes/atelier-solid starter/ && cp mock/store.json dist/mock/store.json",
+    "build:solid": "npm --prefix ../.. run build",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@vendiac/solid": "file:../.."
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

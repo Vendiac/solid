@@ -1,0 +1,60 @@
+<solid-schema>
+{
+  "name": "Lookbook editorial split",
+  "category": "Editorial",
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Eyebrow", "default": "MONOGRAPH 04 · FORM & WEIGHT" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Designed by subtraction." },
+    { "id": "body", "type": "richtext", "label": "Editorial story", "default": "We remove every decorative bevel until only mass, proportion, and tactile finish remain. Each lamp housing is milled from a single billet of aerospace aluminum, bead-blasted with fine glass media, and hard-anodized for a matte, fingerprint-resistant surface." },
+    { "id": "image", "type": "image_picker", "label": "Lookbook image" },
+    { "id": "caption", "type": "text", "label": "Image caption", "default": "FIG. 02 — STUDIO STUDY IN KYOTO, NATURAL NORTH LIGHT" },
+    { "id": "cta_label", "type": "text", "label": "CTA label", "default": "Read the material dossier" },
+    { "id": "cta_url", "type": "url", "label": "CTA URL", "default": "/products/kobo-01-monolith-lamp" },
+    { "id": "direction", "type": "select", "label": "Panel order", "default": "image-left", "options": [
+      { "value": "image-left", "label": "Image left, story right" },
+      { "value": "image-right", "label": "Story left, image right" }
+    ] },
+    { "id": "surface_color", "type": "color", "label": "Background", "default": "#FFFFFF" },
+    { "id": "show_specs", "type": "checkbox", "label": "Show specification ledger", "default": true }
+  ],
+  "blocks": []
+}
+</solid-schema>
+<section class="m-lookbook" :data-direction="section.settings.direction">
+  <div class="m-container m-lookbook__grid">
+    <figure class="m-lookbook__media">
+      <div class="m-lookbook__frame">
+        <img v-if="section.settings.image" :src="section.settings.image" :alt="section.settings.heading" loading="lazy">
+        <img v-else-if="product.image" :src="product.image" :alt="section.settings.heading" loading="lazy">
+      </div>
+      <figcaption v-if="section.settings.caption" class="m-caption">{{ section.settings.caption }}</figcaption>
+    </figure>
+
+    <div class="m-lookbook__body">
+      <p v-if="section.settings.eyebrow" class="m-eyebrow">{{ section.settings.eyebrow | upper }}</p>
+      <h2 class="m-display-h2">{{ section.settings.heading }}</h2>
+      <p class="m-lookbook__copy">{{ section.settings.body }}</p>
+
+      <dl v-if="section.settings.show_specs" class="m-spec-ledger">
+        <div class="m-spec-ledger__row">
+          <dt>Alloy</dt>
+          <dd>6061-T6 Architectural Aluminum</dd>
+        </div>
+        <div class="m-spec-ledger__row">
+          <dt>Clay Body</dt>
+          <dd>High-iron Shigaraki Stoneware, 1260°C</dd>
+        </div>
+        <div class="m-spec-ledger__row">
+          <dt>Lighting CRI</dt>
+          <dd>97+ Full-Spectrum Warm 2700K LED</dd>
+        </div>
+        <div class="m-spec-ledger__row">
+          <dt>Packaging</dt>
+          <dd>100% Unbleached Molded Pulp</dd>
+        </div>
+      </dl>
+
+      <a v-if="section.settings.cta_label" class="m-btn m-btn--outline" :href="section.settings.cta_url">{{ section.settings.cta_label }}</a>
+    </div>
+  </div>
+</section>

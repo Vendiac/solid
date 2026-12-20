@@ -1,0 +1,37 @@
+<solid-schema>
+{
+  "name": "Product card",
+  "props": ["item"]
+}
+</solid-schema>
+<article class="m-card" :data-category="item.category | default('all') | lower" :data-price="item.price | default(0)" :data-title="item.title | default('') | lower">
+  <a class="m-card__media" :href="item.url">
+    <img v-if="item.image" class="m-card__img" :src="item.image" :alt="item.title" loading="lazy">
+    <div v-else class="m-card__placeholder" aria-hidden="true"></div>
+    <span v-if="item.in_stock == false" class="m-badge m-badge--soldout">Sold out</span>
+    <span v-else-if="item.compare_at_price > item.price" class="m-badge m-badge--save">Save</span>
+    <span v-else-if="item.badge" class="m-badge m-badge--edition">{{ item.badge | upper }}</span>
+  </a>
+
+  <div class="m-card__body">
+    <div class="m-card__top">
+      <p v-if="item.material" class="m-card__material">{{ item.material }}</p>
+      <h3 class="m-card__title"><a :href="item.url">{{ item.title }}</a></h3>
+    </div>
+
+    <div class="m-card__footer">
+      <div class="m-price-group">
+        <span class="m-price">{{ item.price | money }}</span>
+        <s v-if="item.compare_at_price > item.price" class="m-price-compare">{{ item.compare_at_price | money }}</s>
+      </div>
+      <div v-if="item.swatches | length" class="m-swatches" aria-label="Available finishes">
+        <span v-for="sw in item.swatches" class="m-swatch" :data-finish="sw.name" :title="sw.name"></span>
+      </div>
+    </div>
+
+    <button v-if="item.in_stock != false" class="m-card__quickadd" type="button" data-action="quick-add" :data-product-id="item.id" :data-product-title="item.title" :data-product-price="item.price" :data-product-url="item.url" :data-product-image="item.image">
+      Add to bag
+    </button>
+    <span v-else class="m-card__restock">Waitlist open</span>
+  </div>
+</article>

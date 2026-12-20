@@ -1,0 +1,14 @@
+<section class="atelier-collection">
+  <header class="atelier-section-head">
+    <h1>{{ collection.title | default('All products') }}</h1>
+    <p class="atelier-muted">{{ collection.products | length }} products</p>
+  </header>
+  <v-slot name="collection-before-grid" />
+  <div class="atelier-grid" v-if="collection.products | length">
+    <div v-for="item in collection.products" class="atelier-grid__item">
+      <v-import name="product-card" :item="item" />
+    </div>
+  </div>
+  <p v-else class="atelier-empty">No products in this collection yet.</p>
+  <v-slot name="app-blocks" />
+</section>

@@ -1,0 +1,89 @@
+// Shared page shell for generated Vendiac Solid 1.0 documentation pages.
+export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const PAGES = [
+  ["index.html", "Overview", ""],
+  ["index.html#playground", "Playground", ""],
+  ["reference/index.html", "Reference overview", "reference"],
+  ["reference/directives.html", "Directives and tags", "reference"],
+  ["reference/filters.html", "Filters", "reference"],
+  ["reference/operators.html", "Operators", "reference"],
+  ["reference/objects.html", "Commerce objects", "reference"],
+  ["reference/schema.html", "Schema setting types", "reference"],
+  ["spec.html", "Language specification", "guides"],
+  ["migration-from-liquid.html", "Migrate from Liquid", "guides"],
+  ["benchmark.html", "Render benchmark", "guides"],
+];
+
+/** prefix: "" for docs/, "../" for docs/reference/ */
+export function page({ prefix, current, title, description, h1, lead, toc = "", body }) {
+  const groups = { "": "Basics", reference: "Reference", guides: "Guides" };
+  let nav = "";
+  for (const g of ["", "reference", "guides"]) {
+    nav += '<div class="nav-group"><p class="nav-title">' + groups[g] + '</p><ul class="nav-list">';
+    for (const [href, label, grp] of PAGES) {
+      if (grp !== g) continue;
+      const cur = href === current ? ' aria-current="page"' : "";
+      nav += '<li><a href="' + prefix + href + '"' + cur + ">" + label + "</a></li>";
+    }
+    nav += "</ul></div>";
+  }
+  if (toc) nav += '<div class="nav-group"><p class="nav-title">On this page</p><ul class="nav-list">' + toc + "</ul></div>";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="VENDIAC COMPANY LIMITED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vendiac Solid">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<link rel="icon" type="image/png" sizes="32x32" href="${prefix}favicon-32x32.png">
+<link rel="icon" href="${prefix}favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png">
+<link rel="stylesheet" href="${prefix}assets/docs.css">
+<link rel="stylesheet" href="${prefix}assets/reference.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14"/><path d="M3 10h14"/><path d="M3 14.5h14"/></svg><span>Menu</span></button>
+  <a class="brand brand-top" href="${prefix}index.html"><img class="solid-mark" src="${prefix}assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+</div>
+<aside class="sidebar" id="sidebar" aria-label="Documentation">
+  <a class="brand" href="${prefix}index.html" aria-label="Solid"><img class="solid-mark" src="${prefix}assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+  <nav>
+    ${nav}
+    <div class="nav-ext">
+      <a href="https://github.com/Vendiac/solid">GitHub repository</a>
+      <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://vendiac.github.io/solid/">Vendiac Solid documentation</a>
+      <a href="https://vendiac.dev">Vendiac API documentation</a>
+    </div>
+  </nav>
+</aside>
+<main class="content" id="main">
+<div class="wrap">
+  <p class="eyebrow">Vendiac Solid 1.0</p>
+  <h1>${h1}</h1>
+  <p class="lead">${lead}</p>
+${body}
+  <footer class="site">
+    <span>Vendiac Company Limited</span>
+    <a href="https://github.com/Vendiac/solid">GitHub</a>
+    <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://vendiac.github.io/solid/">vendiac.github.io/solid</a>
+    <a href="mailto:support@vendiac.com">support@vendiac.com</a>
+  </footer>
+</div>
+</main>
+<script src="${prefix}assets/docs.js"></script>
+</body>
+</html>
+`;
+}

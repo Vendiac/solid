@@ -1,0 +1,18 @@
+<section class="atelier-search">
+  <h1>Search</h1>
+  <form class="atelier-search__form" method="get" action="/search" role="search">
+    <label class="atelier-label" for="SearchInput">Search products</label>
+    <input id="SearchInput" class="atelier-input" type="search" name="q" >
+    <button class="atelier-button" type="submit">Search</button>
+  </form>
+  <div v-if="page.search_performed">
+    <p class="atelier-muted">{{ products | length }} results for &ldquo;{{ page.search_terms }}&rdquo;</p>
+    <div class="atelier-grid" v-if="products | length">
+      <div v-for="item in products" class="atelier-grid__item">
+        <v-import name="product-card" :item="item" />
+      </div>
+    </div>
+    <p v-else class="atelier-empty">No products matched your search.</p>
+  </div>
+  <v-slot name="app-blocks" />
+</section>

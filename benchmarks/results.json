@@ -1,0 +1,288 @@
+{
+  "env": {
+    "solid_language_version": "1.0",
+    "node": "v24.24.0",
+    "v8": "13.6.233.17-node.66",
+    "platform": "Linux 6.12.115+ x64",
+    "cpu": "Intel(R) Xeon(R) Processor (8 logical cores)",
+    "memory_gb": 15.6,
+    "iterations": 2000,
+    "warmup": 200,
+    "measured_at": "2026-12-20T02:45:52.529Z"
+  },
+  "results": [
+    {
+      "theme": "atelier-solid",
+      "section": "sections/hero.solid",
+      "sourceBytes": 1947,
+      "coldCompileMs": 0.35959199999999925,
+      "compileAndRender": {
+        "label": "compile (no cache) + render",
+        "bytes": 406,
+        "median": 0.09860050000000342,
+        "p95": 0.18256200000001854,
+        "p99": 0.2536839999999927,
+        "mean": 0.10803828200000005,
+        "min": 0.09542999999999324,
+        "max": 0.4899350000000027,
+        "perSec": 9229.569273169021
+      },
+      "cachedCompileAndRender": {
+        "label": "compile (cached) + render",
+        "bytes": 406,
+        "median": 0.026213500000011436,
+        "p95": 0.028813999999954376,
+        "p99": 0.1069519999999784,
+        "mean": 0.02791614749999934,
+        "min": 0.025530000000003383,
+        "max": 0.14709700000003068,
+        "perSec": 35604.226057853615
+      },
+      "renderOnly": {
+        "label": "render only (precompiled)",
+        "bytes": 406,
+        "median": 0.008340000000032433,
+        "p95": 0.008865000000014334,
+        "p99": 0.027528999999958614,
+        "mean": 0.00920475749999929,
+        "min": 0.008084000000053493,
+        "max": 0.12859199999996918,
+        "perSec": 107343.64150744604
+      }
+    },
+    {
+      "theme": "atelier-solid",
+      "section": "sections/featured-products.solid",
+      "sourceBytes": 1351,
+      "coldCompileMs": 0.16723100000001523,
+      "compileAndRender": {
+        "label": "compile (no cache) + render",
+        "bytes": 1504,
+        "median": 0.17916150000002062,
+        "p95": 0.22471099999995658,
+        "p99": 0.35456200000010085,
+        "mean": 0.18951108499999975,
+        "min": 0.17559400000004644,
+        "max": 0.4449580000000424,
+        "perSec": 5260.644040606837
+      },
+      "cachedCompileAndRender": {
+        "label": "compile (cached) + render",
+        "bytes": 1504,
+        "median": 0.09970399999997426,
+        "p95": 0.11500699999999142,
+        "p99": 0.2195089999999027,
+        "mean": 0.10420444049999918,
+        "min": 0.09840800000006311,
+        "max": 0.2719690000000128,
+        "perSec": 9583.34652041745
+      },
+      "renderOnly": {
+        "label": "render only (precompiled)",
+        "bytes": 1504,
+        "median": 0.08086849999995138,
+        "p95": 0.09198500000002241,
+        "p99": 0.18963200000007419,
+        "mean": 0.08417558000000155,
+        "min": 0.07963799999993171,
+        "max": 0.4691920000000209,
+        "perSec": 11860.205512929519
+      }
+    },
+    {
+      "theme": "atelier-solid",
+      "section": "templates/product.solid",
+      "sourceBytes": 1359,
+      "coldCompileMs": 0.21079699999995682,
+      "compileAndRender": {
+        "label": "compile (no cache) + render",
+        "bytes": 741,
+        "median": 0.1702305000000024,
+        "p95": 0.2136129999998957,
+        "p99": 0.31116099999985636,
+        "mean": 0.1774224035000018,
+        "min": 0.16452499999991232,
+        "max": 0.6347809999999754,
+        "perSec": 5632.561368643019
+      },
+      "cachedCompileAndRender": {
+        "label": "compile (cached) + render",
+        "bytes": 741,
+        "median": 0.03333550000002106,
+        "p95": 0.034231999999974505,
+        "p99": 0.04796799999985524,
+        "mean": 0.0343513874999993,
+        "min": 0.03260199999999713,
+        "max": 0.2062020000000757,
+        "perSec": 29023.635470104167
+      },
+      "renderOnly": {
+        "label": "render only (precompiled)",
+        "bytes": 741,
+        "median": 0.014433999999937441,
+        "p95": 0.015050999999857595,
+        "p99": 0.019574000000147862,
+        "mean": 0.014931309000001647,
+        "min": 0.014024999999946886,
+        "max": 0.13661099999990256,
+        "perSec": 66557.3484404311
+      }
+    },
+    {
+      "theme": "atelier-solid",
+      "section": "templates/collection.solid",
+      "sourceBytes": 597,
+      "coldCompileMs": 0.1260780000000068,
+      "compileAndRender": {
+        "label": "compile (no cache) + render",
+        "bytes": 1457,
+        "median": 0.1491515000000163,
+        "p95": 0.1676390000000083,
+        "p99": 0.30982700000004115,
+        "mean": 0.1542693629999976,
+        "min": 0.1468520000000808,
+        "max": 0.43608100000005834,
+        "perSec": 6475.896575333808
+      },
+      "cachedCompileAndRender": {
+        "label": "compile (cached) + render",
+        "bytes": 1457,
+        "median": 0.09454950000008466,
+        "p95": 0.10995099999990998,
+        "p99": 0.22126799999978175,
+        "mean": 0.09852023399999939,
+        "min": 0.09294600000021092,
+        "max": 0.4083340000001954,
+        "perSec": 10135.622021653793
+      },
+      "renderOnly": {
+        "label": "render only (precompiled)",
+        "bytes": 1457,
+        "median": 0.07705099999975573,
+        "p95": 0.09068700000034369,
+        "p99": 0.19933499999979176,
+        "mean": 0.08081568350000021,
+        "min": 0.07580300000017814,
+        "max": 0.2505630000000565,
+        "perSec": 12352.49629405038
+      }
+    },
+    {
+      "theme": "monolith-solid",
+      "section": "sections/hero-editorial.solid",
+      "sourceBytes": 3551,
+      "coldCompileMs": 0.5046190000002753,
+      "compileAndRender": {
+        "label": "compile (no cache) + render",
+        "bytes": 1479,
+        "median": 0.3093744999998762,
+        "p95": 0.3538140000000567,
+        "p99": 0.5015189999999166,
+        "mean": 0.31929193900000086,
+        "min": 0.30270800000016607,
+        "max": 0.7209149999998772,
+        "perSec": 3130.538705604892
+      },
+      "cachedCompileAndRender": {
+        "label": "compile (cached) + render",
+        "bytes": 1479,
+        "median": 0.09587000000010448,
+        "p95": 0.10710500000004686,
+        "p99": 0.14623200000005454,
+        "mean": 0.09803471099999819,
+        "min": 0.09399100000018734,
+        "max": 0.2740750000002663,
+        "perSec": 10187.601731480712
+      },
+      "renderOnly": {
+        "label": "render only (precompiled)",
+        "bytes": 1479,
+        "median": 0.020889499999839245,
+        "p95": 0.02177399999982299,
+        "p99": 0.03449899999986883,
+        "mean": 0.021797405500003378,
+        "min": 0.020398000000113825,
+        "max": 0.17183899999963614,
+        "perSec": 45625.20549877714
+      }
+    },
+    {
+      "theme": "monolith-solid",
+      "section": "sections/featured-collection.solid",
+      "sourceBytes": 2211,
+      "coldCompileMs": 0.5863589999999022,
+      "compileAndRender": {
+        "label": "compile (no cache) + render",
+        "bytes": 12934,
+        "median": 0.820392499999798,
+        "p95": 1.0564500000000407,
+        "p99": 1.1350090000005366,
+        "mean": 0.843801457999997,
+        "min": 0.7931509999998525,
+        "max": 1.726640999999745,
+        "perSec": 1184.8265173103428
+      },
+      "cachedCompileAndRender": {
+        "label": "compile (cached) + render",
+        "bytes": 12934,
+        "median": 0.42479999999977736,
+        "p95": 0.4577259999996386,
+        "p99": 0.6165419999997539,
+        "mean": 0.43395331800000303,
+        "min": 0.4159570000001622,
+        "max": 0.7314230000001771,
+        "perSec": 2303.5780119300066
+      },
+      "renderOnly": {
+        "label": "render only (precompiled)",
+        "bytes": 12934,
+        "median": 0.35024399999974776,
+        "p95": 0.42194999999992433,
+        "p99": 0.5442080000002534,
+        "mean": 0.3626081634999987,
+        "min": 0.3416059999999561,
+        "max": 0.8499590000001263,
+        "perSec": 2756.647078635471
+      }
+    },
+    {
+      "theme": "monolith-solid",
+      "section": "templates/product.solid",
+      "sourceBytes": 7320,
+      "coldCompileMs": 3.0883100000000923,
+      "compileAndRender": {
+        "label": "compile (no cache) + render",
+        "bytes": 13429,
+        "median": 3.4192204999999376,
+        "p95": 3.778417999999874,
+        "p99": 4.059751000000688,
+        "mean": 3.45921303799999,
+        "min": 3.319843999999648,
+        "max": 5.560319000000163,
+        "perSec": 289.0614791827737
+      },
+      "cachedCompileAndRender": {
+        "label": "compile (cached) + render",
+        "bytes": 13429,
+        "median": 0.37566900000092573,
+        "p95": 0.4086279999992257,
+        "p99": 0.607108000000153,
+        "mean": 0.38473891299998014,
+        "min": 0.36450499999955355,
+        "max": 1.0911040000009962,
+        "perSec": 2598.154233299612
+      },
+      "renderOnly": {
+        "label": "render only (precompiled)",
+        "bytes": 13429,
+        "median": 0.29510750000008557,
+        "p95": 0.3271869999989576,
+        "p99": 0.4889419999999518,
+        "mean": 0.30293541850000294,
+        "min": 0.2884429999994609,
+        "max": 0.554509000001417,
+        "perSec": 3299.467706773275
+      }
+    }
+  ]
+}

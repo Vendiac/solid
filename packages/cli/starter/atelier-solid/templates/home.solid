@@ -1,0 +1,3 @@
+<v-import name="hero" />
+<v-import name="featured-products" />
+<v-slot name="home-after-sections" />

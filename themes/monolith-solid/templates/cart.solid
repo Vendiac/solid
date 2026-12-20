@@ -1,0 +1,75 @@
+<section class="m-section m-cart-page">
+  <div class="m-container">
+    <header class="m-collection__head">
+      <div>
+        <p class="m-eyebrow">ORDER SUMMARY</p>
+        <h1 class="m-display-h1">Shopping Bag</h1>
+      </div>
+      <span class="m-count-pill">{{ cart.item_count | default(0) }} items</span>
+    </header>
+
+    <div v-if="cart.items | length" class="m-cart-layout">
+      <div class="m-cart-main">
+        <div class="m-shipping-bar m-shipping-bar--page" data-threshold="25000">
+          <p class="m-shipping-bar__text" data-shipping-text>Complimentary carbon-neutral express courier unlocked on orders over $250.</p>
+          <div class="m-shipping-bar__track">
+            <div class="m-shipping-bar__fill" data-shipping-fill></div>
+          </div>
+        </div>
+
+        <table class="m-cart-table">
+          <thead>
+            <tr>
+              <th>Object</th>
+              <th>Unit</th>
+              <th>Qty</th>
+              <th class="m-align-right">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item, idx) in cart.items" :data-line-index="idx">
+              <td>
+                <div class="m-cart-item-cell">
+                  <a class="m-cart-thumb" :href="item.url">
+                    <img v-if="item.image" :src="item.image" :alt="item.title">
+                  </a>
+                  <div>
+                    <a class="m-cart-item-title" :href="item.url">{{ item.title }}</a>
+                    <p v-if="item.variant_title" class="m-cart-item-meta">{{ item.variant_title }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="m-num">{{ item.price | money }}</td>
+              <td class="m-num">{{ item.quantity }}</td>
+              <td class="m-num m-align-right">{{ item.line_price | money }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="m-cart-note">
+          <label class="m-option-label" for="OrderNote">Studio &amp; Courier Instructions</label>
+          <textarea id="OrderNote" class="m-textarea" name="note" rows="3" placeholder="Architectural delivery hours, gift inscription, or trade reference number…"></textarea>
+        </div>
+      </div>
+
+      <aside class="m-cart-summary">
+        <h2 class="m-cart-summary__title">Summary</h2>
+        <dl class="m-summary-rows">
+          <div><dt>Items</dt><dd>{{ cart.item_count }}</dd></div>
+          <div><dt>Courier</dt><dd>Complimentary</dd></div>
+          <div class="m-summary-rows__total"><dt>Subtotal</dt><dd>{{ cart.total_price | money_with_currency }}</dd></div>
+        </dl>
+        <p class="m-drawer__note">Taxes and import duties are confirmed prior to payment.</p>
+        <a class="m-btn m-btn--primary m-btn--full" href="/checkout">Proceed to checkout</a>
+        <a class="m-btn m-btn--ghost m-btn--full" href="/collections/all">Continue browsing</a>
+      </aside>
+    </div>
+
+    <div v-else class="m-empty-box">
+      <p class="m-empty">Your shopping bag is currently empty.</p>
+      <a class="m-btn m-btn--primary" href="/collections/all">Explore Edition 04</a>
+    </div>
+
+    <v-slot name="app-blocks" />
+  </div>
+</section>

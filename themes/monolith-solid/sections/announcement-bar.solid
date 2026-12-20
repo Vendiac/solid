@@ -1,0 +1,30 @@
+<solid-schema>
+{
+  "name": "Announcement bar",
+  "category": "Header",
+  "settings": [
+    { "id": "enabled", "type": "checkbox", "label": "Show announcement bar", "default": true },
+    { "id": "message", "type": "text", "label": "Message", "default": "Complimentary carbon-neutral courier on orders over $250" },
+    { "id": "edition_tag", "type": "text", "label": "Edition tag", "default": "Edition 04 — Autumn / Winter" },
+    { "id": "link_label", "type": "text", "label": "Link label", "default": "Explore collection" },
+    { "id": "link_url", "type": "url", "label": "Link URL", "default": "/collections/all" },
+    { "id": "alignment", "type": "select", "label": "Alignment", "default": "between", "options": [
+      { "value": "between", "label": "Split" },
+      { "value": "center", "label": "Centered" }
+    ] },
+    { "id": "bg_color", "type": "color", "label": "Background color", "default": "#111111" },
+    { "id": "text_color", "type": "color", "label": "Text color", "default": "#F8F7F4" }
+  ],
+  "blocks": []
+}
+</solid-schema>
+<div v-if="section.settings.enabled" class="m-announcement" :data-align="section.settings.alignment">
+  <div class="m-container m-announcement__inner">
+    <span v-if="section.settings.edition_tag" class="m-announcement__tag">{{ section.settings.edition_tag | upper }}</span>
+    <p class="m-announcement__msg">
+      <span>{{ section.settings.message }}</span>
+      <a v-if="section.settings.link_label" class="m-announcement__link" :href="section.settings.link_url">{{ section.settings.link_label }}</a>
+    </p>
+    <span class="m-announcement__currency">{{ store.currency | default("USD") | upper }}</span>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<!-- Custom Section: Featured Product Rail (pulls live store products + Add to Cart) -->
+<section class="vx-rail" data-vx-rail>
+  <div class="vx-rail__head">
+    <div>
+      <p class="vx-rail__eyebrow">CURATED SELECTION</p>
+      <h2 class="vx-rail__title">Featured rail</h2>
+    </div>
+    <span class="vx-rail__count" data-vx-rail-count></span>
+  </div>
+  <div class="vx-rail__track" data-vx-rail-track></div>
+</section>
+
+<style>
+.vx-rail{max-width:1280px;margin:40px auto;padding:28px 24px;border-top:1px solid rgba(17,17,17,.08);font-family:inherit}
+.vx-rail__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.vx-rail__eyebrow{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#6b7280}
+.vx-rail__title{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em;color:#111111}
+.vx-rail__count{font-size:13px;color:#6b7280}
+.vx-rail__track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.vx-rail__card{scroll-snap-align:start;background:#ffffff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vx-rail__img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f3f4f6;display:block}
+.vx-rail__body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vx-rail__name{margin:0;font-size:14px;font-weight:500;color:#111111;line-height:1.35}
+.vx-rail__price{margin:0;font-size:13px;color:#4b5563}
+.vx-rail__btn{margin-top:auto;padding:9px 14px;border-radius:9999px;border:0;background:#111111;color:#ffffff;font-size:13px;font-weight:500;cursor:pointer}
+.vx-rail__btn:hover{background:#27272a}
+</style>
+
+<script>
+(function(){
+  function mountRail(store){
+    if(!store || !Array.isArray(store.products)) return;
+    document.querySelectorAll('[data-vx-rail]').forEach(function(root){
+      var track = root.querySelector('[data-vx-rail-track]');
+      var count = root.querySelector('[data-vx-rail-count]');
+      if(!track || track.dataset.mounted) return;
+      track.dataset.mounted = '1';
+      var items = store.products.slice(0, 8);
+      if(count) count.textContent = items.length + (items.length === 1 ? ' item' : ' items');
+      track.innerHTML = '';
+      items.forEach(function(p){
+        var card = document.createElement('article');
+        card.className = 'vx-rail__card';
+        if(p.image){
+          var img = document.createElement('img');
+          img.className = 'vx-rail__img';
+          img.src = p.image;
+          img.alt = p.title || '';
+          img.loading = 'lazy';
+          card.appendChild(img);
+        }
+        var body = document.createElement('div');
+        body.className = 'vx-rail__body';
+        var name = document.createElement('h3');
+        name.className = 'vx-rail__name';
+        name.textContent = p.title || 'Product';
+        var price = document.createElement('p');
+        price.className = 'vx-rail__price';
+        price.textContent = p.price_formatted || '';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vx-rail__btn';
+        btn.textContent = 'Add to cart';
+        btn.addEventListener('click', function(){
+          store.addToCart(p.id, 1);
+          btn.textContent = 'Added';
+          setTimeout(function(){ btn.textContent = 'Add to cart'; }, 1200);
+        });
+        body.appendChild(name);
+        body.appendChild(price);
+        body.appendChild(btn);
+        card.appendChild(body);
+        track.appendChild(card);
+      });
+    });
+  }
+  if(window.VendiacStore) mountRail(window.VendiacStore);
+  window.addEventListener('vendiac:sections-mounted', function(e){ mountRail(e.detail || window.VendiacStore); });
+})();
+</script>

@@ -1,0 +1,13 @@
+<solid-schema>
+{
+  "name": "Editorial studio note",
+  "settings": [
+    { "id": "label", "type": "text", "label": "Label", "default": "ARCHITECTURAL GUARANTEE" },
+    { "id": "body", "type": "text", "label": "Note", "default": "Every KŌBŌ object carries a serial number and lifetime repair eligibility." }
+  ]
+}
+</solid-schema>
+<div class="m-editorial-note">
+  <p class="m-eyebrow">{{ block.settings.label | upper }}</p>
+  <p class="m-editorial-note__body">{{ block.settings.body }}</p>
+</div>

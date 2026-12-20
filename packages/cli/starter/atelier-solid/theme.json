@@ -1,0 +1,8 @@
+{
+  "name": "Atelier",
+  "engine": "vendiac-solid",
+  "solid_version": "1.0",
+  "theme_version": "1.0.0",
+  "description": "Vendiac Solid starter theme: standalone .solid layout, templates, sections, snippets and styles.",
+  "templates": ["home", "product", "collection", "cart", "search"]
+}

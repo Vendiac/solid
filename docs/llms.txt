@@ -1,0 +1,30 @@
+# Vendiac Solid
+
+> Vendiac Solid is an open-source (MIT) storefront template language created by Vendiac. A .solid file is plain HTML plus {{ }} output, filters and attribute directives such as v-if, v-for and v-let. Solid 1.0 implements 189 commerce objects (140 Liquid-compatible + 49 Vendiac-native) and 250 filters (154 Liquid-compatible + 96 Vendiac-native), with compile-time checks.
+
+Solid is standalone and open-source: you can run it without a Vendiac account or store:
+
+1. Browser playground: https://vendiac.github.io/solid/#playground compiles and renders .solid templates in the browser.
+2. Local CLI (Node.js 20+): clone https://github.com/Vendiac/solid, run npm ci && npm run build, then in packages/cli run npm ci && npm run build. Use node dist/cli.js theme init, theme check, theme dev and theme build against local mock store data.
+3. Node.js or browser code: npm install github:Vendiac/solid (@vendiac/solid is not on the npm registry yet), then import { compileSolid, renderSolid } from "@vendiac/solid". In the browser, load https://vendiac.github.io/solid/assets/solid.browser.js, which exposes window.VendiacSolid.
+
+Optional: the Vendiac Code Editor in the store admin and vendiac theme pull / vendiac theme push work with live Vendiac Business stores. Vendiac Business is currently invite-only during private development; none of it is needed to use Solid.
+
+The source passes 586 core and parity tests, plus 16 CLI tests.
+
+## Docs
+
+- [Overview, getting started and playground](https://vendiac.github.io/solid/): https://vendiac.github.io/solid/
+- [Reference overview](https://vendiac.github.io/solid/reference/index.html)
+- [Directives and tags](https://vendiac.github.io/solid/reference/directives.html)
+- [Filters](https://vendiac.github.io/solid/reference/filters.html)
+- [Operators](https://vendiac.github.io/solid/reference/operators.html)
+- [Commerce objects](https://vendiac.github.io/solid/reference/objects.html)
+- [Schema setting types](https://vendiac.github.io/solid/reference/schema.html)
+- [Language specification](https://vendiac.github.io/solid/spec.html)
+- [Migrate from Liquid](https://vendiac.github.io/solid/migration-from-liquid.html)
+- [Render benchmark](https://vendiac.github.io/solid/benchmark.html)
+
+## Source
+
+- [GitHub repository](https://github.com/Vendiac/solid)

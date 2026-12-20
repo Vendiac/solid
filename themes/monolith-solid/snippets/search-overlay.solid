@@ -1,0 +1,33 @@
+<solid-schema>
+{
+  "name": "Instant search overlay",
+  "settings": []
+}
+</solid-schema>
+<div class="m-search-overlay" data-search-overlay :data-catalog="products | json" :data-last-query="page.search_terms | default('') | url_encode" hidden aria-hidden="true">
+  <div class="m-search-overlay__panel">
+    <div class="m-container">
+      <div class="m-search-overlay__bar">
+        <form class="m-search-overlay__form" method="get" action="/search" role="search">
+          <label class="m-sr-only" for="OverlaySearchInput">Search objects</label>
+          <input id="OverlaySearchInput" class="m-search-overlay__input" type="search" name="q" placeholder="Search objects, materials, finishes…" autocomplete="off" data-live-search-input>
+          <button class="m-btn m-btn--primary" type="submit">Search</button>
+        </form>
+        <button class="m-icon-btn" type="button" data-action="close-search" aria-label="Close search">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="4" y1="4" x2="16" y2="16" />
+            <line x1="16" y1="4" x2="4" y2="16" />
+          </svg>
+        </button>
+      </div>
+      <div class="m-search-overlay__suggestions">
+        <span class="m-eyebrow">QUICK FILTERS</span>
+        <a class="m-chip" href="/search?q=Aluminum">Aluminum</a>
+        <a class="m-chip" href="/search?q=Porcelain">Porcelain</a>
+        <a class="m-chip" href="/search?q=Brass">Brass</a>
+        <a class="m-chip" href="/search?q=Lamp">Lighting</a>
+      </div>
+      <div class="m-search-overlay__results" data-live-search-results></div>
+    </div>
+  </div>
+</div>

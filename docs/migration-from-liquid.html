@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrate from Liquid | Vendiac Solid 1.0</title>
+<meta name="description" content="Vendiac Solid migration guide from Liquid: side-by-side mapping of tags, filters, objects, schema, assets and CLI commands, plus a Product Rail section written in both languages.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="VENDIAC COMPANY LIMITED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vendiac Solid">
+<meta property="og:title" content="Migrate from Liquid | Vendiac Solid 1.0">
+<meta property="og:description" content="Vendiac Solid migration guide from Liquid: side-by-side mapping of tags, filters, objects, schema, assets and CLI commands, plus a Product Rail section written in both languages.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/reference.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14"/><path d="M3 10h14"/><path d="M3 14.5h14"/></svg><span>Menu</span></button>
+  <a class="brand brand-top" href="index.html"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+</div>
+<aside class="sidebar" id="sidebar" aria-label="Documentation">
+  <a class="brand" href="index.html" aria-label="Solid"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+  <nav>
+    <div class="nav-group"><p class="nav-title">Basics</p><ul class="nav-list"><li><a href="index.html">Overview</a></li><li><a href="index.html#playground">Playground</a></li></ul></div><div class="nav-group"><p class="nav-title">Reference</p><ul class="nav-list"><li><a href="reference/index.html">Reference overview</a></li><li><a href="reference/directives.html">Directives and tags</a></li><li><a href="reference/filters.html">Filters</a></li><li><a href="reference/operators.html">Operators</a></li><li><a href="reference/objects.html">Commerce objects</a></li><li><a href="reference/schema.html">Schema setting types</a></li></ul></div><div class="nav-group"><p class="nav-title">Guides</p><ul class="nav-list"><li><a href="spec.html">Language specification</a></li><li><a href="migration-from-liquid.html" aria-current="page">Migrate from Liquid</a></li><li><a href="benchmark.html">Render benchmark</a></li></ul></div><div class="nav-group"><p class="nav-title">On this page</p><ul class="nav-list"><li><a href="#tags-and-directives">Tags and directives</a></li><li><a href="#filters">Filters</a></li><li><a href="#operators">Operators</a></li><li><a href="#objects">Objects</a></li><li><a href="#theme-structure">Theme structure</a></li><li><a href="#schema">Schema</a></li><li><a href="#section-rendering-and-css">Section rendering and CSS</a></li><li><a href="#cli">CLI</a></li><li><a href="#behaviour-differences-to-watch-for">Behaviour differences to watch for</a></li><li><a href="#example-product-rail">Example: Product Rail</a></li></ul></div>
+    <div class="nav-ext">
+      <a href="https://github.com/Vendiac/solid">GitHub repository</a>
+      <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://vendiac.github.io/solid/">Vendiac Solid documentation</a>
+      <a href="https://vendiac.dev">Vendiac API documentation</a>
+    </div>
+  </nav>
+</aside>
+<main class="content" id="main">
+<div class="wrap">
+  <p class="eyebrow">Vendiac Solid 1.0</p>
+  <h1>Migrate from Liquid</h1>
+  <p class="lead">Side-by-side mapping from Liquid to Vendiac Solid, and a complete Product Rail section in both languages.</p>
+<p>Solid is an open-source template language created by Vendiac for storefront themes. If you know Liquid, most Vendiac Solid concepts are familiar: output with <code>{{ }}</code>, filters with <code>|</code>, sections with schemas, blocks, snippets, locales and JSON templates. The main differences are that logic is written as HTML attributes instead of <code>{% %}</code> tags, output is escaped automatically, expressions support parentheses, ternary and null coalescing, and files are checked at compile time.</p>
+<p>The Vendiac Solid examples in this guide were compiled and rendered with <code>@vendiac/solid</code>. The Liquid examples follow standard Liquid syntax.</p>
+<h2 id="tags-and-directives">Tags and directives</h2>
+<div class="table-wrap"><table><thead><tr><th>Liquid</th><th>Vendiac Solid</th><th>Notes</th></tr></thead><tbody><tr><td data-label="Liquid"><code>{{ product.title }}</code></td><td data-label="Vendiac Solid"><code>{{ product.title }}</code></td><td data-label="Notes">Solid escapes output automatically.</td></tr><tr><td data-label="Liquid"><code>href=&quot;{{ product.url }}&quot;</code></td><td data-label="Vendiac Solid"><code>:href=&quot;product.url&quot;</code></td><td data-label="Notes"><code>{{ }}</code> inside an attribute value is literal text in Solid; use the <code>:</code> dynamic attribute.</td></tr><tr><td data-label="Liquid"><code>{% if x %}…{% elsif y %}…{% else %}…{% endif %}</code></td><td data-label="Vendiac Solid"><code>&lt;p v-if=&quot;x&quot;&gt;…&lt;/p&gt;</code> <code>&lt;p v-else-if=&quot;y&quot;&gt;…&lt;/p&gt;</code> <code>&lt;p v-else&gt;…&lt;/p&gt;</code></td><td data-label="Notes">Branches are sibling elements.</td></tr><tr><td data-label="Liquid"><code>{% unless x %}</code></td><td data-label="Vendiac Solid"><code>v-if=&quot;!x&quot;</code> or <code>v-if=&quot;x == false&quot;</code></td><td data-label="Notes">No <code>unless</code> directive.</td></tr><tr><td data-label="Liquid"><code>{% for item in list %}…{% endfor %}</code></td><td data-label="Vendiac Solid"><code>&lt;li v-for=&quot;item in list&quot;&gt;…&lt;/li&gt;</code></td><td data-label="Notes">Only arrays iterate.</td></tr><tr><td data-label="Liquid"><code>{% for item in list %}{{ forloop.index0 }}</code></td><td data-label="Vendiac Solid"><code>&lt;li v-for=&quot;(item, i) in list&quot;&gt;{{ i }}</code></td><td data-label="Notes">The index is zero-based. Solid also supports the <code>forloop</code> object inside <code>v-for</code> (<code>forloop.index</code>, <code>forloop.index0</code>, <code>forloop.first</code>, <code>forloop.last</code>, <code>forloop.length</code>, <code>forloop.rindex</code>).</td></tr><tr><td data-label="Liquid"><code>{% for i in (1..3) %}</code></td><td data-label="Vendiac Solid">not available</td><td data-label="Notes">Loop over an array from data.</td></tr><tr><td data-label="Liquid"><code>{% break %}</code>, <code>{% continue %}</code></td><td data-label="Vendiac Solid">not available</td><td data-label="Notes">Filter the list first with <code>where</code> or <code>reject</code>.</td></tr><tr><td data-label="Liquid"><code>{% assign x = y %}</code></td><td data-label="Vendiac Solid"><code>v-let=&quot;x = y&quot;</code></td><td data-label="Notes">Scoped to the element and its descendants.</td></tr><tr><td data-label="Liquid"><code>{% capture x %}…{% endcapture %}</code></td><td data-label="Vendiac Solid">not available</td><td data-label="Notes">Build strings with <code>+</code> and filters.</td></tr><tr><td data-label="Liquid"><code>{% case x %}{% when a %}…{% endcase %}</code></td><td data-label="Vendiac Solid"><code>&lt;div v-switch=&quot;x&quot;&gt;&lt;p v-case=&quot;a&quot;&gt;…&lt;/p&gt;&lt;p v-default&gt;…&lt;/p&gt;&lt;/div&gt;</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>{% render 'card', item: product %}</code></td><td data-label="Vendiac Solid"><code>&lt;v-import name=&quot;card&quot; :item=&quot;product&quot; /&gt;</code></td><td data-label="Notes">Looks up <code>snippets/card.solid</code>, <code>components/card.solid</code> or <code>sections/card.solid</code>.</td></tr><tr><td data-label="Liquid"><code>{% include 'card' %}</code></td><td data-label="Vendiac Solid"><code>&lt;v-import name=&quot;card&quot; /&gt;</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>{% section 'hero' %}</code></td><td data-label="Vendiac Solid"><code>&lt;v-import name=&quot;hero&quot; /&gt;</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>{% sections 'group' %}</code></td><td data-label="Vendiac Solid">JSON templates (<code>templates/*.json</code>)</td><td data-label="Notes">Section order is defined in the JSON template.</td></tr><tr><td data-label="Liquid"><code>{% comment %}…{% endcomment %}</code></td><td data-label="Vendiac Solid"><code>&lt;!-- … --&gt;</code></td><td data-label="Notes">HTML comments are removed from the output.</td></tr><tr><td data-label="Liquid"><code>{% raw %}…{% endraw %}</code></td><td data-label="Vendiac Solid">not available</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>{% paginate list by 12 %}…{% endpaginate %}</code></td><td data-label="Vendiac Solid"><code>&lt;div v-paginate=&quot;list by 12&quot;&gt;…&lt;/div&gt;</code></td><td data-label="Notes">Defines <code>paginate</code> inside the element.</td></tr><tr><td data-label="Liquid"><code>{% form 'product', product %}</code></td><td data-label="Vendiac Solid"><code>&lt;div v-form=&quot;'product'&quot;&gt;…&lt;/div&gt;</code></td><td data-label="Notes">Defines <code>form</code> inside the element.</td></tr><tr><td data-label="Liquid"><code>{% liquid … %}</code></td><td data-label="Vendiac Solid">not needed</td><td data-label="Notes">Logic lives on elements.</td></tr><tr><td data-label="Liquid"><code>{% style %}</code> / <code>{% stylesheet %}</code></td><td data-label="Vendiac Solid"><code>&lt;style&gt;…&lt;/style&gt;</code></td><td data-label="Notes">Scoped automatically inside sections.</td></tr><tr><td data-label="Liquid"><code>{% javascript %}</code></td><td data-label="Vendiac Solid"><code>scripts/*.js</code></td><td data-label="Notes"><code>&lt;script&gt;</code> tags are rejected in <code>.solid</code> files.</td></tr><tr><td data-label="Liquid"><code>{% schema %}…{% endschema %}</code></td><td data-label="Vendiac Solid"><code>&lt;solid-schema&gt;…&lt;/solid-schema&gt;</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>{% for block in section.blocks %}{% render block %}</code></td><td data-label="Vendiac Solid"><code>&lt;v-for&gt;</code> over <code>section.blocks</code>, or <code>&lt;v-slot&gt;</code> for app blocks</td><td data-label="Notes">App blocks are inserted at <code>&lt;v-slot name=&quot;app-blocks&quot; /&gt;</code>.</td></tr><tr><td data-label="Liquid"><code>{%- … -%}</code> whitespace trimming</td><td data-label="Vendiac Solid">not needed</td><td data-label="Notes">Directives are attributes and add no lines. See <a href="spec.html#6-whitespace">whitespace</a>.</td></tr></tbody></table></div>
+<h2 id="filters">Filters</h2>
+<div class="table-wrap"><table><thead><tr><th>Liquid</th><th>Vendiac Solid</th><th>Notes</th></tr></thead><tbody><tr><td data-label="Liquid"><code>upcase</code></td><td data-label="Vendiac Solid"><code>upper</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>downcase</code></td><td data-label="Vendiac Solid"><code>lower</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>capitalize</code></td><td data-label="Vendiac Solid"><code>capitalize</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>strip</code>, <code>lstrip</code>, <code>rstrip</code></td><td data-label="Vendiac Solid"><code>strip</code> (or <code>trim</code>), <code>lstrip</code>, <code>rstrip</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>append</code>, <code>prepend</code></td><td data-label="Vendiac Solid"><code>append</code>, <code>prepend</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>replace</code>, <code>replace_first</code>, <code>remove</code>, <code>remove_first</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>split</code>, <code>slice</code></td><td data-label="Vendiac Solid"><code>split</code>, <code>slice</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>truncate</code>, <code>truncatewords</code></td><td data-label="Vendiac Solid"><code>truncate</code>, <code>truncatewords</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>strip_html</code>, <code>newline_to_br</code>, <code>escape</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>handle</code>, <code>handleize</code></td><td data-label="Vendiac Solid"><code>handleize</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>url_encode</code>, <code>url_decode</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>size</code></td><td data-label="Vendiac Solid"><code>size</code> or <code>length</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>first</code>, <code>last</code>, <code>join</code>, <code>reverse</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>sort</code>, <code>sort_natural</code></td><td data-label="Vendiac Solid"><code>sort</code>, <code>sort_natural</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>where</code>, <code>map</code>, <code>uniq</code>, <code>compact</code>, <code>concat</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>plus</code>, <code>minus</code>, <code>times</code>, <code>divided_by</code>, <code>modulo</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"><code>divided_by</code> keeps decimals in Solid.</td></tr><tr><td data-label="Liquid"><code>round</code>, <code>ceil</code>, <code>floor</code>, <code>abs</code>, <code>at_least</code>, <code>at_most</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>money</code>, <code>money_with_currency</code>, <code>money_without_trailing_zeros</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes">Integer inputs are minor units (cents).</td></tr><tr><td data-label="Liquid"><code>date: '%B %d, %Y'</code></td><td data-label="Vendiac Solid"><code>date: '%B %d, %Y'</code> or <code>date('MMMM DD, YYYY')</code></td><td data-label="Notes">Solid supports both strftime (<code>%B %d, %Y</code>, <code>%Y-%m-%d</code>) and token (<code>MMMM DD, YYYY</code>, <code>DD/MM/YYYY</code>) formats in UTC.</td></tr><tr><td data-label="Liquid"><code>default</code></td><td data-label="Vendiac Solid"><code>default</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>t</code></td><td data-label="Vendiac Solid"><code>t</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>json</code></td><td data-label="Vendiac Solid"><code>json</code></td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>image_url</code>, <code>image_tag</code></td><td data-label="Vendiac Solid"><code>image_url</code>, <code>image_tag</code></td><td data-label="Notes"><code>image_tag</code> builds <code>srcset</code> itself.</td></tr><tr><td data-label="Liquid"><code>asset_url</code>, <code>stylesheet_tag</code>, <code>script_tag</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>metafield_tag</code>, <code>metafield_text</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes"></td></tr><tr><td data-label="Liquid"><code>escape_once</code>, <code>strip_newlines</code>, <code>camelize</code>, <code>sum</code></td><td data-label="Vendiac Solid">same names</td><td data-label="Notes">All four are implemented. Output is escaped automatically, so <code>escape_once</code> is usually not needed.</td></tr></tbody></table></div>
+<p>Liquid filter arguments use a colon (<code>truncate: 12</code>); Solid accepts both the colon form (<code>truncate: 12</code>) and parentheses (<code>truncate(12)</code>).</p>
+<h2 id="operators">Operators</h2>
+<div class="table-wrap"><table><thead><tr><th>Liquid</th><th>Vendiac Solid</th></tr></thead><tbody><tr><td data-label="Liquid"><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td data-label="Vendiac Solid">same</td></tr><tr><td data-label="Liquid"><code>and</code></td><td data-label="Vendiac Solid"><code>&amp;&amp;</code></td></tr><tr><td data-label="Liquid"><code>or</code></td><td data-label="Vendiac Solid"><code>||</code></td></tr><tr><td data-label="Liquid"><code>contains</code></td><td data-label="Vendiac Solid"><code>in</code> (operands reversed: <code>'sale' in product.tags</code>)</td></tr><tr><td data-label="Liquid">no grouping</td><td data-label="Vendiac Solid"><code>( )</code></td></tr><tr><td data-label="Liquid">no ternary</td><td data-label="Vendiac Solid"><code>cond ? a : b</code></td></tr><tr><td data-label="Liquid">no null coalescing</td><td data-label="Vendiac Solid"><code>a ?? b</code></td></tr><tr><td data-label="Liquid">no arithmetic in output</td><td data-label="Vendiac Solid"><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td></tr><tr><td data-label="Liquid">no logical not</td><td data-label="Vendiac Solid"><code>!</code></td></tr></tbody></table></div>
+<h2 id="objects">Objects</h2>
+<div class="table-wrap"><table><thead><tr><th>Liquid</th><th>Vendiac Solid</th></tr></thead><tbody><tr><td data-label="Liquid"><code>shop</code></td><td data-label="Vendiac Solid"><code>shop</code> (and <code>store</code>)</td></tr><tr><td data-label="Liquid"><code>settings</code></td><td data-label="Vendiac Solid"><code>settings</code></td></tr><tr><td data-label="Liquid"><code>product</code>, <code>collection</code>, <code>collections</code></td><td data-label="Vendiac Solid">same, plus <code>products</code> and <code>all_products</code></td></tr><tr><td data-label="Liquid"><code>cart</code>, <code>customer</code></td><td data-label="Vendiac Solid">same</td></tr><tr><td data-label="Liquid"><code>pages</code>, <code>blogs</code>, <code>articles</code>, <code>blog</code>, <code>article</code></td><td data-label="Vendiac Solid">same</td></tr><tr><td data-label="Liquid"><code>linklists</code></td><td data-label="Vendiac Solid"><code>linklists</code></td></tr><tr><td data-label="Liquid"><code>request</code>, <code>routes</code>, <code>template</code></td><td data-label="Vendiac Solid">same</td></tr><tr><td data-label="Liquid"><code>localization</code></td><td data-label="Vendiac Solid"><code>localization</code>, <code>markets</code></td></tr><tr><td data-label="Liquid"><code>recommendations</code></td><td data-label="Vendiac Solid"><code>recommendations</code></td></tr><tr><td data-label="Liquid"><code>search</code></td><td data-label="Vendiac Solid"><code>search</code></td></tr><tr><td data-label="Liquid"><code>section</code>, <code>block</code></td><td data-label="Vendiac Solid">same</td></tr><tr><td data-label="Liquid"><code>paginate</code>, <code>form</code></td><td data-label="Vendiac Solid">same, defined by <code>v-paginate</code> and <code>v-form</code></td></tr><tr><td data-label="Liquid"><code>theme</code></td><td data-label="Vendiac Solid"><code>theme</code></td></tr><tr><td data-label="Liquid">metafields on objects</td><td data-label="Vendiac Solid"><code>product.metafields</code>, <code>shop.metafields</code>, <code>metafields</code></td></tr><tr><td data-label="Liquid"><code>metaobjects</code></td><td data-label="Vendiac Solid"><code>metaobjects</code>, <code>shop.metaobjects</code></td></tr><tr><td data-label="Liquid"><code>content_for_header</code>, <code>content_for_layout</code></td><td data-label="Vendiac Solid"><code>&lt;v-slot name=&quot;head&quot; /&gt;</code>, <code>&lt;v-slot name=&quot;content&quot; /&gt;</code> in the layout</td></tr><tr><td data-label="Liquid"><code>canonical_url</code>, <code>powered_by_link</code></td><td data-label="Vendiac Solid">same names</td><td data-label=""><code>powered_by_link</code> returns trusted HTML and is written unescaped.</td></tr></tbody></table></div>
+<p>All 189 objects (140 Liquid-compatible + 49 Vendiac-native) are listed in the <a href="reference/objects.html">objects reference</a>, and all 250 filters (154 Liquid-compatible + 96 Vendiac-native) in the <a href="reference/filters.html">filter reference</a>. Every Liquid filter and object named in this guide was checked against those registries.</p>
+<h2 id="theme-structure">Theme structure</h2>
+<div class="table-wrap"><table><thead><tr><th>Liquid theme</th><th>Vendiac Solid</th></tr></thead><tbody><tr><td data-label="Liquid theme"><code>layout/theme.liquid</code></td><td data-label="Vendiac Solid"><code>layout/theme.solid</code></td></tr><tr><td data-label="Liquid theme"><code>templates/*.json</code>, <code>templates/*.liquid</code></td><td data-label="Vendiac Solid"><code>templates/*.json</code>, <code>templates/*.solid</code></td></tr><tr><td data-label="Liquid theme"><code>sections/*.liquid</code></td><td data-label="Vendiac Solid"><code>sections/*.solid</code></td></tr><tr><td data-label="Liquid theme"><code>snippets/*.liquid</code></td><td data-label="Vendiac Solid"><code>snippets/*.solid</code></td></tr><tr><td data-label="Liquid theme"><code>blocks/*.liquid</code></td><td data-label="Vendiac Solid"><code>blocks/*.solid</code></td></tr><tr><td data-label="Liquid theme"><code>assets/*</code></td><td data-label="Vendiac Solid"><code>assets/**</code>, <code>styles/*.css</code>, <code>scripts/*.js</code></td></tr><tr><td data-label="Liquid theme"><code>config/settings_schema.json</code>, <code>config/settings_data.json</code></td><td data-label="Vendiac Solid">theme settings exposed as <code>settings</code></td></tr><tr><td data-label="Liquid theme"><code>locales/*.json</code></td><td data-label="Vendiac Solid"><code>locales/*.json</code></td></tr></tbody></table></div>
+<h2 id="schema">Schema</h2>
+<div class="table-wrap"><table><thead><tr><th>Liquid</th><th>Vendiac Solid</th></tr></thead><tbody><tr><td data-label="Liquid"><code>{% schema %} { &quot;name&quot;: … } {% endschema %}</code></td><td data-label="Vendiac Solid"><code>&lt;solid-schema&gt; { &quot;name&quot;: … } &lt;/solid-schema&gt;</code></td></tr><tr><td data-label="Liquid">Setting types <code>text</code>, <code>textarea</code>, <code>richtext</code>, <code>number</code>, <code>range</code>, <code>checkbox</code>, <code>color</code>, <code>image_picker</code>, <code>url</code>, <code>select</code>, <code>product</code>, <code>collection</code>, <code>font_picker</code>, <code>video</code>, <code>video_url</code>, <code>html</code>, <code>header</code>, <code>paragraph</code>, <code>blog</code>, <code>article</code>, <code>page</code>, <code>link_list</code>, <code>color_scheme</code></td><td data-label="Vendiac Solid">Same names are supported (plus <code>image</code>, an alias-style image setting). See <a href="reference/schema.html">setting types</a>.</td></tr><tr><td data-label="Liquid"><code>blocks</code>, <code>@app</code>, <code>@theme</code>, <code>presets</code>, <code>max_blocks</code>, <code>enabled_on</code>, <code>disabled_on</code></td><td data-label="Vendiac Solid">Same keys.</td></tr><tr><td data-label="Liquid">Schema defaults are not type-checked by Liquid</td><td data-label="Vendiac Solid">A default that does not match its type is a compile error.</td></tr></tbody></table></div>
+<h2 id="section-rendering-and-css">Section rendering and CSS</h2>
+<div class="table-wrap"><table><thead><tr><th>Liquid theme</th><th>Vendiac Solid</th></tr></thead><tbody><tr><td data-label="Liquid theme">Section wrapper <code>id=&quot;&lt;platform&gt;-section-{{ section.id }}&quot;</code></td><td data-label="Vendiac Solid"><code>id=&quot;vendiac-section-&lt;id&gt;&quot;</code></td></tr><tr><td data-label="Liquid theme">Scope CSS by hand with a <code>#&lt;platform&gt;-section-{{ section.id }}</code> prefix</td><td data-label="Vendiac Solid"><code>&lt;style&gt;</code> in a section is scoped automatically</td></tr><tr><td data-label="Liquid theme">Section Rendering API <code>?sections=</code></td><td data-label="Vendiac Solid"><code>renderThemeSections</code> (at most 5 sections per request)</td></tr></tbody></table></div>
+<h2 id="cli">CLI</h2>
+<p>The Vendiac CLI is in <code>packages/cli</code> of the repository and runs locally with mock store data. See <a href="index.html#getting-started">Getting started</a> for the clone and build commands.</p>
+<div class="table-wrap"><table><thead><tr><th>Liquid theme CLI</th><th>Vendiac CLI</th></tr></thead><tbody><tr><td data-label="Liquid theme CLI"><code>theme init</code></td><td data-label="Vendiac CLI"><code>vendiac theme init</code></td></tr><tr><td data-label="Liquid theme CLI"><code>theme check</code></td><td data-label="Vendiac CLI"><code>vendiac theme check</code></td></tr><tr><td data-label="Liquid theme CLI"><code>theme dev</code></td><td data-label="Vendiac CLI"><code>vendiac theme dev</code></td></tr><tr><td data-label="Liquid theme CLI"><code>theme pull</code></td><td data-label="Vendiac CLI"><code>vendiac theme pull --store &lt;store&gt; --token &lt;token&gt;</code> (optional; needs a Vendiac Business store, currently invite-only)</td></tr><tr><td data-label="Liquid theme CLI"><code>theme push</code></td><td data-label="Vendiac CLI"><code>vendiac theme push --store &lt;store&gt; --token &lt;token&gt;</code> (optional; needs a Vendiac Business store, currently invite-only)</td></tr><tr><td data-label="Liquid theme CLI">(static build)</td><td data-label="Vendiac CLI"><code>vendiac theme build</code></td></tr></tbody></table></div>
+<h2 id="behaviour-differences-to-watch-for">Behaviour differences to watch for</h2>
+<ul class="plain"><li><strong>Escaping.</strong> Liquid leaves output unescaped unless you add <code>escape</code>. Solid escapes every <code>{{ }}</code> output, and every dynamic attribute.</li><li><strong>Scripts.</strong> Solid rejects <code>&lt;script&gt;</code> in <code>.solid</code> files. Move JavaScript to <code>scripts/*.js</code> and load it with <code>script_tag</code>.</li><li><strong>Comparisons.</strong> Solid compares <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> numerically. <code>==</code> is strict: <code>2500 == '2500'</code> is false.</li><li><strong>Scope of locals.</strong> A <code>v-let</code> variable exists only inside its element. In Liquid, <code>assign</code> is visible for the rest of the template.</li><li><strong>Snippets.</strong> Imported files do not see the caller's locals or loop variables. Pass them as props.</li><li><strong>Compile errors.</strong> Unknown roots, filters and setting keys stop compilation instead of rendering empty.</li></ul>
+<h2 id="example-product-rail">Example: Product Rail</h2>
+<p>The same Product Rail section in Liquid and in Vendiac Solid. Both show a heading, up to <code>limit</code> products from the collection, sale prices and badges, the vendor when enabled, an empty state, and app blocks.</p>
+<h3 id="liquid-sections-product-rail-liquid">Liquid: <code>sections/product-rail.liquid</code></h3>
+<div class="codeblock"><div class="codeblock-head"><span class="name">liquid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;section class=&quot;product-rail&quot;&gt;
+  &lt;style&gt;
+    .product-rail .product-rail__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; }
+    .product-rail .product-rail__price--sale { color: #b42318; }
+    @media (max-width: 749px) { .product-rail .product-rail__list { grid-template-columns: repeat(2, 1fr); } }
+  &lt;/style&gt;
+
+  &lt;h2 class=&quot;product-rail__heading&quot;&gt;{{ section.settings.heading | default: 'Featured products' }}&lt;/h2&gt;
+
+  {% assign items = collection.products | limit: section.settings.limit %}
+  &lt;ul class=&quot;product-rail__list&quot;&gt;
+    {% for item in items %}
+      {% assign on_sale = false %}
+      {% if item.compare_at_price &gt; item.price %}
+        {% assign on_sale = true %}
+      {% endif %}
+      &lt;li class=&quot;product-rail__item&quot;&gt;
+        &lt;a class=&quot;product-rail__link&quot; href=&quot;{{ item.url }}&quot;&gt;
+          {{ item.image | image_url: width: 600 | image_tag: alt: item.title }}
+          &lt;h3 class=&quot;product-rail__title&quot;&gt;{{ item.title | escape }}&lt;/h3&gt;
+        &lt;/a&gt;
+        {% if section.settings.show_vendor %}
+          &lt;p class=&quot;product-rail__vendor&quot;&gt;{{ item.vendor | escape }}&lt;/p&gt;
+        {% endif %}
+        &lt;p class=&quot;product-rail__prices&quot;&gt;
+          &lt;span class=&quot;product-rail__price {% if on_sale %}product-rail__price--sale{% endif %}&quot;&gt;{{ item.price | money }}&lt;/span&gt;
+          {% if on_sale %}
+            &lt;s class=&quot;product-rail__compare&quot;&gt;{{ item.compare_at_price | money }}&lt;/s&gt;
+          {% endif %}
+        &lt;/p&gt;
+        {% if item.in_stock == false %}
+          &lt;span class=&quot;product-rail__badge&quot;&gt;Sold out&lt;/span&gt;
+        {% elsif on_sale %}
+          {% assign saved = item.compare_at_price | minus: item.price | times: 100 | divided_by: item.compare_at_price %}
+          &lt;span class=&quot;product-rail__badge&quot;&gt;Save {{ saved }}%&lt;/span&gt;
+        {% endif %}
+      &lt;/li&gt;
+    {% endfor %}
+  &lt;/ul&gt;
+
+  {% if items.size == 0 %}
+    &lt;p class=&quot;product-rail__empty&quot;&gt;No products yet.&lt;/p&gt;
+  {% endif %}
+
+  {% for block in section.blocks %}
+    {% if block.type == '@app' %}
+      {% render block %}
+    {% endif %}
+  {% endfor %}
+&lt;/section&gt;
+
+{% schema %}
+{
+  &quot;name&quot;: &quot;Product rail&quot;,
+  &quot;settings&quot;: [
+    { &quot;type&quot;: &quot;text&quot;, &quot;id&quot;: &quot;heading&quot;, &quot;label&quot;: &quot;Heading&quot;, &quot;default&quot;: &quot;Featured products&quot; },
+    { &quot;type&quot;: &quot;collection&quot;, &quot;id&quot;: &quot;collection&quot;, &quot;label&quot;: &quot;Collection&quot; },
+    { &quot;type&quot;: &quot;range&quot;, &quot;id&quot;: &quot;limit&quot;, &quot;label&quot;: &quot;Products to show&quot;, &quot;min&quot;: 2, &quot;max&quot;: 12, &quot;step&quot;: 1, &quot;default&quot;: 4 },
+    { &quot;type&quot;: &quot;checkbox&quot;, &quot;id&quot;: &quot;show_vendor&quot;, &quot;label&quot;: &quot;Show vendor&quot;, &quot;default&quot;: false }
+  ],
+  &quot;blocks&quot;: [{ &quot;type&quot;: &quot;@app&quot; }],
+  &quot;presets&quot;: [{ &quot;name&quot;: &quot;Product rail&quot; }]
+}
+{% endschema %}</code></pre></div>
+<h3 id="vendiac-solid-sections-product-rail-solid">Vendiac Solid: <code>sections/product-rail.solid</code></h3>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;solid-schema&gt;
+{
+  &quot;name&quot;: &quot;Product rail&quot;,
+  &quot;settings&quot;: [
+    { &quot;id&quot;: &quot;heading&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Heading&quot;, &quot;default&quot;: &quot;Featured products&quot; },
+    { &quot;id&quot;: &quot;collection&quot;, &quot;type&quot;: &quot;collection&quot;, &quot;label&quot;: &quot;Collection&quot; },
+    { &quot;id&quot;: &quot;limit&quot;, &quot;type&quot;: &quot;range&quot;, &quot;label&quot;: &quot;Products to show&quot;, &quot;min&quot;: 2, &quot;max&quot;: 12, &quot;step&quot;: 1, &quot;default&quot;: 4 },
+    { &quot;id&quot;: &quot;show_vendor&quot;, &quot;type&quot;: &quot;checkbox&quot;, &quot;label&quot;: &quot;Show vendor&quot;, &quot;default&quot;: false }
+  ],
+  &quot;presets&quot;: [{ &quot;name&quot;: &quot;Product rail&quot; }]
+}
+&lt;/solid-schema&gt;
+&lt;section class=&quot;product-rail&quot; v-let=&quot;items = collection.products | limit(section.settings.limit)&quot;&gt;
+  &lt;style&gt;
+    .product-rail__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; }
+    .product-rail__price--sale { color: #b42318; }
+    @media (max-width: 749px) { .product-rail__list { grid-template-columns: repeat(2, 1fr); } }
+  &lt;/style&gt;
+
+  &lt;h2 class=&quot;product-rail__heading&quot;&gt;{{ section.settings.heading | default('Featured products') }}&lt;/h2&gt;
+
+  &lt;ul class=&quot;product-rail__list&quot;&gt;
+    &lt;li class=&quot;product-rail__item&quot; v-for=&quot;(item, i) in items&quot; v-let=&quot;on_sale = item.compare_at_price &gt; item.price&quot;&gt;
+      &lt;a class=&quot;product-rail__link&quot; :href=&quot;item.url&quot;&gt;
+        {{ item.image | image_tag: width: 600, alt: item.title }}
+        &lt;h3 class=&quot;product-rail__title&quot;&gt;{{ item.title }}&lt;/h3&gt;
+      &lt;/a&gt;
+      &lt;p v-if=&quot;section.settings.show_vendor&quot; class=&quot;product-rail__vendor&quot;&gt;{{ item.vendor }}&lt;/p&gt;
+      &lt;p class=&quot;product-rail__prices&quot;&gt;
+        &lt;span class=&quot;product-rail__price&quot; :class=&quot;on_sale ? 'product-rail__price--sale' : ''&quot;&gt;{{ item.price | money }}&lt;/span&gt;
+        &lt;s v-if=&quot;on_sale&quot; class=&quot;product-rail__compare&quot;&gt;{{ item.compare_at_price | money }}&lt;/s&gt;
+      &lt;/p&gt;
+      &lt;span v-if=&quot;item.in_stock == false&quot; class=&quot;product-rail__badge&quot;&gt;Sold out&lt;/span&gt;
+      &lt;span v-else-if=&quot;on_sale&quot; class=&quot;product-rail__badge&quot;&gt;Save {{ item.price | discount_percent(item.compare_at_price) }}%&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;p v-if=&quot;items | length == 0&quot; class=&quot;product-rail__empty&quot;&gt;No products yet.&lt;/p&gt;
+
+  &lt;v-slot name=&quot;app-blocks&quot; /&gt;
+&lt;/section&gt;</code></pre></div>
+<h3 id="rendered-output-of-the-vendiac-solid-section">Rendered output of the Vendiac Solid section</h3>
+<p>Rendered with the Monolith theme mock store, <code>limit</code> 3 and <code>show_vendor</code> enabled. The compiler reported 0 diagnostics.</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;section class=&quot;product-rail&quot;&gt;
+  &lt;style&gt;
+    #vendiac-section-rail .product-rail__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; }
+    #vendiac-section-rail .product-rail__price--sale { color: #b42318; }
+    @media (max-width: 749px) { #vendiac-section-rail .product-rail__list { grid-template-columns: repeat(2, 1fr); } }
+  &lt;/style&gt;
+
+  &lt;h2 class=&quot;product-rail__heading&quot;&gt;Featured products&lt;/h2&gt;
+
+  &lt;ul class=&quot;product-rail__list&quot;&gt;
+    &lt;li class=&quot;product-rail__item&quot;&gt;
+      &lt;a class=&quot;product-rail__link&quot; href=&quot;/products/kobo-01-monolith-lamp&quot;&gt;
+        &lt;img src=&quot;https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=600&quot; srcset=&quot;https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=360 360w, https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=600 600w&quot; sizes=&quot;100vw&quot; width=&quot;600&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;KŌBŌ-01 Monolith Task Lamp&quot;&gt;
+        &lt;h3 class=&quot;product-rail__title&quot;&gt;KŌBŌ-01 Monolith Task Lamp&lt;/h3&gt;
+      &lt;/a&gt;
+      &lt;p class=&quot;product-rail__vendor&quot;&gt;KŌBŌ STUDIO&lt;/p&gt;
+      &lt;p class=&quot;product-rail__prices&quot;&gt;
+        &lt;span class=&quot;product-rail__price product-rail__price--sale&quot;&gt;$340.00&lt;/span&gt;
+        &lt;s class=&quot;product-rail__compare&quot;&gt;$390.00&lt;/s&gt;
+      &lt;/p&gt;
+      &lt;span class=&quot;product-rail__badge&quot;&gt;Save 13%&lt;/span&gt;
+    &lt;/li&gt;&lt;li class=&quot;product-rail__item&quot;&gt;
+      &lt;a class=&quot;product-rail__link&quot; href=&quot;/products/sora-porcelain-pour-over&quot;&gt;
+        &lt;img src=&quot;https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=600&quot; srcset=&quot;https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=360 360w, https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=600 600w&quot; sizes=&quot;100vw&quot; width=&quot;600&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Sora Matte Porcelain Pour-Over Set&quot;&gt;
+        &lt;h3 class=&quot;product-rail__title&quot;&gt;Sora Matte Porcelain Pour-Over Set&lt;/h3&gt;
+      &lt;/a&gt;
+      &lt;p class=&quot;product-rail__vendor&quot;&gt;KŌBŌ STUDIO&lt;/p&gt;
+      &lt;p class=&quot;product-rail__prices&quot;&gt;
+        &lt;span class=&quot;product-rail__price&quot;&gt;$118.00&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/li&gt;&lt;li class=&quot;product-rail__item&quot;&gt;
+      &lt;a class=&quot;product-rail__link&quot; href=&quot;/products/machined-aluminum-valet-tray&quot;&gt;
+        &lt;img src=&quot;https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=600&quot; srcset=&quot;https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=360 360w, https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&amp;amp;fit=crop&amp;amp;w=900&amp;amp;q=85&amp;amp;width=600 600w&quot; sizes=&quot;100vw&quot; width=&quot;600&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Machined 6061 Aluminum Valet Tray&quot;&gt;
+        &lt;h3 class=&quot;product-rail__title&quot;&gt;Machined 6061 Aluminum Valet Tray&lt;/h3&gt;
+      &lt;/a&gt;
+      &lt;p class=&quot;product-rail__vendor&quot;&gt;KŌBŌ STUDIO&lt;/p&gt;
+      &lt;p class=&quot;product-rail__prices&quot;&gt;
+        &lt;span class=&quot;product-rail__price&quot;&gt;$95.00&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+
+  
+&lt;/section&gt;</code></pre></div>
+<p>With an empty collection:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;section class=&quot;product-rail&quot;&gt;
+  &lt;style&gt;
+    #vendiac-section-rail .product-rail__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; }
+    #vendiac-section-rail .product-rail__price--sale { color: #b42318; }
+    @media (max-width: 749px) { #vendiac-section-rail .product-rail__list { grid-template-columns: repeat(2, 1fr); } }
+  &lt;/style&gt;
+
+  &lt;h2 class=&quot;product-rail__heading&quot;&gt;Featured products&lt;/h2&gt;
+
+  &lt;ul class=&quot;product-rail__list&quot;&gt;
+    
+  &lt;/ul&gt;
+
+  &lt;p class=&quot;product-rail__empty&quot;&gt;No products yet.&lt;/p&gt;
+
+  
+&lt;/section&gt;</code></pre></div>
+<p>What changed in the port:</p>
+<ul class="plain"><li><code>{% assign %}</code> became <code>v-let</code> on the <code>&lt;section&gt;</code>, so <code>items</code> is visible to the list and to the empty-state check.</li><li><code>{% if %}</code> / <code>{% elsif %}</code> became sibling elements with <code>v-if</code> / <code>v-else-if</code>.</li><li><code>| escape</code> was removed because Solid escapes output automatically.</li><li>Platform section-id prefixes in CSS were removed because section <code>&lt;style&gt;</code> is scoped automatically.</li><li><code>{% for block in section.blocks %}{% render block %}</code> for app blocks became <code>&lt;v-slot name=&quot;app-blocks&quot; /&gt;</code>.</li><li>The manual discount calculation became the <code>discount_percent</code> filter.</li><li><code>{% schema %}</code> became <code>&lt;solid-schema&gt;</code>.</li></ul>
+
+  <footer class="site">
+    <span>Vendiac Company Limited</span>
+    <a href="https://github.com/Vendiac/solid">GitHub</a>
+    <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://vendiac.github.io/solid/">vendiac.github.io/solid</a>
+    <a href="mailto:support@vendiac.com">support@vendiac.com</a>
+  </footer>
+</div>
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

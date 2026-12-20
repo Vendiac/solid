@@ -1,0 +1,28 @@
+<solid-schema>
+{
+  "name": "Featured products",
+  "category": "Products",
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Featured products" },
+    { "id": "collection", "type": "collection", "label": "Collection" },
+    { "id": "limit", "type": "range", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "id": "columns", "type": "range", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "id": "show_price", "type": "checkbox", "label": "Show prices", "default": true },
+    { "id": "show_view_all", "type": "checkbox", "label": "Show \"View all\" link", "default": true }
+  ],
+  "blocks": [{ "type": "@app" }]
+}
+</solid-schema>
+<section class="atelier-featured" :data-columns="section.settings.columns">
+  <div class="atelier-section-head">
+    <h2>{{ section.settings.heading }}</h2>
+    <a v-if="section.settings.show_view_all" class="atelier-link" href="/collections/all">View all</a>
+  </div>
+  <div class="atelier-grid" v-if="collection.products | length">
+    <div v-for="(item, i) in collection.products" v-if="i < section.settings.limit" class="atelier-grid__item">
+      <v-import name="product-card" :item="item" />
+    </div>
+  </div>
+  <p v-else class="atelier-empty">No products yet.</p>
+  <v-slot name="app-blocks" />
+</section>

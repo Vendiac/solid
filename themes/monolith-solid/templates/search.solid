@@ -1,0 +1,50 @@
+<section class="m-section m-search-page" :data-encoded-query="page.search_terms | trim | url_encode">
+  <div class="m-container">
+    <header class="m-search-page__head">
+      <p class="m-eyebrow">CATALOG INDEX</p>
+      <h1 class="m-display-h1">Search Objects</h1>
+      <form class="m-search-form" method="get" action="/search" role="search">
+        <label class="m-sr-only" for="PageSearchInput">Search catalog</label>
+        <input id="PageSearchInput" class="m-search-form__input" type="search" name="q" :value="page.search_terms | trim" placeholder="Search by object, material, or finish…">
+        <button class="m-btn m-btn--primary" type="submit">Search</button>
+      </form>
+      <div class="m-search-chips">
+        <a class="m-chip" href="/search?q=Lamp">Lamp</a>
+        <a class="m-chip" href="/search?q=Porcelain">Porcelain</a>
+        <a class="m-chip" href="/search?q=Aluminum">Aluminum</a>
+        <a class="m-chip" href="/search?q=Brass">Brass</a>
+      </div>
+    </header>
+
+    <div v-if="page.search_performed">
+      <div class="m-search-meta">
+        <p v-if="page.search_terms | trim">Showing <strong>{{ products | length }}</strong> results for “{{ page.search_terms | trim | upper }}”</p>
+        <p v-else>Showing all <strong>{{ products | length }}</strong> studio objects</p>
+      </div>
+      <div class="m-grid" v-if="products | length">
+        <div v-for="item in products" class="m-grid__cell">
+          <v-import name="product-card" :item="item" />
+        </div>
+      </div>
+      <div v-else class="m-empty-box">
+        <p class="m-empty">No objects matched “{{ page.search_terms | trim }}”. Try searching for Aluminum, Porcelain, or Lamp.</p>
+        <a class="m-btn m-btn--outline" href="/collections/all">View all objects</a>
+      </div>
+    </div>
+    <div v-else>
+      <div class="m-section-head">
+        <div class="m-section-head__left">
+          <p class="m-eyebrow">COMPLETE INDEX</p>
+          <h2 class="m-section-title">All {{ products | length }} objects</h2>
+        </div>
+      </div>
+      <div class="m-grid" v-if="products | length">
+        <div v-for="item in products" class="m-grid__cell">
+          <v-import name="product-card" :item="item" />
+        </div>
+      </div>
+    </div>
+
+    <v-slot name="app-blocks" />
+  </div>
+</section>

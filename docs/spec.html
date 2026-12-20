@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language specification | Vendiac Solid 1.0</title>
+<meta name="description" content="Vendiac Solid 1.0 language specification: v-let bindings, comments, variable scope, whitespace, auto-escaping, scoped section CSS, compile-time checks, the vendiac CLI and the versioning policy.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="VENDIAC COMPANY LIMITED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vendiac Solid">
+<meta property="og:title" content="Language specification | Vendiac Solid 1.0">
+<meta property="og:description" content="Vendiac Solid 1.0 language specification: v-let bindings, comments, variable scope, whitespace, auto-escaping, scoped section CSS, compile-time checks, the vendiac CLI and the versioning policy.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/reference.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14"/><path d="M3 10h14"/><path d="M3 14.5h14"/></svg><span>Menu</span></button>
+  <a class="brand brand-top" href="index.html"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+</div>
+<aside class="sidebar" id="sidebar" aria-label="Documentation">
+  <a class="brand" href="index.html" aria-label="Solid"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+  <nav>
+    <div class="nav-group"><p class="nav-title">Basics</p><ul class="nav-list"><li><a href="index.html">Overview</a></li><li><a href="index.html#playground">Playground</a></li></ul></div><div class="nav-group"><p class="nav-title">Reference</p><ul class="nav-list"><li><a href="reference/index.html">Reference overview</a></li><li><a href="reference/directives.html">Directives and tags</a></li><li><a href="reference/filters.html">Filters</a></li><li><a href="reference/operators.html">Operators</a></li><li><a href="reference/objects.html">Commerce objects</a></li><li><a href="reference/schema.html">Schema setting types</a></li></ul></div><div class="nav-group"><p class="nav-title">Guides</p><ul class="nav-list"><li><a href="spec.html" aria-current="page">Language specification</a></li><li><a href="migration-from-liquid.html">Migrate from Liquid</a></li><li><a href="benchmark.html">Render benchmark</a></li></ul></div><div class="nav-group"><p class="nav-title">On this page</p><ul class="nav-list"><li><a href="#1-files-and-document-structure">1. Files and document structure</a></li><li><a href="#2-output-expressions">2. Output expressions</a></li><li><a href="#3-local-bindings-with-v-let">3. Local bindings with v-let</a></li><li><a href="#4-comments">4. Comments</a></li><li><a href="#5-variable-scoping">5. Variable scoping</a></li><li><a href="#6-whitespace">6. Whitespace</a></li><li><a href="#7-escaping-and-security">7. Escaping and security</a></li><li><a href="#8-scoped-section-css">8. Scoped section CSS</a></li><li><a href="#9-strict-compile-time-checks">9. Strict compile-time checks</a></li><li><a href="#10-local-cli-workflow">10. Local CLI workflow</a></li><li><a href="#11-limits">11. Limits</a></li><li><a href="#12-versioning-and-compatibility-policy">12. Versioning and compatibility policy</a></li><li><a href="#13-grammar-summary">13. Grammar summary</a></li></ul></div>
+    <div class="nav-ext">
+      <a href="https://github.com/Vendiac/solid">GitHub repository</a>
+      <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://vendiac.github.io/solid/">Vendiac Solid documentation</a>
+      <a href="https://vendiac.dev">Vendiac API documentation</a>
+    </div>
+  </nav>
+</aside>
+<main class="content" id="main">
+<div class="wrap">
+  <p class="eyebrow">Vendiac Solid 1.0</p>
+  <h1>Language specification</h1>
+  <p class="lead">Syntax, scoping, whitespace, escaping, scoped CSS, compile-time checks, local tooling and versioning for Vendiac Solid 1.0.</p>
+<p>Solid is an open-source template language created by Vendiac for storefront themes. This specification describes Vendiac Solid 1.0 as implemented by the reference engine <code>@vendiac/solid</code> (<code>compileSolid</code>, <code>renderSolid</code>, <code>checkTheme</code>) and the <code>@vendiac/cli</code> command-line tool. Every example in this document was compiled and rendered with that engine.</p>
+<h2 id="1-files-and-document-structure">1. Files and document structure</h2>
+<p>A Vendiac Solid theme is a folder of files:</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>Contents</th></tr></thead><tbody><tr><td data-label="Folder"><code>layout/*.solid</code></td><td data-label="Contents">Page layouts. <code>layout/theme.solid</code> is required and must contain <code>&lt;v-slot name=&quot;content&quot; /&gt;</code>.</td></tr><tr><td data-label="Folder"><code>templates/*.json</code> or <code>templates/*.solid</code></td><td data-label="Contents">Page templates: <code>home</code>, <code>product</code>, <code>collection</code>, <code>cart</code>, <code>search</code>. JSON templates list section instances, their order and blocks.</td></tr><tr><td data-label="Folder"><code>sections/*.solid</code></td><td data-label="Contents">Sections that merchants add, reorder and configure in the Theme Editor.</td></tr><tr><td data-label="Folder"><code>snippets/*.solid</code>, <code>components/*.solid</code></td><td data-label="Contents">Reusable partials rendered with <code>&lt;v-import&gt;</code>.</td></tr><tr><td data-label="Folder"><code>blocks/*.solid</code></td><td data-label="Contents">Theme block templates.</td></tr><tr><td data-label="Folder"><code>styles/*.css</code>, <code>scripts/*.js</code></td><td data-label="Contents">Theme-wide CSS and JavaScript.</td></tr><tr><td data-label="Folder"><code>locales/*.json</code></td><td data-label="Contents">Translation dictionaries used by the <code>t</code> filter.</td></tr><tr><td data-label="Folder"><code>assets/**</code></td><td data-label="Contents">Static assets (images, fonts, CSS, JS, JSON), nested up to 4 folders.</td></tr><tr><td data-label="Folder"><code>theme.json</code></td><td data-label="Contents">Theme metadata, including <code>&quot;solid_version&quot;: &quot;1.0&quot;</code>.</td></tr></tbody></table></div>
+<p>File names are lower-case. A <code>.solid</code> file is HTML plus <code>{{ expression }}</code> output, attribute directives, dynamic <code>:attribute</code> bindings and at most one <code>&lt;solid-schema&gt;</code> block.</p>
+<h2 id="2-output-expressions">2. Output expressions</h2>
+<p><code>{{ expression }}</code> evaluates the expression and writes the result as escaped text. <code>null</code>, <code>undefined</code>, arrays and objects produce no text; print them with <code>json</code> or loop over arrays with <code>v-for</code>. Inside an HTML attribute value, <code>{{ }}</code> is literal text: use a dynamic attribute instead (<code>:href=&quot;product.url&quot;</code>).</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;h1&gt;{{ product.title }}&lt;/h1&gt;
+&lt;a :href=&quot;product.url&quot;&gt;{{ product.title }}&lt;/a&gt;</code></pre></div>
+<h3 id="grouping-and-operator-precedence">Grouping and operator precedence</h3>
+<p>Expressions (in <code>{{ }}</code>, <code>v-if</code>, <code>v-else-if</code>, <code>v-let</code>, <code>v-for</code> lists, <code>v-switch</code>, <code>v-case</code> and dynamic attributes) share one grammar. Parentheses <code>( )</code> group sub-expressions and override precedence, for example <code>v-if=&quot;(a || b) &amp;&amp; !c&quot;</code> or <code>{{ (price - discount) * qty }}</code>. Liquid has no parentheses and evaluates chained <code>and</code>/<code>or</code> right to left; Solid evaluates operators of the same precedence left to right (the ternary is right-associative).</p>
+<p>Precedence from tightest to loosest:</p>
+<div class="table-wrap"><table><thead><tr><th>Precedence</th><th>Operators</th><th>Associativity</th><th>Semantics</th></tr></thead><tbody><tr><td data-label="Precedence">1 (tightest)</td><td data-label="Operators"><code>( )</code>, <code>.</code>, <code>[]</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Grouping; property access; index access by number or computed key.</td></tr><tr><td data-label="Precedence">2</td><td data-label="Operators"><code>|</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Filter pipe. Binds tighter than <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> — so <code>&quot;a&quot; + &quot;b&quot; | upper</code> evaluates to <code>&quot;aB&quot;</code>; group with <code>(&quot;a&quot; + &quot;b&quot;) | upper</code> to get <code>&quot;AB&quot;</code>.</td></tr><tr><td data-label="Precedence">3</td><td data-label="Operators"><code>!</code>, unary <code>-</code>, unary <code>+</code></td><td data-label="Associativity">right</td><td data-label="Semantics">Logical not (true when the operand is falsy); numeric negation.</td></tr><tr><td data-label="Precedence">4</td><td data-label="Operators"><code>*</code>, <code>/</code>, <code>%</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Multiply, divide (keeps decimals; division by zero returns 0), remainder (modulo by zero returns 0).</td></tr><tr><td data-label="Precedence">5</td><td data-label="Operators"><code>+</code>, <code>-</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Add and subtract numbers; <code>+</code> joins text when either side is a string.</td></tr><tr><td data-label="Precedence">6</td><td data-label="Operators"><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>in</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Numeric comparisons (both sides converted to numbers). <code>in</code> is true when the left value is in the right array (strict <code>===</code> equality), a substring of the right string, or a key of the right object.</td></tr><tr><td data-label="Precedence">7</td><td data-label="Operators"><code>==</code>, <code>!=</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Strict equality with no type coercion: <code>2500 == '2500'</code> is <code>false</code>, <code>2500 == 2500</code> is <code>true</code>. <code>null</code> and undefined are equal to each other.</td></tr><tr><td data-label="Precedence">8</td><td data-label="Operators"><code>&amp;&amp;</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Returns the left value when it is falsy, otherwise the right value (short-circuit).</td></tr><tr><td data-label="Precedence">9</td><td data-label="Operators"><code>||</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Returns the left value when it is truthy, otherwise the right value (short-circuit).</td></tr><tr><td data-label="Precedence">10</td><td data-label="Operators"><code>??</code></td><td data-label="Associativity">left</td><td data-label="Semantics">Returns the right value only when the left is <code>null</code> or undefined; keeps <code>0</code>, <code>false</code> and <code>''</code>.</td></tr><tr><td data-label="Precedence">11 (loosest)</td><td data-label="Operators"><code>?:</code></td><td data-label="Associativity">right</td><td data-label="Semantics"><code>condition ? value_if_true : value_if_false</code>.</td></tr></tbody></table></div>
+<p>Examples, rendered by the reference engine:</p>
+<div class="table-wrap"><table><thead><tr><th>Expression</th><th>Result</th></tr></thead><tbody><tr><td data-label="Expression"><code>{{ (1 + 2) * 3 }}</code></td><td data-label="Result"><code>9</code></td></tr><tr><td data-label="Expression"><code>{{ 1 + 2 * 3 }}</code></td><td data-label="Result"><code>7</code></td></tr><tr><td data-label="Expression"><code>&lt;p v-if=&quot;(false || true) &amp;&amp; !false&quot;&gt;y&lt;/p&gt;</code></td><td data-label="Result"><code>&lt;p&gt;y&lt;/p&gt;</code></td></tr><tr><td data-label="Expression"><code>{{ (product.price - 500) * 2 }}</code> with <code>product.price</code> = 2500</td><td data-label="Result"><code>4000</code></td></tr><tr><td data-label="Expression"><code>{{ 2500 == '2500' }}</code> / <code>{{ 2500 == 2500 }}</code></td><td data-label="Result"><code>false</code> / <code>true</code></td></tr><tr><td data-label="Expression"><code>{{ 'a' + 'b' | upper }}</code> / <code>{{ ('a' + 'b') | upper }}</code></td><td data-label="Result"><code>aB</code> / <code>AB</code></td></tr></tbody></table></div>
+<p>The <a href="reference/operators.html">operators reference</a> lists every operator with more examples.</p>
+<h2 id="3-local-bindings-with-v-let">3. Local bindings with <code>v-let</code></h2>
+<p><code>v-let</code> declares local variables on an element:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;div v-let=&quot;on_sale = product.compare_at_price &gt; product.price; saved = product.price | discount_percent(product.compare_at_price)&quot;&gt;
+  &lt;p&gt;{{ product.title }}&lt;/p&gt;
+  &lt;p v-if=&quot;on_sale&quot;&gt;Save {{ saved }}%&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+<p>Output:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;div&gt;
+  &lt;p&gt;Linen shirt&lt;/p&gt;
+  &lt;p&gt;Save 38%&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+<p>Rules:</p>
+<ul class="plain"><li>Syntax: <code>v-let=&quot;name = expression&quot;</code>. Several bindings are separated by <code>;</code> and evaluated left to right, so a later binding can use an earlier one.</li><li>A name must be an identifier (<code>[a-zA-Z_][a-zA-Z0-9_]*</code>). <code>true</code>, <code>false</code>, <code>null</code>, <code>in</code>, <code>__proto__</code>, <code>prototype</code> and <code>constructor</code> are rejected with <code>INVALID_DIRECTIVE</code>.</li><li>Scope: the bindings are visible on the element that carries <code>v-let</code> (including its other directives, such as <code>v-if</code>) and in its descendants. They are not visible in following siblings or ancestors. Using a binding outside its element is an <code>UNKNOWN_ROOT</code> compile error.</li><li>A local can shadow a root object inside its element; outside the element the root keeps its value.</li><li><code>v-let</code> works together with <code>v-for</code>: on the same element the loop variable is visible to the <code>v-let</code> bindings.</li><li><code>v-let</code> replaces Liquid's <code>{% assign %}</code> and <code>{% capture %}</code> has no direct equivalent.</li></ul>
+<h2 id="4-comments">4. Comments</h2>
+<p>Vendiac Solid uses standard HTML comments: <code>&lt;!-- ... --&gt;</code>. The compiler removes them completely, including multi-line comments, so they never appear in the rendered HTML. An unclosed comment is a <code>SYNTAX_ERROR</code>.</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;!-- Shown only to theme developers --&gt;
+&lt;p&gt;Hi&lt;/p&gt;</code></pre></div>
+<p>Output:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>
+&lt;p&gt;Hi&lt;/p&gt;</code></pre></div>
+<p>There is no separate Solid comment syntax. Liquid-style <code>{% comment %}</code> blocks and <code>{# ... #}</code> are not comments: <code>{% ... %}</code> is not Solid syntax, and <code>{# x #}</code> is rendered as literal text. CSS comments (<code>/* ... */</code>) inside <code>&lt;style&gt;</code> and JSON have no comments inside <code>&lt;solid-schema&gt;</code> (JSON does not allow them).</p>
+<h2 id="5-variable-scoping">5. Variable scoping</h2>
+<div class="table-wrap"><table><thead><tr><th>Where</th><th>Visible roots and variables</th></tr></thead><tbody><tr><td data-label="Where">Layout (<code>layout/theme.solid</code>)</td><td data-label="Visible roots and variables">All 189 allowed roots (140 Liquid-compatible objects + 49 Vendiac-native commerce objects). The template body is inserted at <code>&lt;v-slot name=&quot;content&quot; /&gt;</code>.</td></tr><tr><td data-label="Where">Template (<code>templates/*.json</code>, <code>templates/*.solid</code>)</td><td data-label="Visible roots and variables">All allowed roots. The template's <code>page.template</code> identifies the page.</td></tr><tr><td data-label="Where">Section (<code>sections/*.solid</code>)</td><td data-label="Visible roots and variables">All allowed roots. <code>section.settings</code> holds the resolved settings for this section instance, <code>section.blocks</code> its blocks, <code>section.id</code> its instance id.</td></tr><tr><td data-label="Where">Block</td><td data-label="Visible roots and variables">Inside <code>v-for=&quot;block in section.blocks&quot;</code>, the loop variable is the block (<code>block.type</code>, <code>block.id</code>, <code>block.settings</code>). A <code>blocks/*.solid</code> template reads its own <code>block</code> root and <code>app</code>.</td></tr><tr><td data-label="Where">Snippet, component or imported section (<code>&lt;v-import&gt;</code>)</td><td data-label="Visible roots and variables">Receives <code>store</code>, <code>request</code>, <code>page</code>, <code>cart</code>, <code>customer</code>, <code>product</code>, <code>collection</code>, <code>collections</code>, <code>products</code> and the other commerce objects from the parent, plus its own props. It does <strong>not</strong> receive the parent's <code>v-let</code> locals or <code>v-for</code> variables, so pass them as props. <code>section.settings</code> is the imported file's own saved settings when available.</td></tr><tr><td data-label="Where"><code>v-for</code></td><td data-label="Visible roots and variables">The item variable and optional index variable exist only inside the repeated element.</td></tr><tr><td data-label="Where"><code>v-let</code></td><td data-label="Visible roots and variables">Bindings exist only on the element and its descendants.</td></tr><tr><td data-label="Where"><code>v-paginate</code></td><td data-label="Visible roots and variables">Defines <code>paginate</code> inside the element.</td></tr><tr><td data-label="Where"><code>v-form</code></td><td data-label="Visible roots and variables">Defines <code>form</code> inside the element.</td></tr></tbody></table></div>
+<p>Props must be declared in the component's schema to be accepted as roots when the component is checked on its own:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;solid-schema&gt;
+{ &quot;name&quot;: &quot;Product card&quot;, &quot;props&quot;: [&quot;item&quot;] }
+&lt;/solid-schema&gt;
+&lt;article&gt;{{ item.title }}&lt;/article&gt;</code></pre></div>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;v-import name=&quot;product-card&quot; :item=&quot;product&quot; /&gt;</code></pre></div>
+<p>Imports can nest at most 8 levels (<code>IMPORT_DEPTH</code>). A missing component is <code>MISSING_COMPONENT</code>; a component that imports itself directly or indirectly is <code>IMPORT_CYCLE</code>.</p>
+<h2 id="6-whitespace">6. Whitespace</h2>
+<p>Vendiac Solid keeps the whitespace you write. Text nodes, including line breaks and indentation, are copied to the output unchanged, except for HTML comments, which are removed together with their content.</p>
+<p>Because directives are attributes, a directive never occupies a line of its own. There are no <code>{% %}</code> lines that render as empty lines, which is the usual source of stray blank lines in Liquid.</p>
+<p>Whitespace that surrounds an element is still part of the template, with one exception for skipped branches. When a <code>v-if</code> / <code>v-else-if</code> / <code>v-else</code> chain renders nothing, and the chain sits alone on its line, that whole line is removed from the output, including its indentation and its line break. This applies to a chain wrapped in <code>v-let</code>, <code>v-for</code>, <code>v-cache</code>, <code>v-paginate</code> or <code>v-form</code> as well. Inline spacing is never changed: if the skipped element shares its line with other content, or has text on the same line after it, the surrounding spaces stay exactly as written. Inside <code>&lt;pre&gt;</code>, <code>&lt;textarea&gt;</code> and <code>&lt;style&gt;</code> no lines are removed. Blank lines that you write yourself are kept.</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;div&gt;
+  &lt;p v-if=&quot;false&quot;&gt;x&lt;/p&gt;
+  &lt;p&gt;shown&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+<p>Output:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;div&gt;
+  &lt;p&gt;shown&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+<p>Inline, the spaces around the skipped element stay:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;p&gt;a &lt;b v-if=&quot;false&quot;&gt;x&lt;/b&gt; c&lt;/p&gt;</code></pre></div>
+<p>Output:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;p&gt;a  c&lt;/p&gt;</code></pre></div>
+<p>The <code>&lt;solid-schema&gt;</code> block is removed from the output together with the line break and any blank lines immediately after <code>&lt;/solid-schema&gt;</code>. When the schema starts the file (only whitespace before it), that leading whitespace is removed too, so a file that starts with a schema never starts its output with blank lines. Internally the removed text is replaced by an HTML comment that holds the same number of line breaks, so line and column numbers in diagnostics still point at the original source. Whitespace elsewhere follows the rules above. Repeated items from <code>v-for</code> are written one after another without the whitespace that follows the element in the source.</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;solid-schema&gt;
+{ &quot;name&quot;: &quot;Rail&quot; }
+&lt;/solid-schema&gt;
+
+&lt;section&gt;x&lt;/section&gt;</code></pre></div>
+<p>Output:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;section&gt;x&lt;/section&gt;</code></pre></div>
+<h2 id="7-escaping-and-security">7. Escaping and security</h2>
+<h3 id="html-text">HTML text</h3>
+<p>Every <code>{{ }}</code> output is escaped automatically: <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&quot;</code> and <code>'</code> become <code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;quot;</code> and <code>&amp;#39;</code>. Only values that the engine itself marks as trusted HTML are written unescaped: HTML-building filters (for example <code>newline_to_br</code>, <code>escape</code>, <code>escape_once</code>, <code>t</code>, <code>image_tag</code>, <code>stylesheet_tag</code>, <code>script_tag</code>, <code>metafield_tag</code>, <code>markdown</code> and <code>sanitize_html</code>) and HTML objects such as <code>powered_by_link</code> and <code>content_for_header</code>. These filters escape the dynamic values they insert. Template authors cannot mark arbitrary strings as trusted, and there is no directive that outputs raw HTML.</p>
+<h3 id="html-attributes">HTML attributes</h3>
+<p>Dynamic attribute values (<code>:title=&quot;...&quot;</code>, <code>:data-x=&quot;...&quot;</code>, <code>:href=&quot;...&quot;</code>) are escaped the same way (<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&quot;</code> and <code>'</code> become entities), so a value cannot close the attribute or inject markup or event handlers. Static attribute values are escaped on output too. Because dynamic values are written with <code>escapeHtml</code>, existing entities in a value are escaped again (<code>&amp;amp;</code> becomes <code>&amp;amp;amp;</code>), so an entity-encoded <code>javascript:</code> stays literal text. A dynamic attribute whose value is <code>null</code>, <code>undefined</code> or <code>false</code> is omitted; boolean attributes are written only when truthy.</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;p :title=&quot;product.title&quot;&gt;x&lt;/p&gt;</code></pre></div>
+<p>With <code>product.title</code> = <code>a&quot;b&lt;c&amp;d</code>, output:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;p title=&quot;a&amp;quot;b&amp;lt;c&amp;amp;d&quot;&gt;x&lt;/p&gt;</code></pre></div>
+<h3 id="contexts-and-json"><code>&lt;script&gt;</code> contexts and <code>json</code></h3>
+<p>Literal <code>&lt;script&gt;</code> tags are not allowed in <code>.solid</code> files: the compiler rejects them with <code>FORBIDDEN_SCRIPT</code>, and storefront JavaScript belongs in <code>scripts/*.js</code>. There is therefore no inline script context in which template output could be interpreted as JavaScript. To load JavaScript, use the <code>script_tag</code> filter, which writes an external <code>&lt;script src=&quot;...&quot;&gt;</code> tag. To pass data to JavaScript, put JSON in an attribute or element, where the <code>json</code> filter output is escaped like any other text:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;div :data-product=&quot;product | json&quot;&gt;&lt;/div&gt;</code></pre></div>
+<h3 id="urls-event-handlers-and-paths">URLs, event handlers and paths</h3>
+<ul class="plain"><li>URL attributes are <code>href</code>, <code>src</code>, <code>action</code>, <code>formaction</code>, <code>poster</code>, <code>xlink:href</code>, <code>srcdoc</code>, <code>srcset</code>, <code>imagesrcset</code>, <code>ping</code>, <code>cite</code>, <code>background</code> and <code>data</code>. Before checking, control characters, spaces and DEL are removed and the value is lower-cased, so <code>JaVaScRiPt:</code>, leading spaces and embedded tabs or newlines are caught too.</li><li><code>javascript:</code>, <code>vbscript:</code> and <code>data:</code> URLs are blocked. The only <code>data:</code> URLs allowed are safe raster images (<code>data:image/png</code>, <code>data:image/jpeg</code>, <code>data:image/webp</code>, <code>data:image/gif</code>, <code>data:image/avif</code>); <code>data:image/svg+xml</code>, <code>data:text/html</code> and other <code>data:</code> types are blocked. In <code>srcset</code> and <code>imagesrcset</code> every candidate is checked.</li><li>A literal dangerous URL in a static URL attribute is a compile error (<code>FORBIDDEN_URL</code>). A dynamic URL attribute (for example <code>:href=&quot;user_value&quot;</code>) whose evaluated value is dangerous renders as an empty attribute, for example <code>&lt;a href=&quot;&quot;&gt;</code>.</li><li>Inline event attributes (<code>onclick</code>, <code>:onclick</code>, any <code>on*</code> attribute) are compile errors (<code>FORBIDDEN_ATTR</code>) for strict Content Security Policy.</li><li>Access to <code>__proto__</code>, <code>prototype</code> or <code>constructor</code> is a compile error (<code>FORBIDDEN_PATH</code>).</li></ul>
+<h3 id="app-block-sanitization">App block sanitization</h3>
+<p>HTML from third-party app blocks, rendered at <code>&lt;v-slot&gt;</code> insertion points, is sanitized and confined to its wrapper (<code>&lt;div class=&quot;vx-app-block&quot; data-app-block-id=&quot;...&quot;&gt;</code> or the registered-block wrapper). The sanitizer removes <code>script</code>, <code>iframe</code>, <code>object</code>, <code>embed</code>, <code>style</code>, <code>template</code>, <code>noscript</code>, <code>svg</code>, <code>math</code> and similar elements with their content, removes <code>link</code>, <code>meta</code> and <code>base</code>, drops inline event handlers and dangerous URLs (including <code>data:</code> URLs other than safe raster images), removes unsafe inline styles, drops stray or mismatched closing tags and closes every open tag. App block HTML is limited to 64 KB. One app block cannot escape its wrapper or change the markup around it. App block <code>.solid</code> templates are compiled with <code>block</code> and <code>app</code> roots and their rendered output goes through the same sanitizer.</p>
+<h2 id="8-scoped-section-css">8. Scoped section CSS</h2>
+<p>A <code>&lt;style&gt;</code> block inside a section (<code>section.file</code> starts with <code>sections/</code>, or the section has an id and no file) is automatically scoped to that section's wrapper <code>#vendiac-section-&lt;id&gt;</code>. The theme renderer wraps every section in <code>&lt;div id=&quot;vendiac-section-&lt;id&gt;&quot; class=&quot;vendiac-section&quot;&gt;</code>. <code>&lt;style&gt;</code> in layouts, snippets and blocks is not scoped unless it has a <code>scoped</code> attribute and a section id.</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;style&gt;
+.card { color: red; }
+.card:hover, .card:focus { color: blue; }
+@media (min-width: 750px) { .card { color: green; } }
+:scope { padding: 0; }
+:root { --brand: #000; }
+:global(.dark) .card { color: #fff; }
+@keyframes fade { from { opacity: 0; } }
+&lt;/style&gt;</code></pre></div>
+<p>Scoped output for section id <code>hero</code>:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">css</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>#vendiac-section-hero .card { color: red; }
+#vendiac-section-hero .card:hover, #vendiac-section-hero .card:focus { color: blue; }
+@media (min-width: 750px) { #vendiac-section-hero .card { color: green; } }
+#vendiac-section-hero { padding: 0; }
+:root { --brand: #000; }
+.dark #vendiac-section-hero .card { color: #fff; }
+@keyframes fade { from { opacity: 0; } }</code></pre></div>
+<ul class="plain"><li>Every selector in a selector list is prefixed.</li><li>Rules inside <code>@media</code>, <code>@supports</code>, <code>@container</code> and <code>@layer</code> are scoped recursively.</li><li><code>@keyframes</code>, <code>@font-face</code>, <code>@page</code>, <code>@property</code>, <code>@counter-style</code> and statement at-rules such as <code>@import</code> are left unchanged.</li><li><code>:scope</code> targets the section wrapper itself.</li><li><code>:root</code> is not prefixed, so theme tokens can be declared.</li><li><code>:global(...)</code> opts out: <code>:global(.dark) .card</code> becomes <code>.dark #vendiac-section-hero .card</code>, and <code>:global(.x)</code> alone stays <code>.x</code>.</li><li>A selector already starting with the scope selector is not prefixed twice.</li></ul>
+<h2 id="9-strict-compile-time-checks">9. Strict compile-time checks</h2>
+<p><code>compileSolid</code> validates every file before it renders, and <code>vendiac theme check</code> runs it on every <code>.solid</code> file in a theme and then renders every template with mock data. Diagnostics carry <code>path:line:column</code>, a code and, where possible, a closest-match suggestion.</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td data-label="Code"><code>UNKNOWN_FILTER</code></td><td data-label="Meaning">A filter that is not one of the 250 implemented filters (154 Liquid-compatible + 96 Vendiac-native, plus the Liquid <code>handle</code> alias — 251 accepted names total).</td></tr><tr><td data-label="Code"><code>UNKNOWN_ROOT</code></td><td data-label="Meaning">A root identifier that is not an allowed root, local, loop variable or declared prop.</td></tr><tr><td data-label="Code"><code>UNKNOWN_SECTION_SETTING</code></td><td data-label="Meaning"><code>section.settings.&lt;key&gt;</code> that is not declared in the file's <code>&lt;solid-schema&gt;</code>.</td></tr><tr><td data-label="Code"><code>UNKNOWN_BLOCK_SETTING</code></td><td data-label="Meaning"><code>block.settings.&lt;key&gt;</code> that is not declared for that block type. Inside <code>v-if=&quot;block.type == '...'&quot;</code> or <code>v-case=&quot;'...'&quot;</code> the check narrows to that block type.</td></tr><tr><td data-label="Code"><code>UNCLOSED_TAG</code></td><td data-label="Meaning">An element that is never closed, reported at the opening tag.</td></tr><tr><td data-label="Code"><code>SYNTAX_ERROR</code></td><td data-label="Meaning">Malformed markup or expressions, unexpected closing tags, unclosed comments or interpolations.</td></tr><tr><td data-label="Code"><code>INVALID_DIRECTIVE</code></td><td data-label="Meaning">Malformed directive syntax, misplaced <code>v-else</code>, <code>v-cache-ttl</code> without <code>v-cache</code>, invalid <code>v-let</code> names.</td></tr><tr><td data-label="Code"><code>INVALID_SCHEMA</code></td><td data-label="Meaning">Invalid JSON, duplicate or missing ids, unknown setting types, defaults that do not match their type, more than one <code>&lt;solid-schema&gt;</code>.</td></tr><tr><td data-label="Code"><code>FORBIDDEN_SCRIPT</code>, <code>FORBIDDEN_ATTR</code>, <code>FORBIDDEN_URL</code>, <code>FORBIDDEN_PATH</code></td><td data-label="Meaning">Security rules from section 7.</td></tr><tr><td data-label="Code"><code>MISSING_COMPONENT</code>, <code>IMPORT_CYCLE</code>, <code>IMPORT_DEPTH</code></td><td data-label="Meaning"><code>&lt;v-import&gt;</code> problems.</td></tr></tbody></table></div>
+<div class="codeblock"><div class="codeblock-head"><span class="name">text</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>[error] UNKNOWN_ROOT L1:3 Unknown root namespace &quot;prodcut&quot;. Did you mean &quot;product&quot;?
+[error] UNKNOWN_FILTER L2:19 Unknown filter &quot;upcse&quot;. Did you mean &quot;upcase&quot;?
+[error] UNKNOWN_SECTION_SETTING L2:7 Unknown section setting &quot;section.settings.heding&quot; (not in &lt;solid-schema&gt;). Did you mean &quot;heading&quot;?
+[error] SYNTAX_ERROR L3:1 Unexpected closing tag &lt;/div&gt;.
+[error] UNCLOSED_TAG L2:3 Unclosed tag &lt;p&gt;.
+[error] UNCLOSED_TAG L1:1 Unclosed tag &lt;div&gt;.</code></pre></div>
+<p>Setting checks run only when the file has a <code>&lt;solid-schema&gt;</code>. A file with any error does not compile.</p>
+<h2 id="10-local-cli-workflow">10. Local CLI workflow</h2>
+<p>The CLI lives in <code>packages/cli</code> of the <a href="https://github.com/Vendiac/solid">Vendiac/solid</a> repository. <code>@vendiac/cli</code> is not published on the npm registry, so build it from a clone and run it with <code>node dist/cli.js</code> (shown as <code>vendiac</code> below):</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">bash</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>git clone https://github.com/Vendiac/solid.git
+cd solid
+npm ci
+npm run build
+cd packages/cli
+npm ci
+npm run build
+node dist/cli.js theme init my-theme
+node dist/cli.js theme check --dir my-theme
+node dist/cli.js theme dev --dir my-theme
+node dist/cli.js theme build --dir my-theme</code></pre></div>
+<p><code>theme init</code>, <code>theme check</code>, <code>theme dev</code> and <code>theme build</code> work entirely locally with mock store JSON and need no Vendiac account.</p>
+<p><code>@vendiac/cli</code> (Version 1.0) provides the <code>vendiac</code> command:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">text</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>vendiac theme init [dir] [--force]        Create the Atelier starter .solid theme (default: current folder)
+vendiac theme check [--dir dir]           Compile every .solid file and render all templates with mock data
+vendiac theme dev [--dir dir] [--port n] [--mock file] [--no-reload]
+                                          Local live-preview server (default http://127.0.0.1:9292)
+vendiac theme build [--dir dir] [--out dir] [--mock file]
+                                          Build static HTML for every template into dist/ (default)
+vendiac theme pull [--dir dir] --store &lt;store&gt; --token &lt;token&gt; [--host url] [--dry-run] [--only glob] [--ignore glob]
+                                          Pull theme files from a live Vendiac store
+vendiac theme push [--dir dir] --store &lt;store&gt; --token &lt;token&gt; [--host url] [--dry-run] [--only glob] [--ignore glob]
+                                          Push valid theme files to a live Vendiac store
+vendiac --version
+vendiac --help</code></pre></div>
+<ul class="plain"><li><code>vendiac theme dev</code> renders the theme with mock store JSON on every request, so edits show on reload without deploying.</li><li><code>vendiac theme check</code> exits with code 1 when any file has an error, which makes it suitable for CI. Theme files can live in Git like any other source.</li><li><code>vendiac theme pull</code> and <code>vendiac theme push</code> synchronize with a live Vendiac Business store and are optional. Vendiac Business is currently invite-only during private development, so local development uses <code>theme dev</code>, <code>theme check</code> and <code>theme build</code> instead. <code>--dry-run</code> prints the added, updated and deleted files without changing anything; <code>--only</code> and <code>--ignore</code> take glob patterns. Binary assets are transferred as bytes.</li></ul>
+<p>Checked themes in this repository:</p>
+<div class="codeblock"><div class="codeblock-head"><span class="name">text</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>Theme OK: 12 .solid files checked, all templates render.   (themes/atelier-solid)
+Theme OK: 19 .solid files checked, all templates render.   (themes/monolith-solid)</code></pre></div>
+<h2 id="11-limits">11. Limits</h2>
+<div class="table-wrap"><table><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody><tr><td data-label="Limit">Loop iterations per <code>v-for</code></td><td data-label="Value">500</td></tr><tr><td data-label="Limit"><code>&lt;v-import&gt;</code> nesting depth</td><td data-label="Value">8</td></tr><tr><td data-label="Limit"><code>&lt;solid-schema&gt;</code> blocks per file</td><td data-label="Value">1</td></tr><tr><td data-label="Limit">Nested schema blocks</td><td data-label="Value">4 levels</td></tr><tr><td data-label="Limit"><code>max_blocks</code></td><td data-label="Value">1 to 50</td></tr><tr><td data-label="Limit">Sections per <code>?sections=</code> request</td><td data-label="Value">5</td></tr><tr><td data-label="Limit">App block HTML</td><td data-label="Value">64 KB</td></tr><tr><td data-label="Limit">Vendiac Business custom code layer only (<code>sections/*.html</code>, <code>styles/*.css</code>, <code>scripts/*.js</code>)</td><td data-label="Value">60 files per store, 200 KB each, 50 saved versions per file</td></tr></tbody></table></div>
+<p>The 60-file limit applies only to the optional custom code layer of a Vendiac Business store (invite-only during private development). It is not a limit of the standalone <code>.solid</code> language, compiler or CLI: a <code>.solid</code> theme is a folder of files checked with <code>vendiac theme check</code>, and the standalone engine does not count theme files against 60.</p>
+<h2 id="12-versioning-and-compatibility-policy">12. Versioning and compatibility policy</h2>
+<ul class="plain"><li>The language version is <code>1.0</code> (<code>SOLID_LANGUAGE_VERSION</code>). Theme files declare it with <code>&quot;solid_version&quot;: &quot;1.0&quot;</code> in <code>theme.json</code>.</li><li>Within 1.x, existing valid templates keep rendering the same way. New directives, filters, objects and setting types may be added, but existing names keep their meaning.</li><li>A change that would alter the output of a valid 1.0 template, or make it invalid, is only made in a new major version, announced in the changelog with a migration guide.</li><li>Deprecations are reported as warnings by <code>vendiac theme check</code> for at least one minor release before removal in a major release.</li><li>Security fixes may reject templates that were only valid because they relied on unsafe markup.</li><li>Unknown directive-like attributes (<code>v-*</code> names that are not directives) are currently kept as plain HTML attributes; do not rely on this.</li></ul>
+<h2 id="13-grammar-summary">13. Grammar summary</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="name">text</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>template    := ( schema )? node*
+schema      := &quot;&lt;solid-schema&gt;&quot; json &quot;&lt;/solid-schema&gt;&quot;
+node        := text | &quot;{{&quot; expression &quot;}}&quot; | comment | element
+comment     := &quot;&lt;!--&quot; any &quot;--&gt;&quot;
+element     := &quot;&lt;&quot; name attribute* &quot;/&quot;? &quot;&gt;&quot; node* &quot;&lt;/&quot; name &quot;&gt;&quot;
+attribute   := directive | &quot;:&quot; name &quot;=&quot; quoted-expression | name ( &quot;=&quot; value )?
+directive   := &quot;v-if&quot; | &quot;v-else-if&quot; | &quot;v-else&quot; | &quot;v-for&quot; | &quot;v-let&quot; | &quot;v-switch&quot; | &quot;v-case&quot;
+             | &quot;v-default&quot; | &quot;v-paginate&quot; | &quot;v-form&quot; | &quot;v-cache&quot; | &quot;v-cache-ttl&quot;
+expression  := ternary
+ternary     := nullish ( &quot;?&quot; ternary &quot;:&quot; ternary )?
+nullish     := or ( &quot;??&quot; or )*
+or          := and ( &quot;||&quot; and )*
+and         := equality ( &quot;&amp;&amp;&quot; equality )*
+equality    := comparison ( ( &quot;==&quot; | &quot;!=&quot; ) comparison )*
+comparison  := additive ( ( &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot; | &quot;in&quot; ) additive )*
+additive    := multiplicative ( ( &quot;+&quot; | &quot;-&quot; ) multiplicative )*
+multiplicative := unary ( ( &quot;*&quot; | &quot;/&quot; | &quot;%&quot; ) unary )*
+unary       := ( &quot;!&quot; | &quot;-&quot; | &quot;+&quot; ) unary | filtered
+filtered    := postfix ( &quot;|&quot; filter-name arguments? )*
+postfix     := primary ( &quot;.&quot; name | &quot;[&quot; expression &quot;]&quot; )*
+primary     := literal | path | &quot;(&quot; expression &quot;)&quot;</code></pre></div>
+<p><code>primary</code> includes <code>&quot;(&quot; expression &quot;)&quot;</code>, so parentheses can group any sub-expression at any depth. See <a href="#grouping-and-operator-precedence">Grouping and operator precedence</a>.</p>
+<p>See the <a href="reference/index.html">reference</a> for every directive, filter, operator, object and setting type, and the <a href="migration-from-liquid.html">migration guide</a> for Liquid equivalents.</p>
+
+  <footer class="site">
+    <span>Vendiac Company Limited</span>
+    <a href="https://github.com/Vendiac/solid">GitHub</a>
+    <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://vendiac.github.io/solid/">vendiac.github.io/solid</a>
+    <a href="mailto:support@vendiac.com">support@vendiac.com</a>
+  </footer>
+</div>
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

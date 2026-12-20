@@ -1,0 +1,23 @@
+<solid-schema>
+{
+  "name": "Footer",
+  "category": "Layout",
+  "settings": [
+    { "id": "tagline", "type": "text", "label": "Tagline", "default": "Independent goods, shipped worldwide." },
+    { "id": "show_collections", "type": "checkbox", "label": "Show collections", "default": true },
+    { "id": "copyright", "type": "text", "label": "Copyright name", "default": "" }
+  ]
+}
+</solid-schema>
+<footer class="atelier-footer">
+  <div class="atelier-footer__brand">
+    <p class="atelier-footer__name">{{ store.name }}</p>
+    <p v-if="section.settings.tagline" class="atelier-footer__tagline">{{ section.settings.tagline }}</p>
+  </div>
+  <nav v-if="section.settings.show_collections" class="atelier-footer__nav" aria-label="Collections">
+    <a href="/collections/all">All products</a>
+    
+  </nav>
+  <v-slot name="footer-blocks" />
+  <p class="atelier-footer__copy">&copy; {{ section.settings.copyright | default(store.name) }}</p>
+</footer>

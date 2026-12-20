@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default(store.name) }}</title>
+  <link rel="stylesheet" href="/theme-code/styles.css">
+  <v-slot name="head" />
+</head>
+<body class="atelier" :data-template="page.template">
+  <a class="atelier-skip" href="#MainContent">Skip to content</a>
+  <v-import name="header" />
+  <main id="MainContent" class="atelier-main" role="main">
+    <v-slot name="content" />
+  </main>
+  <v-import name="footer" />
+  <v-slot name="body-end" />
+</body>
+</html>

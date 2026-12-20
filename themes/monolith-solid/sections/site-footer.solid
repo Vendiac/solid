@@ -1,0 +1,71 @@
+<solid-schema>
+{
+  "name": "Site footer",
+  "category": "Footer",
+  "settings": [
+    { "id": "manifesto", "type": "textarea", "label": "Studio manifesto", "default": "Architectural objects for quiet rooms and deliberate work. Designed in Kyoto and Zurich, shipped worldwide." },
+    { "id": "support_email", "type": "text", "label": "Support email", "default": "concierge@kobostudio.example" },
+    { "id": "show_currency", "type": "checkbox", "label": "Show store currency", "default": true },
+    { "id": "show_engine_badge", "type": "checkbox", "label": "Show Vendiac Solid badge", "default": true },
+    { "id": "returns_url", "type": "url", "label": "Care & returns link", "default": "/collections/all" },
+    { "id": "column_style", "type": "select", "label": "Layout", "default": "4-col", "options": [
+      { "value": "4-col", "label": "Four columns" },
+      { "value": "3-col", "label": "Three columns" }
+    ] }
+  ],
+  "blocks": [{ "type": "@app" }]
+}
+</solid-schema>
+<footer class="m-footer" :data-columns="section.settings.column_style">
+  <div class="m-container">
+    <div class="m-footer__grid">
+      <div class="m-footer__brand">
+        <p class="m-brand__wordmark">{{ store.name | default("KŌBŌ STUDIO") | upper }}</p>
+        <p class="m-footer__manifesto">{{ section.settings.manifesto }}</p>
+        <p class="m-footer__contact">
+          <a class="m-text-link" :href="section.settings.returns_url">{{ section.settings.support_email | lower }}</a>
+        </p>
+      </div>
+
+      <div class="m-footer__col">
+        <h3 class="m-footer__heading">Catalog</h3>
+        <ul class="m-footer__list">
+          <li><a href="/collections/all">All Objects</a></li>
+          <li><a href="/collections/lighting">Lighting &amp; Desk</a></li>
+          <li><a href="/collections/ceramics">Ceramics &amp; Table</a></li>
+          <li><a href="/search">Search Index</a></li>
+        </ul>
+      </div>
+
+      <div class="m-footer__col">
+        <h3 class="m-footer__heading">Studio</h3>
+        <ul class="m-footer__list">
+          <li><a href="/products/kobo-01-monolith-lamp">Edition 04 Monograph</a></li>
+          <li><a :href="section.settings.returns_url">Material Dossier</a></li>
+          <li><a :href="section.settings.returns_url">Lifetime Repair Program</a></li>
+          <li><a :href="section.settings.returns_url">Trade &amp; Architects</a></li>
+        </ul>
+      </div>
+
+      <div class="m-footer__col">
+        <h3 class="m-footer__heading">Client Care</h3>
+        <ul class="m-footer__list">
+          <li><a href="/cart">Shopping Bag</a></li>
+          <li><a :href="section.settings.returns_url">Shipping &amp; Duties</a></li>
+          <li><a :href="section.settings.returns_url">30-Day Returns</a></li>
+          <li><a :href="section.settings.returns_url">Care Instructions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <v-slot name="footer-blocks" />
+
+    <div class="m-footer__bottom">
+      <p>© {{ store.founded_date | default("2026-01-01") | date("YYYY") }} {{ store.name | default("KŌBŌ STUDIO") }}. All rights reserved.</p>
+      <div class="m-footer__meta">
+        <span v-if="section.settings.show_currency">Currency: {{ store.currency | default("USD") | upper }}</span>
+        <span v-if="section.settings.show_engine_badge">Built with Vendiac Solid 1.0</span>
+      </div>
+    </div>
+  </div>
+</footer>

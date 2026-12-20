@@ -1,0 +1,34 @@
+<solid-schema>
+{
+  "name": "Hero",
+  "category": "Banners",
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Eyebrow", "default": "New season" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Made for everyday living" },
+    { "id": "subheading", "type": "textarea", "label": "Subheading", "default": "Thoughtfully designed pieces, delivered worldwide." },
+    { "id": "image", "type": "image_picker", "label": "Image" },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Shop all" },
+    { "id": "button_link", "type": "url", "label": "Button link", "default": "/collections/all" },
+    { "id": "alignment", "type": "select", "label": "Text alignment", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" }
+    ] },
+    { "id": "height", "type": "range", "label": "Height", "min": 320, "max": 800, "step": 20, "default": 520 },
+    { "id": "background", "type": "color", "label": "Background", "default": "#f6f5f2" },
+    { "id": "text_color", "type": "color", "label": "Text", "default": "#1a1a1a" }
+  ],
+  "blocks": [{ "type": "@app" }]
+}
+</solid-schema>
+<section class="atelier-hero" :data-align="section.settings.alignment">
+  <div class="atelier-hero__media" v-if="section.settings.image">
+    <img :src="section.settings.image" :alt="section.settings.heading" loading="eager">
+  </div>
+  <div class="atelier-hero__content">
+    <p v-if="section.settings.eyebrow" class="atelier-eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="atelier-hero__heading">{{ section.settings.heading }}</h1>
+    <p v-if="section.settings.subheading" class="atelier-hero__sub">{{ section.settings.subheading }}</p>
+    <a v-if="section.settings.button_label" class="atelier-button" :href="section.settings.button_link">{{ section.settings.button_label }}</a>
+    <v-slot name="app-blocks" />
+  </div>
+</section>

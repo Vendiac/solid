@@ -1,0 +1,27 @@
+<solid-schema>
+{
+  "name": "Header",
+  "category": "Layout",
+  "settings": [
+    { "id": "announcement", "type": "text", "label": "Announcement", "default": "" },
+    { "id": "show_search", "type": "checkbox", "label": "Show search", "default": true },
+    { "id": "sticky", "type": "checkbox", "label": "Sticky header", "default": true }
+  ]
+}
+</solid-schema>
+<div class="atelier-header-group">
+  <p v-if="section.settings.announcement" class="atelier-announcement">{{ section.settings.announcement }}</p>
+  <header class="atelier-header" :data-sticky="section.settings.sticky">
+    <a class="atelier-header__logo" href="/">{{ store.name }}</a>
+    <nav class="atelier-header__nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/collections/all">Shop</a>
+      
+    </nav>
+    <div class="atelier-header__actions">
+      <a v-if="section.settings.show_search" class="atelier-header__link" href="/search">Search</a>
+      <a class="atelier-header__link" href="/cart">Cart<span v-if="cart.item_count"> ({{ cart.item_count }})</span></a>
+    </div>
+  </header>
+  <v-slot name="header-after" />
+</div>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendiac Solid | Open-source storefront template language</title>
+<meta name="description" content="Vendiac Solid is an open-source template language created by Vendiac for storefront themes, with a complete 1.0 reference, language specification, Liquid migration guide, TypeScript toolkit and live playground.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="VENDIAC COMPANY LIMITED">
+<link rel="canonical" href="https://vendiac.github.io/solid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vendiac Solid">
+<meta property="og:title" content="Vendiac Solid | Open-source storefront template language">
+<meta property="og:description" content="Vendiac Solid 1.0: open-source storefront template language created by Vendiac. Complete reference, specification, Liquid migration guide and live playground.">
+<meta property="og:url" content="https://vendiac.github.io/solid/">
+<meta property="og:image" content="https://vendiac.github.io/solid/assets/favicon.png">
+<meta property="og:image:alt" content="Vendiac blue V logo">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vendiac Solid | Open-source storefront template language">
+<meta name="twitter:description" content="Vendiac Solid 1.0: open-source storefront template language created by Vendiac. Complete reference, specification and live playground.">
+<meta name="twitter:image" content="https://vendiac.github.io/solid/assets/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/reference.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Vendiac Solid","description":"Vendiac Solid is an open-source storefront template language created by Vendiac, with a TypeScript compiler and renderer and a local CLI.","codeRepository":"https://github.com/Vendiac/solid","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","version":"1.0","author":{"@type":"Organization","name":"VENDIAC COMPANY LIMITED","url":"https://vendiac.com"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14"/><path d="M3 10h14"/><path d="M3 14.5h14"/></svg><span>Menu</span></button>
+  <span class="brand brand-top"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></span>
+</div>
+<aside class="sidebar" id="sidebar" aria-label="Documentation">
+  <a class="brand" href="#overview" aria-label="Solid"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+  <nav>
+    <div class="nav-group"><p class="nav-title">Basics</p><ul class="nav-list">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#playground">Try Vendiac Solid</a></li>
+      <li><a href="#file-structure">File structure</a></li>
+      <li><a href="#typescript">TypeScript package</a></li>
+    </ul></div>
+    <div class="nav-group"><p class="nav-title">Storefront SDK</p><ul class="nav-list">
+      <li><a href="#store">store</a></li>
+      <li><a href="#products">products</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#events">Events and mount point</a></li>
+    </ul></div>
+    <div class="nav-group"><p class="nav-title">Building</p><ul class="nav-list">
+      <li><a href="#sections">Custom sections</a></li>
+      <li><a href="#solid-language">The .solid language</a></li>
+      <li><a href="#solid-schema">&lt;solid-schema&gt;</a></li>
+      <li><a href="#app-blocks">App blocks</a></li>
+      <li><a href="#ssr">Server-side rendering</a></li>
+      <li><a href="#css-scripts">Custom CSS and scripts</a></li>
+    </ul></div>
+    <div class="nav-group"><p class="nav-title">Platform</p><ul class="nav-list">
+      <li><a href="#security">Security and limits</a></li>
+    </ul></div>
+    <div class="nav-group"><p class="nav-title">Reference and guides</p><ul class="nav-list">
+      <li><a href="reference/index.html">Reference overview</a></li>
+      <li><a href="reference/directives.html">Directives and tags</a></li>
+      <li><a href="reference/filters.html">Filters</a></li>
+      <li><a href="reference/operators.html">Operators</a></li>
+      <li><a href="reference/objects.html">Commerce objects</a></li>
+      <li><a href="reference/schema.html">Schema setting types</a></li>
+      <li><a href="spec.html">Language specification</a></li>
+      <li><a href="migration-from-liquid.html">Migrate from Liquid</a></li>
+      <li><a href="benchmark.html">Render benchmark</a></li>
+    </ul></div>
+    <div class="nav-ext">
+      <a href="https://github.com/Vendiac/solid">GitHub repository</a>
+      <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://vendiac.github.io/solid/">Vendiac Solid documentation</a>
+      <a href="https://vendiac.dev">Vendiac API documentation</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="content" id="main">
+<div class="wrap">
+  <section class="hero" id="overview" aria-labelledby="hero-title">
+  <h1 id="hero-title">Solid</h1>
+  <p class="lead">The open-source storefront template language created by Vendiac. Run it in your browser or on your own computer, with no account.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="#playground">Try Vendiac Solid</a>
+    <a class="btn" href="https://github.com/Vendiac/solid">View on GitHub</a>
+  </div>
+  </section>
+
+  <section id="docs-map" aria-labelledby="docs-map-title">
+  <h2 id="docs-map-title">Vendiac Solid 1.0 documentation</h2>
+  <p>Solid is an open-source template language created by Vendiac for storefront themes. The 1.0 documentation covers the whole language:</p>
+  <div class="cards">
+    <a class="card-link" href="reference/index.html"><strong>Reference</strong><span>Every directive, tag, filter, operator, commerce object and schema setting type</span></a>
+    <a class="card-link" href="spec.html"><strong>Language specification</strong><span>v-let, comments, scope, whitespace, escaping, scoped CSS, checks, CLI and versioning</span></a>
+    <a class="card-link" href="migration-from-liquid.html"><strong>Migrate from Liquid</strong><span>Side-by-side mapping and a Product Rail section in both languages</span></a>
+    <a class="card-link" href="#playground"><strong>Playground</strong><span>Try Vendiac Solid in the browser</span></a>
+    <a class="card-link" href="benchmark.html"><strong>Render benchmark</strong><span>Recorded, reproducible compile and render measurements</span></a>
+    <a class="card-link" href="https://github.com/Vendiac/solid"><strong>GitHub</strong><span>Source, themes and CLI</span></a>
+    <a class="card-link" href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer"><strong>Discord</strong><span>Join the Vendiac Solid community</span></a>
+  </div>
+  </section>
+
+  <h2 id="introduction">Overview</h2>
+  <p><strong>Vendiac Solid</strong> is an open-source template language created by Vendiac for storefront themes. A <code>.solid</code> file is plain HTML plus <code>{{ }}</code> output, filters and attribute directives such as <code>v-if</code> and <code>v-for</code>. Solid 1.0 implements <strong>189 commerce objects</strong> (140 Liquid-compatible objects + 49 Vendiac-native) and <strong>250 filters</strong> (154 Liquid-compatible filters + 96 Vendiac-native), and the compiler checks every file before it renders, so unknown objects, filters and settings are reported with the file, line and column.</p>
+  <p>Solid is standalone and open-source: you do not need a Vendiac account or a store to use it. The compiler, renderer, browser build, CLI and two example themes (<code>themes/atelier-solid</code> and <code>themes/monolith-solid</code>) are in the <a href="https://github.com/Vendiac/solid">Vendiac/solid</a> repository under the MIT License. The source is checked by 586 core and parity tests, plus 16 CLI tests.</p>
+
+  <h2 id="getting-started">Getting started</h2>
+  <p>There are three ways to run Vendiac Solid right now. None of them needs an account, a store or a login.</p>
+  <ol class="steps">
+    <li><strong>Browser playground (nothing to install).</strong> Open <a href="#playground">Try Vendiac Solid</a> below, edit the <code>.solid</code> template in <strong>Code</strong> and the mock store data in <strong>Data</strong>, and the <strong>Output</strong> recompiles and renders as you type.</li>
+    <li><strong>Local CLI (theme development on your computer).</strong> Clone the repository and run the <code>vendiac</code> CLI against local mock store data. It needs Node.js 20 or newer and Git.
+      <div class="codeblock"><div class="codeblock-head"><span class="name">Terminal</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>git clone https://github.com/Vendiac/solid.git
+cd solid
+npm ci
+npm run build
+cd packages/cli
+npm ci
+npm run build
+
+node dist/cli.js --version
+node dist/cli.js theme init my-theme
+node dist/cli.js theme check --dir my-theme
+node dist/cli.js theme dev --dir my-theme
+node dist/cli.js theme build --dir my-theme --out out</code></pre></div>
+      <p><code>theme init</code> creates the Atelier starter theme, <code>theme check</code> compiles every <code>.solid</code> file and renders every template with mock data, <code>theme dev</code> serves a live preview at <code>http://127.0.0.1:9292</code>, and <code>theme build</code> writes static HTML for the home, product, collection, cart and search pages. The mock store data is <code>packages/cli/mock/store.json</code>; pass your own file with <code>--mock</code>.</p>
+    </li>
+    <li><strong>Node.js or browser project (use the engine in your own code).</strong> <code>@vendiac/solid</code> is not published on the npm registry yet, so install it straight from GitHub:
+      <div class="codeblock"><div class="codeblock-head"><span class="name">Terminal</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>npm install github:Vendiac/solid</code></pre></div>
+      <div class="codeblock"><div class="codeblock-head"><span class="name">render.mjs</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>import { compileSolid, renderSolid } from "@vendiac/solid";
+
+const section = compileSolid("&lt;h2&gt;{{ section.settings.heading }}&lt;/h2&gt;\n&lt;p v-for=\"item in collection.products\"&gt;{{ item.title }}: {{ item.price | money }}&lt;/p&gt;");
+if (!section.ok) throw new Error(JSON.stringify(section.diagnostics));
+
+console.log(renderSolid(section.compiled, {
+  collection: { products: [{ title: "Linen Shirt", price: 4900 }] },
+  section: { settings: { heading: "Featured" } },
+}));
+// &lt;h2&gt;Featured&lt;/h2&gt;
+// &lt;p&gt;Linen Shirt: $49.00&lt;/p&gt;</code></pre></div>
+      <p>In a browser page without a build step, load the browser build instead. It exposes the same API, including <code>compileSolid</code> and <code>renderSolid</code>, on <code>window.VendiacSolid</code>:</p>
+      <div class="codeblock"><div class="codeblock-head"><span class="name">index.html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;script src="https://vendiac.github.io/solid/assets/solid.browser.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const section = VendiacSolid.compileSolid("&lt;p&gt;{{ product.title | upper }}&lt;/p&gt;");
+  console.log(VendiacSolid.renderSolid(section.compiled, { product: { title: "Linen Shirt" } }));
+  // &lt;p&gt;LINEN SHIRT&lt;/p&gt;
+&lt;/script&gt;</code></pre></div>
+    </li>
+  </ol>
+  <div class="callout" id="vendiac-business">
+    <p><strong>Optional: Vendiac Business stores.</strong> The Vendiac Code Editor in the store admin (Online Store, then Edit code) and <code>vendiac theme pull</code> / <code>vendiac theme push</code> upload code to a live Vendiac Business store. Vendiac Business is currently invite-only during private development, so these are not needed to learn or run Solid. Everything on this site works without them.</p>
+  </div>
+
+  <h2 id="playground">Try Vendiac Solid</h2>
+  <div class="solid-tip">
+    <img class="px" src="assets/dev-mascot-cat.png" width="128" height="128" alt="" aria-hidden="true">
+    <p class="solid-tip__bubble"><strong>Tip:</strong> Change one thing at a time in <strong>Code</strong> or <strong>Data</strong> and watch <strong>Output</strong> update, so you can see exactly what each edit does.</p>
+  </div>
+  <p>Edit the <code>.solid</code> template in <strong>Code</strong> and the mock store data in <strong>Data</strong>. The <strong>Output</strong> below is produced by the same <code>compileSolid</code> and <code>renderSolid</code> engine that the CLI and Node.js package use, running in your browser through the <code>@vendiac/solid</code> browser build. Compile errors are shown with their code, line and column, exactly as <code>vendiac theme check</code> reports them.</p>
+  <div class="playground" id="pg">
+    <div class="pg-toolbar">
+      <div class="pg-tabs" role="tablist" aria-label="Playground editor">
+        <button class="pg-tab" role="tab" id="tab-code" aria-controls="pane-code" aria-selected="true" type="button">Code</button>
+        <button class="pg-tab" role="tab" id="tab-data" aria-controls="pane-data" aria-selected="false" type="button">Data</button>
+      </div>
+      <span class="pg-file" id="pg-file">sections/product-rail.solid</span>
+      <button class="pg-reset" id="pg-reset" type="button">Reset</button>
+    </div>
+    <div class="pg-editor">
+      <div class="pg-pane active" id="pane-code" role="tabpanel" aria-labelledby="tab-code"><textarea class="code" id="pg-code" spellcheck="false" aria-label="Solid template code"></textarea></div>
+      <div class="pg-pane" id="pane-data" role="tabpanel" aria-labelledby="tab-data"><textarea class="code" id="pg-data" spellcheck="false" aria-label="Mock store data (JSON)"></textarea></div>
+    </div>
+    <div class="pg-output-head"><span>Output</span><span class="pg-status" id="pg-status" aria-live="polite"></span></div>
+    <iframe class="pg-frame" id="pg-output" title="Solid output" sandbox="allow-scripts"></iframe>
+  </div>
+  <p class="pg-note">The preview runs in a sandboxed frame in your browser. Nothing you type is sent anywhere.</p>
+
+  <h2 id="file-structure">File structure</h2>
+  <p>A Vendiac Solid theme is a folder of <code>.solid</code>, JSON, CSS and JavaScript files (<code>layout/</code>, <code>templates/</code>, <code>sections/</code>, <code>snippets/</code>, <code>blocks/</code>, <code>styles/</code>, <code>scripts/</code>, <code>locales/</code> and <code>assets/</code>). The full list is in <a href="spec.html#1-files-and-document-structure">section 1 of the language specification</a>, and <code>vendiac theme init</code> creates one for you.</p>
+  <p>Separately, the custom code layer of a Vendiac Business store (optional, and invite-only during private development) uses three folders. Each folder accepts one file type, and the folder decides how the file reaches the storefront.</p>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Path</th><th>Type</th><th>Where it runs</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Path"><code>sections/*.html</code></td><td data-label="Type">Custom section</td><td data-label="Where it runs">HTML is mounted at the end of the page's main content. Inline <code>&lt;style&gt;</code> stays in the section, and inline <code>&lt;script&gt;</code> runs from the store's script bundle.</td></tr>
+      <tr><td data-label="Path"><code>styles/*.css</code></td><td data-label="Type">Custom CSS</td><td data-label="Where it runs">Loaded from the page <code>&lt;head&gt;</code> on every storefront page.</td></tr>
+      <tr><td data-label="Path"><code>scripts/*.js</code></td><td data-label="Type">Custom JavaScript</td><td data-label="Where it runs">Loaded as a same-origin script on every storefront page, after the page is parsed.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Path rules</h3>
+  <ul class="plain">
+    <li>The file name starts with a lowercase letter or a digit, followed by lowercase letters, digits, dots, underscores or hyphens, up to 80 characters before the extension.</li>
+    <li>The extension must match the folder: <code>.html</code> in <code>sections/</code>, <code>.css</code> in <code>styles/</code>, <code>.js</code> in <code>scripts/</code>.</li>
+    <li>Subfolders, uppercase letters, spaces and <code>..</code> are not allowed. The whole path is at most 100 characters.</li>
+    <li>Each file is at most 200 KB (204,800 bytes), and a store can have at most 60 custom code files.</li>
+  </ul>
+  <p>These limits apply only to this optional Vendiac Business custom code layer. They are not limits of the standalone <code>.solid</code> language, compiler or CLI.</p>
+  <h3>Order and delivery</h3>
+  <p>Enabled files are combined in their sort order, then by path. Only enabled files are delivered. The combined CSS and JavaScript are served from your store's own address with a content hash in the URL, so a new save always reaches shoppers as a fresh file.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">Public delivery URLs</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>/sites/{store-slug}/theme-code/styles.css?v={css-hash}
+/sites/{store-slug}/theme-code/scripts.js?v={js-hash}</code></pre></div>
+
+  <h2 id="typescript">TypeScript package</h2>
+  <p><code>@vendiac/solid</code> is written in TypeScript and has no runtime dependencies. It uses the same rules as the Vendiac platform.</p>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Export</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Export"><code>validPath(path)</code></td><td data-label="Description"><code>true</code> when the path is a valid Solid path.</td></tr>
+      <tr><td data-label="Export"><code>kindOf(path)</code></td><td data-label="Description"><code>"section"</code>, <code>"style"</code>, <code>"script"</code> or <code>null</code>.</td></tr>
+      <tr><td data-label="Export"><code>checkPath(path)</code></td><td data-label="Description">Validation result with a readable reason when the path is rejected.</td></tr>
+      <tr><td data-label="Export"><code>checkFile(file)</code></td><td data-label="Description">Checks the path and the 200 KB size limit of one file.</td></tr>
+      <tr><td data-label="Export"><code>checkStoreFiles(files)</code></td><td data-label="Description">Checks a store's files, including the 60 file limit and duplicate paths.</td></tr>
+      <tr><td data-label="Export"><code>deliveryOrder(files)</code></td><td data-label="Description">Enabled files in delivery order: sort order, then path.</td></tr>
+      <tr><td data-label="Export"><code>splitSection(html)</code></td><td data-label="Description">Separates section HTML from its inline scripts and removes external <code>&lt;script src&gt;</code> tags.</td></tr>
+      <tr><td data-label="Export"><code>buildBundle(files)</code></td><td data-label="Description">Combines files into the CSS bundle, the JavaScript bundle and prepared sections.</td></tr>
+      <tr><td data-label="Export"><code>createStoreApi(data)</code></td><td data-label="Description">Builds the frozen <code>window.VendiacStore</code> object from store data.</td></tr>
+      <tr><td data-label="Export"><code>formatMoney(minor, currency, lang)</code></td><td data-label="Description">Formats a price in minor units, for example <code>2500</code> to <code>$25</code>.</td></tr>
+      <tr><td data-label="Export"><code>renderPreviewDocument(files, data)</code></td><td data-label="Description">Renders a standalone preview document, as used by the playground above.</td></tr>
+      <tr><td data-label="Export"><code>escapeHtml(value)</code></td><td data-label="Description">Escapes text for safe insertion into HTML.</td></tr>
+    </tbody>
+  </table></div>
+  <p>For pages without a build step, load the browser build. It exposes the same API on <code>window.VendiacSolid</code>.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">Browser</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;script src="https://vendiac.github.io/solid/assets/solid.browser.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  VendiacSolid.validPath("styles/custom.css"); // true
+&lt;/script&gt;</code></pre></div>
+
+  <h2 id="sdk">Storefront SDK (<code>window.VendiacStore</code>)</h2>
+  <p>When a store has at least one enabled custom file, Vendiac adds the store data and <code>window.VendiacStore</code> to every storefront page. The object is frozen, so your code can read it but cannot change its shape.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">Reading store data</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>const store = window.VendiacStore;
+store.store.name;                    // "Linen and Clay"
+store.products.length;               // number of published products
+store.formatMoney(2500, "USD");      // formatted price for 25.00
+store.addToCart(store.products[0].id, 1);</code></pre></div>
+
+  <h3 id="store">store</h3>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Property"><code>store.id</code></td><td data-label="Type">string</td><td data-label="Description">The store's public ID.</td></tr>
+      <tr><td data-label="Property"><code>store.slug</code></td><td data-label="Type">string</td><td data-label="Description">The store's URL slug, for example <code>linen-and-clay</code>.</td></tr>
+      <tr><td data-label="Property"><code>store.name</code></td><td data-label="Type">string</td><td data-label="Description">The store name.</td></tr>
+      <tr><td data-label="Property"><code>store.currency</code></td><td data-label="Type">string</td><td data-label="Description">The store currency as an ISO 4217 code, for example <code>USD</code>.</td></tr>
+      <tr><td data-label="Property"><code>store.url</code></td><td data-label="Type">string</td><td data-label="Description">The base address of the storefront.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="products">products</h3>
+  <p>An array of the store's published products. Each product has these fields:</p>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Property"><code>id</code></td><td data-label="Type">string</td><td data-label="Description">The product ID, starting with <code>vprd_</code>. Pass it to <code>addToCart</code>.</td></tr>
+      <tr><td data-label="Property"><code>handle</code></td><td data-label="Type">string</td><td data-label="Description">The product's URL handle.</td></tr>
+      <tr><td data-label="Property"><code>title</code></td><td data-label="Type">string</td><td data-label="Description">The product name.</td></tr>
+      <tr><td data-label="Property"><code>description</code></td><td data-label="Type">string</td><td data-label="Description">The product description.</td></tr>
+      <tr><td data-label="Property"><code>price_minor</code></td><td data-label="Type">number</td><td data-label="Description">The price in minor units, for example <code>2500</code> for 25.00.</td></tr>
+      <tr><td data-label="Property"><code>price_formatted</code></td><td data-label="Type">string</td><td data-label="Description">The price formatted in the product currency for the page language.</td></tr>
+      <tr><td data-label="Property"><code>currency</code></td><td data-label="Type">string</td><td data-label="Description">The product currency code.</td></tr>
+      <tr><td data-label="Property"><code>image</code></td><td data-label="Type">string</td><td data-label="Description">The first product image URL, or an empty string.</td></tr>
+      <tr><td data-label="Property"><code>images</code></td><td data-label="Type">string[]</td><td data-label="Description">All product image URLs.</td></tr>
+      <tr><td data-label="Property"><code>url</code></td><td data-label="Type">string</td><td data-label="Description">The product page address.</td></tr>
+      <tr><td data-label="Property"><code>in_stock</code></td><td data-label="Type">boolean</td><td data-label="Description"><code>false</code> when the product is out of stock.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="methods">Methods</h3>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Method"><code>formatMoney(minor, currency)</code></td><td data-label="Returns">string</td><td data-label="Description">Formats a price in minor units. <code>currency</code> is optional and defaults to the store currency. Uses the page language.</td></tr>
+      <tr><td data-label="Method"><code>addToCart(productId, qty)</code></td><td data-label="Returns">boolean</td><td data-label="Description">Adds a product to the store cart. <code>qty</code> defaults to 1 and is kept between 1 and 99. Returns <code>true</code> when the item was added, and <code>false</code> when the product ID is empty. Works with Standard and Premium Theme Store carts.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="events">Events and mount point</h3>
+  <ul class="plain">
+    <li><code>vendiac:sections-mounted</code> is fired on <code>window</code> after custom sections are mounted. <code>event.detail</code> is <code>window.VendiacStore</code>. It also fires when the store has no custom sections.</li>
+    <li><code>vendiac:cart-updated</code> is fired on <code>window</code> after <code>addToCart</code>. <code>event.detail</code> contains <code>productId</code> and <code>qty</code>.</li>
+  </ul>
+  <p>Enabled sections are placed inside <code>&lt;div id="vx-custom-sections"&gt;</code>. It is appended to the end of <code>&lt;main&gt;</code>, or placed before <code>&lt;footer&gt;</code> when the page has no <code>&lt;main&gt;</code>. Each section is wrapped in <code>&lt;div class="vx-custom-section" data-section-file="sections/..."&gt;</code>.</p>
+  <p>If a theme rebuilds its main content after loading, Vendiac Solid mounts the sections again automatically.</p>
+
+  <h2 id="sections">Custom sections</h2>
+  <p>This is the Featured Product Rail starter section for the Vendiac Business custom code layer. It reads the store's live products, shows up to eight of them in a horizontally scrolling rail, and adds a product to the real cart when a shopper chooses Add to cart.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">sections/custom-rail.html</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code id="rail-example"></code></pre></div>
+  <h3>Inline scripts and strict security</h3>
+  <p>Storefronts use a strict Content Security Policy that does not allow inline scripts. When a section is saved for delivery, Vendiac Solid takes every inline <code>&lt;script&gt;</code> out of the HTML and runs it from the store's own same-origin script bundle instead. Your section behaves the same, and the page stays protected. <code>&lt;script src="..."&gt;</code> tags that load outside files are removed. Inline <code>&lt;style&gt;</code> stays inside the section.</p>
+  <p>Build product cards with DOM methods and <code>textContent</code>, as the example does, so product titles and descriptions are always shown as text.</p>
+
+  <h2 id="css-scripts">Custom CSS and scripts</h2>
+  <p>Use <code>styles/*.css</code> for styles that apply across the whole store, and <code>scripts/*.js</code> for behaviour shared by several sections. Both run on Standard themes and Premium Theme Store themes.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">styles/custom.css</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>/* Custom CSS for your Vendiac storefront.
+   Changes here apply live across all store pages once saved. */
+
+:root {
+  --vx-custom-radius: 14px;
+}</code></pre></div>
+  <p>Enabled <code>styles/*.css</code> files are combined and linked in the page <code>&lt;head&gt;</code>, after the theme styles, so your rules can adjust the theme.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">scripts/custom.js</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>// Custom storefront JavaScript.
+// window.VendiacStore provides real store products and addToCart(productId, qty).
+window.addEventListener('vendiac:sections-mounted', (e) =&gt; {
+  const store = e.detail || window.VendiacStore;
+  if (!store) return;
+});</code></pre></div>
+  <p>Enabled <code>scripts/*.js</code> files, together with the scripts taken from sections, are combined into one same-origin script that loads with <code>defer</code>. Listen for <code>vendiac:sections-mounted</code> before you look for section markup.</p>
+
+
+  <h2 id="solid-language">The .solid language</h2>
+  <p>A <code>.solid</code> file is a storefront template that Vendiac renders on the server (SSR) before the page is sent. It is plain HTML plus a small set of expressions and directives. Every <code>{{ }}</code> expression is escaped automatically, and the compiler rejects <code>&lt;script&gt;</code> tags, inline event handlers and <code>javascript:</code> URLs at compile time, before a file can be rendered.</p>
+  <h3 id="solid-security">Escaping and security rules for <code>.solid</code> files</h3>
+  <ul class="plain">
+    <li><strong>Text:</strong> every <code>{{ }}</code> output is HTML-escaped by default. <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&quot;</code> and <code>&#39;</code> become <code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;quot;</code> and <code>&amp;#39;</code>. Only trusted HTML produced by the engine itself (HTML-building filters such as <code>image_tag</code>, <code>script_tag</code> and <code>markdown</code>, and objects such as <code>powered_by_link</code>) is written unescaped. There is no raw-output directive.</li>
+    <li><strong>Attributes:</strong> dynamic attributes such as <code>:title="..."</code>, <code>:data-x="..."</code> and <code>:href="..."</code> are escaped the same way, so a value cannot close the attribute or add markup or event handlers.</li>
+    <li><strong>URLs:</strong> in <code>href</code>, <code>src</code>, <code>action</code>, <code>formaction</code>, <code>poster</code>, <code>srcset</code> and other URL attributes, <code>javascript:</code>, <code>vbscript:</code> and <code>data:</code> URLs are blocked, except safe raster <code>data:image/png</code>, <code>jpeg</code>, <code>webp</code>, <code>gif</code> and <code>avif</code> images. A literal dangerous URL is a compile error (<code>FORBIDDEN_URL</code>); a dangerous value computed at render time becomes an empty attribute.</li>
+    <li><strong>Scripts:</strong> <code>&lt;script&gt;</code> tags (<code>FORBIDDEN_SCRIPT</code>) and inline event attributes such as <code>onclick</code> (<code>FORBIDDEN_ATTR</code>) are compile errors. Storefront JavaScript goes in <code>scripts/*.js</code>.</li>
+  </ul>
+  <p>Full details are in <a href="spec.html#7-escaping-and-security">section 7 of the language specification</a>.</p>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Syntax</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Syntax"><code>{{ product.title }}</code></td><td data-label="What it does">Prints a value from one of the <a href="reference/objects.html">189 commerce objects</a> (140 Liquid-compatible + 49 Vendiac-native), for example <code>product</code>, <code>collection</code>, <code>cart</code> or <code>store</code>, or from a local variable.</td></tr>
+      <tr><td data-label="Syntax"><code>{{ item.price | money }}</code></td><td data-label="What it does">Applies one of the <a href="reference/filters.html">250 filters</a> (154 Liquid-compatible + 96 Vendiac-native), for example <code>money</code>, <code>upper</code>, <code>date</code> or <code>discount_percent</code>. An unknown filter is a compile error.</td></tr>
+      <tr><td data-label="Syntax"><code>v-if</code>, <code>v-else-if</code>, <code>v-else</code></td><td data-label="What it does">Shows an element only when a condition is true.</td></tr>
+      <tr><td data-label="Syntax"><code>v-for="(item, i) in collection.products"</code></td><td data-label="What it does">Repeats an element for each item, up to 500 items.</td></tr>
+      <tr><td data-label="Syntax"><code>:href="item.url"</code></td><td data-label="What it does">Sets an attribute from an expression. Dangerous URLs are emptied.</td></tr>
+      <tr><td data-label="Syntax"><code>&lt;v-import name="product-card" :product="item" /&gt;</code></td><td data-label="What it does">Renders a reusable <code>components/*.solid</code>, <code>snippets/*.solid</code> or <code>sections/*.solid</code> file.</td></tr>
+      <tr><td data-label="Syntax"><code>&lt;solid-schema&gt;</code></td><td data-label="What it does">Declares the section's merchant settings for the Theme Editor.</td></tr>
+      <tr><td data-label="Syntax"><code>&lt;v-slot name="app-blocks" /&gt;</code></td><td data-label="What it does">Marks where blocks from installed apps are rendered.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">sections/featured-products.solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;solid-schema&gt;
+{
+  &quot;name&quot;: &quot;Featured products&quot;,
+  &quot;category&quot;: &quot;Products&quot;,
+  &quot;settings&quot;: [
+    { &quot;id&quot;: &quot;heading&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Heading&quot;, &quot;default&quot;: &quot;Featured products&quot; },
+    { &quot;id&quot;: &quot;columns&quot;, &quot;type&quot;: &quot;range&quot;, &quot;label&quot;: &quot;Columns&quot;, &quot;min&quot;: 2, &quot;max&quot;: 4, &quot;step&quot;: 1, &quot;default&quot;: 3 },
+    { &quot;id&quot;: &quot;show_price&quot;, &quot;type&quot;: &quot;checkbox&quot;, &quot;label&quot;: &quot;Show prices&quot;, &quot;default&quot;: true },
+    { &quot;id&quot;: &quot;tint&quot;, &quot;type&quot;: &quot;color&quot;, &quot;label&quot;: &quot;Background&quot;, &quot;default&quot;: &quot;#ffffff&quot; }
+  ],
+  &quot;blocks&quot;: [{ &quot;type&quot;: &quot;@app&quot; }]
+}
+&lt;/solid-schema&gt;
+&lt;section class=&quot;vx-featured&quot; :style=&quot;&#x27;background:&#x27; + section.settings.tint&quot; :data-columns=&quot;section.settings.columns&quot;&gt;
+  &lt;h2&gt;{{ section.settings.heading }}&lt;/h2&gt;
+  &lt;div class=&quot;vx-featured__grid&quot;&gt;
+    &lt;article v-for=&quot;item in collection.products&quot; class=&quot;vx-featured__card&quot;&gt;
+      &lt;a :href=&quot;item.url&quot;&gt;&lt;img :src=&quot;item.image&quot; :alt=&quot;item.title&quot;&gt;&lt;/a&gt;
+      &lt;h3&gt;{{ item.title }}&lt;/h3&gt;
+      &lt;p v-if=&quot;section.settings.show_price&quot;&gt;{{ item.price | money }}&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+  &lt;v-slot name=&quot;app-blocks&quot; /&gt;
+&lt;/section&gt;</code></pre></div>
+
+  <h2 id="solid-schema">&lt;solid-schema&gt; and the Theme Editor</h2>
+  <p>Put one <code>&lt;solid-schema&gt;</code> block with a JSON object at the top of a section. It is removed from the rendered HTML. The Theme Editor reads it and shows one control per setting in the section's settings panel, and each setting is available in the template as <code>section.settings.&lt;id&gt;</code>. A merchant's saved value replaces the default; an invalid saved value falls back to the default.</p>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Type</th><th>Theme Editor control</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Type"><code>text</code></td><td data-label="Theme Editor control">Single-line text field</td><td data-label="Value">String</td></tr>
+      <tr><td data-label="Type"><code>textarea</code></td><td data-label="Theme Editor control">Multi-line text field</td><td data-label="Value">String</td></tr>
+      <tr><td data-label="Type"><code>richtext</code></td><td data-label="Theme Editor control">Multi-line text field</td><td data-label="Value">String, printed as escaped text</td></tr>
+      <tr><td data-label="Type"><code>color</code></td><td data-label="Theme Editor control">Colour picker with hex field</td><td data-label="Value">Hex colour such as <code>#1a1a1a</code></td></tr>
+      <tr><td data-label="Type"><code>range</code></td><td data-label="Theme Editor control">Slider with <code>min</code>, <code>max</code> and <code>step</code></td><td data-label="Value">Number within the range</td></tr>
+      <tr><td data-label="Type"><code>checkbox</code></td><td data-label="Theme Editor control">Checkbox</td><td data-label="Value"><code>true</code> or <code>false</code></td></tr>
+      <tr><td data-label="Type"><code>select</code></td><td data-label="Theme Editor control">Dropdown of <code>options</code></td><td data-label="Value">One option <code>value</code></td></tr>
+      <tr><td data-label="Type"><code>image_picker</code></td><td data-label="Theme Editor control">Image picker from the store library</td><td data-label="Value">Image URL</td></tr>
+      <tr><td data-label="Type"><code>url</code></td><td data-label="Theme Editor control">Link field</td><td data-label="Value">Safe URL</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each setting needs an <code>id</code>, a <code>type</code> and a <code>label</code>. <code>default</code>, <code>info</code> (help text under the control), and for ranges <code>min</code>, <code>max</code> and <code>step</code> are optional. A default that does not match its type is a compile error.</p>
+
+  <h2 id="app-blocks">App blocks with &lt;v-slot&gt;</h2>
+  <p>Sections choose where installed apps may add content by placing <code>&lt;v-slot name="app-blocks" /&gt;</code>, or a named target such as <code>&lt;v-slot name="product-after-price" /&gt;</code>. Each app block names its target and is rendered inside its own wrapper:</p>
+  <pre><code>&lt;div class="vendiac-app-block" data-vendiac-app-block="trust/badge" ...&gt;...&lt;/div&gt;</code></pre>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">sections/product-price.solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;div class=&quot;price&quot;&gt;{{ product.price | money }}&lt;/div&gt;
+&lt;v-slot name=&quot;product-after-price&quot; /&gt;</code></pre></div>
+  <p>An app block can be HTML or a <code>.solid</code> fragment. A fragment reads its own settings as <code>block.settings</code>, plus <code>block.app_id</code> and <code>block.handle</code>.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">blocks/badge.solid (app block)</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>&lt;solid-schema&gt;
+{ &quot;name&quot;: &quot;Trust badge&quot;, &quot;settings&quot;: [{ &quot;id&quot;: &quot;label&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Label&quot;, &quot;default&quot;: &quot;Secure checkout&quot; }] }
+&lt;/solid-schema&gt;
+&lt;span class=&quot;trust-badge&quot;&gt;{{ block.settings.label }}&lt;/span&gt;</code></pre></div>
+  <p>App block markup is sanitized and confined to its wrapper: scripts, frames, styles, <code>meta</code> and <code>link</code> tags, inline event handlers and dangerous URLs are removed, stray closing tags are dropped and unclosed tags are closed. One app block cannot change the markup around it or reach another block's wrapper attributes.</p>
+
+  <h2 id="ssr">Server-side rendering</h2>
+  <p>Vendiac compiles each <code>.solid</code> section once, caches the compiled template, and renders it on the server with the store's live data and the merchant's saved settings. Rendered sections are placed before <code>&lt;/body&gt;</code>, each inside <code>&lt;div class="vx-solid-section" data-section-file="sections/..."&gt;</code>. Measured times for real theme sections are on the <a href="benchmark.html">render benchmark</a> page.</p>
+  <div class="codeblock"><div class="codeblock-head"><span class="name">SSR with @vendiac/solid</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>import { compileSolid, renderSolid, describeSolidSchema, SolidAppBlockRegistry } from &quot;@vendiac/solid&quot;;
+
+const section = compileSolid(source);
+
+// Theme Editor: typed controls plus the merchant&#x27;s current values
+const editor = describeSolidSchema(&quot;sections/featured-products.solid&quot;, source, { heading: &quot;Sale&quot; });
+
+// Installed app blocks, routed to &lt;v-slot&gt; targets
+const apps = new SolidAppBlockRegistry();
+apps.register({ appId: &quot;trust&quot;, blockHandle: &quot;badge&quot;, target: &quot;product-after-price&quot;, template: badgeSource });
+
+const html = renderSolid(section.compiled, {
+  store: { name: &quot;Linen and Clay&quot;, currency: &quot;USD&quot; },
+  collection,
+  section: { settings: { heading: &quot;Sale&quot; } },
+  registeredAppBlocks: apps.forRender(),
+});</code></pre></div>
+
+  <h2 id="security">Security and limits</h2>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Area</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Area">Script security</td><td data-label="Rule">Custom scripts run only from the store's own origin. Inline scripts in sections are moved into the store's script bundle, and external <code>&lt;script src&gt;</code> tags are removed, so the strict Content Security Policy stays in place.</td></tr>
+      <tr><td data-label="Area">Access</td><td data-label="Rule">Only the store owner and staff with content or settings access can read or change custom code. Every change must pass the store's CSRF check.</td></tr>
+      <tr><td data-label="Area">File size</td><td data-label="Rule">At most 200 KB (204,800 bytes) per custom code file. This limit belongs to the optional Vendiac Business custom code layer, not to standalone <code>.solid</code> themes.</td></tr>
+      <tr><td data-label="Area">File count</td><td data-label="Rule">At most 60 custom code files per store, counting only the optional Vendiac Business custom code layer (<code>sections/*.html</code>, <code>styles/*.css</code>, <code>scripts/*.js</code>). The standalone <code>.solid</code> language, compiler and CLI do not apply this 60-file limit.</td></tr>
+      <tr><td data-label="Area">File paths</td><td data-label="Rule">Only <code>sections/*.html</code>, <code>styles/*.css</code> and <code>scripts/*.js</code> are accepted. Paths with <code>..</code>, <code>//</code> or subfolders are rejected, so no file can be written outside these folders.</td></tr>
+      <tr><td data-label="Area">History</td><td data-label="Rule">Up to 50 versions per file.</td></tr>
+      <tr><td data-label="Area">Preview</td><td data-label="Rule">Custom code is not injected into the theme editor preview (<code>?editor=1</code>).</td></tr>
+    </tbody>
+  </table></div>
+
+  <footer class="site">
+    <span>Vendiac Solid is open source under the MIT License.</span>
+    <span>Vendiac Company Limited</span>
+    <a href="https://github.com/Vendiac/solid">GitHub</a>
+    <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://vendiac.github.io/solid/">vendiac.github.io/solid</a>
+    <a href="mailto:support@vendiac.com">support@vendiac.com</a>
+  </footer>
+</div>
+</main>
+<script src="assets/solid.browser.js"></script>
+<script src="assets/playground.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

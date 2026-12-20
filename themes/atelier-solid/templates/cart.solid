@@ -1,0 +1,27 @@
+<section class="atelier-cart">
+  <h1>Your cart</h1>
+  <form v-if="cart.item_count" class="atelier-cart__form" method="post" action="/cart">
+    <ul class="atelier-cart__items">
+      <li v-for="line in cart.items" class="atelier-cart__line">
+        <a :href="line.url" class="atelier-cart__media"><img v-if="line.image" :src="line.image" :alt="line.title"></a>
+        <div class="atelier-cart__details">
+          <a :href="line.url">{{ line.title }}</a>
+          <p v-if="line.variant_title" class="atelier-muted">{{ line.variant_title }}</p>
+          <p>{{ line.price | money }} &times; {{ line.quantity }}</p>
+        </div>
+        <p class="atelier-cart__line-total">{{ line.line_price | money }}</p>
+      </li>
+    </ul>
+    <v-slot name="cart-after-items" />
+    <div class="atelier-cart__summary">
+      <p>Subtotal <strong>{{ cart.total_price | money_with_currency }}</strong></p>
+      <p class="atelier-muted">Taxes and shipping calculated at checkout.</p>
+      <button class="atelier-button" type="submit" name="checkout">Check out</button>
+    </div>
+  </form>
+  <div v-else class="atelier-empty-page">
+    <p>Your cart is empty.</p>
+    <a class="atelier-button" href="/collections/all">Continue shopping</a>
+  </div>
+  <v-slot name="app-blocks" />
+</section>

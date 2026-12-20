@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render benchmark | Vendiac Solid 1.0</title>
+<meta name="description" content="Vendiac Solid 1.0 reproducible render benchmark: measured compile and render latency (median, p95, p99, renders per second) of real theme sections with the Vendiac Solid reference renderer.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="VENDIAC COMPANY LIMITED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vendiac Solid">
+<meta property="og:title" content="Render benchmark | Vendiac Solid 1.0">
+<meta property="og:description" content="Vendiac Solid 1.0 reproducible render benchmark: measured compile and render latency (median, p95, p99, renders per second) of real theme sections with the Vendiac Solid reference renderer.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/reference.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14"/><path d="M3 10h14"/><path d="M3 14.5h14"/></svg><span>Menu</span></button>
+  <a class="brand brand-top" href="index.html"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+</div>
+<aside class="sidebar" id="sidebar" aria-label="Documentation">
+  <a class="brand" href="index.html" aria-label="Solid"><img class="solid-mark" src="assets/solid-logo-white.png" alt="" width="1024" height="1024" aria-hidden="true"><span class="brand-name">Solid</span></a>
+  <nav>
+    <div class="nav-group"><p class="nav-title">Basics</p><ul class="nav-list"><li><a href="index.html">Overview</a></li><li><a href="index.html#playground">Playground</a></li></ul></div><div class="nav-group"><p class="nav-title">Reference</p><ul class="nav-list"><li><a href="reference/index.html">Reference overview</a></li><li><a href="reference/directives.html">Directives and tags</a></li><li><a href="reference/filters.html">Filters</a></li><li><a href="reference/operators.html">Operators</a></li><li><a href="reference/objects.html">Commerce objects</a></li><li><a href="reference/schema.html">Schema setting types</a></li></ul></div><div class="nav-group"><p class="nav-title">Guides</p><ul class="nav-list"><li><a href="spec.html">Language specification</a></li><li><a href="migration-from-liquid.html">Migrate from Liquid</a></li><li><a href="benchmark.html" aria-current="page">Render benchmark</a></li></ul></div>
+    <div class="nav-ext">
+      <a href="https://github.com/Vendiac/solid">GitHub repository</a>
+      <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://vendiac.github.io/solid/">Vendiac Solid documentation</a>
+      <a href="https://vendiac.dev">Vendiac API documentation</a>
+    </div>
+  </nav>
+</aside>
+<main class="content" id="main">
+<div class="wrap">
+  <p class="eyebrow">Vendiac Solid 1.0</p>
+  <h1>Render benchmark</h1>
+  <p class="lead">Recorded, reproducible compile and render measurements for real Vendiac Solid theme sections.</p>
+<p>Solid is an open-source template language created by Vendiac. This page records a real run of the reproducible render benchmark in <code>benchmarks/render-bench.mjs</code>. It measures the <code>@vendiac/solid</code> reference renderer on real sections and templates from the bundled Atelier and Monolith themes, using each theme's mock store data.</p>
+<h2 id="run">Reproduce</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="name">shell</span><button class="copy" type="button" data-copy>Copy</button></div><pre><code>npm ci
+npm run bench
+node benchmarks/render-bench.mjs --iterations 5000 --json</code></pre></div>
+<h2 id="method">Method</h2>
+<ul class="plain">
+<li>Each section is compiled with its theme's import map (snippets, sections and components), as <code>renderThemeSection</code> does, and rendered with the theme's mock store.</li>
+<li><strong>compile (no cache) + render</strong> parses, validates and renders on every iteration (<code>noCache: true</code>).</li>
+<li><strong>compile (cached) + render</strong> uses the engine's compiled-AST cache, as a server does for unchanged files.</li>
+<li><strong>render only (precompiled)</strong> renders an already compiled template.</li>
+<li>Each measurement runs 200 warm-up iterations, then at least 1,000 timed iterations (2,000 by default). Median, p95 and p99 are computed from the sorted per-iteration times; ops/sec is iterations divided by total elapsed time.</li>
+<li>Numbers depend on hardware, Node version and system load. Compare runs on the same machine.</li>
+</ul>
+<h2 id="results">Recorded results</h2>
+<pre class="bench"><code>Vendiac Solid 1.0 render benchmark
+Node v24.24.0 (V8 13.6.233.17-node.66) on Linux 6.12.115+ x64
+CPU: Intel(R) Xeon(R) Processor (8 logical cores), RAM: 15.6 GB
+Iterations: 2000 per measurement, after 200 warm-up iterations. Times in milliseconds.
+Measured at: 2026-12-20T02:45:36.246Z
+
+Section                                   Measurement                  HTML chars  median    p95    p99   mean  ops/sec
+----------------------------------------  ---------------------------  ----------  ------  -----  -----  -----  -------
+atelier-solid/hero.solid                  compile (no cache) + render         406   0.100  0.191  0.266  0.112    8,879
+atelier-solid/hero.solid                  compile (cached) + render           406   0.026  0.029  0.106  0.028   35,674
+atelier-solid/hero.solid                  render only (precompiled)           406   0.008  0.015  0.046  0.010   97,165
+atelier-solid/featured-products.solid     compile (no cache) + render        1504   0.181  0.308  0.367  0.193    5,156
+atelier-solid/featured-products.solid     compile (cached) + render          1504   0.100  0.118  0.219  0.105    9,503
+atelier-solid/featured-products.solid     render only (precompiled)          1504   0.081  0.102  0.197  0.085   11,679
+atelier-solid/templates/product.solid     compile (no cache) + render         741   0.170  0.223  0.318  0.178    5,601
+atelier-solid/templates/product.solid     compile (cached) + render           741   0.033  0.040  0.051  0.035   28,819
+atelier-solid/templates/product.solid     render only (precompiled)           741   0.014  0.015  0.023  0.015   66,572
+atelier-solid/templates/collection.solid  compile (no cache) + render        1457   0.149  0.168  0.302  0.155    6,465
+atelier-solid/templates/collection.solid  compile (cached) + render          1457   0.095  0.108  0.204  0.098   10,187
+atelier-solid/templates/collection.solid  render only (precompiled)          1457   0.077  0.088  0.183  0.080   12,506
+monolith-solid/hero-editorial.solid       compile (no cache) + render        1479   0.309  0.346  0.474  0.317    3,150
+monolith-solid/hero-editorial.solid       compile (cached) + render          1479   0.096  0.106  0.144  0.098   10,209
+monolith-solid/hero-editorial.solid       render only (precompiled)          1479   0.021  0.022  0.035  0.022   45,418
+monolith-solid/featured-collection.solid  compile (no cache) + render       12934   0.829  1.053  1.192  0.856    1,168
+monolith-solid/featured-collection.solid  compile (cached) + render         12934   0.430  0.476  0.640  0.443    2,254
+monolith-solid/featured-collection.solid  render only (precompiled)         12934   0.354  0.404  0.564  0.366    2,733
+monolith-solid/templates/product.solid    compile (no cache) + render       13429   3.416  3.782  4.059  3.459      289
+monolith-solid/templates/product.solid    compile (cached) + render         13429   0.381  0.430  0.628  0.392    2,549
+monolith-solid/templates/product.solid    render only (precompiled)         13429   0.298  0.320  0.471  0.303    3,297
+
+Cold compile (first compile, empty cache): hero.solid 0.372 ms, featured-products.solid 0.187 ms, templates/product.solid 0.235 ms, templates/collection.solid 0.124 ms, hero-editorial.solid 0.482 ms, featured-collection.solid 0.561 ms, templates/product.solid 3.070 ms</code></pre>
+<p>Machine-readable results from the same run: <a href="../benchmarks/results.json">benchmarks/results.json</a>. Raw output: <a href="../benchmarks/results.txt">benchmarks/results.txt</a>.</p>
+<p>The Atelier theme keeps its product and collection pages in <code>templates/product.solid</code> and <code>templates/collection.solid</code>; the Monolith product page is <code>themes/monolith-solid/templates/product.solid</code>.</p>
+  <footer class="site">
+    <span>Vendiac Company Limited</span>
+    <a href="https://github.com/Vendiac/solid">GitHub</a>
+    <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://vendiac.github.io/solid/">vendiac.github.io/solid</a>
+    <a href="mailto:support@vendiac.com">support@vendiac.com</a>
+  </footer>
+</div>
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

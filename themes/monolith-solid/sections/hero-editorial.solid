@@ -1,0 +1,61 @@
+<solid-schema>
+{
+  "name": "Editorial hero",
+  "category": "Banners",
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Eyebrow label", "default": "EDITION 04 · ARCHITECTURAL OBJECTS" },
+    { "id": "heading", "type": "text", "label": "Display heading", "default": "Quiet instruments for considered spaces." },
+    { "id": "subheading", "type": "textarea", "label": "Subheading", "default": "Machined 6061 aluminum, unglazed Shigaraki stoneware, and solid C360 brass—engineered in small numbered runs between Kyoto and Zurich." },
+    { "id": "primary_label", "type": "text", "label": "Primary CTA label", "default": "Explore Edition 04" },
+    { "id": "primary_url", "type": "url", "label": "Primary CTA link", "default": "/collections/all" },
+    { "id": "secondary_label", "type": "text", "label": "Secondary CTA label", "default": "View KŌBŌ-01 Lamp" },
+    { "id": "secondary_url", "type": "url", "label": "Secondary CTA link", "default": "/products/kobo-01-monolith-lamp" },
+    { "id": "hero_image", "type": "image_picker", "label": "Hero editorial artwork" },
+    { "id": "caption", "type": "text", "label": "Artwork caption", "default": "FIG. 01 — KŌBŌ-01 MONOLITH TASK LAMP IN ANODIZED OBSIDIAN" },
+    { "id": "min_height", "type": "range", "label": "Hero min-height (px)", "min": 480, "max": 860, "step": 20, "default": 680 },
+    { "id": "layout", "type": "select", "label": "Split layout", "default": "media-right", "options": [
+      { "value": "media-right", "label": "Editorial left, artwork right" },
+      { "value": "media-left", "label": "Artwork left, editorial right" }
+    ] },
+    { "id": "surface_color", "type": "color", "label": "Surface tint", "default": "#F8F7F4" },
+    { "id": "show_metrics", "type": "checkbox", "label": "Show architectural spec strip", "default": true }
+  ],
+  "blocks": [{ "type": "@app" }]
+}
+</solid-schema>
+<section class="m-hero" :data-layout="section.settings.layout">
+  <div class="m-container m-hero__grid">
+    <div class="m-hero__copy">
+      <p v-if="section.settings.eyebrow" class="m-eyebrow">{{ section.settings.eyebrow | upper }}</p>
+      <h1 class="m-hero__title">{{ section.settings.heading }}</h1>
+      <p v-if="section.settings.subheading" class="m-hero__sub">{{ section.settings.subheading }}</p>
+      <div class="m-hero__ctas">
+        <a v-if="section.settings.primary_label" class="m-btn m-btn--primary" :href="section.settings.primary_url">{{ section.settings.primary_label }}</a>
+        <a v-if="section.settings.secondary_label" class="m-btn m-btn--ghost" :href="section.settings.secondary_url">{{ section.settings.secondary_label }}</a>
+      </div>
+
+      <dl v-if="section.settings.show_metrics" class="m-hero__metrics">
+        <div class="m-metric">
+          <dt>Tolerance</dt>
+          <dd>±0.05 mm CNC</dd>
+        </div>
+        <div class="m-metric">
+          <dt>Catalog</dt>
+          <dd>{{ products | length }} Objects</dd>
+        </div>
+        <div class="m-metric">
+          <dt>Warranty</dt>
+          <dd>Lifetime Repair</dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure class="m-hero__media">
+      <div class="m-hero__frame">
+        <img v-if="section.settings.hero_image" :src="section.settings.hero_image" :alt="section.settings.heading" loading="eager">
+        <img v-else-if="product.image" :src="product.image" :alt="product.title" loading="eager">
+      </div>
+      <figcaption v-if="section.settings.caption" class="m-caption">{{ section.settings.caption }}</figcaption>
+    </figure>
+  </div>
+</section>

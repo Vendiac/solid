@@ -1,0 +1,20 @@
+{
+  "store": { "id": "vnd_demo", "name": "Atelier Demo", "currency": "USD", "url": "" },
+  "products": [
+    { "id": "vprd_1", "handle": "linen-shirt", "title": "Linen Shirt", "description": "Breathable washed linen with a relaxed fit.", "price": 4900, "image": "", "images": [], "url": "/products/linen-shirt", "in_stock": true },
+    { "id": "vprd_2", "handle": "clay-mug", "title": "Clay Mug", "description": "Hand-thrown stoneware mug, 300 ml.", "price": 1800, "image": "", "images": [], "url": "/products/clay-mug", "in_stock": true },
+    { "id": "vprd_3", "handle": "wool-throw", "title": "Wool Throw", "description": "Soft merino throw blanket.", "price": 8900, "image": "", "images": [], "url": "/products/wool-throw", "in_stock": false },
+    { "id": "vprd_4", "handle": "oak-tray", "title": "Oak Tray", "description": "Solid oak serving tray.", "price": 3600, "image": "", "images": [], "url": "/products/oak-tray", "in_stock": true }
+  ],
+  "collections": [],
+  "cart": {
+    "items": [
+      { "title": "Linen Shirt", "variant_title": "M / Sand", "price": 4900, "quantity": 2, "line_price": 9800, "url": "/products/linen-shirt", "image": "" }
+    ],
+    "item_count": 2,
+    "total_price": 9800
+  },
+  "app_blocks": [
+    { "app_id": "trust-badges", "handle": "badge", "target": "product-after-price", "template": "<p class=\"demo-trust\">{{ block.settings.label }}</p>", "settings": { "label": "Secure checkout · 30-day returns" }, "templates": ["product"] }
+  ]
+}

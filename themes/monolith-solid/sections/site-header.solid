@@ -1,0 +1,66 @@
+<solid-schema>
+{
+  "name": "Site header",
+  "category": "Header",
+  "settings": [
+    { "id": "brand_label", "type": "text", "label": "Brand wordmark", "default": "KŌBŌ STUDIO" },
+    { "id": "logo_image", "type": "image_picker", "label": "Optional logo image" },
+    { "id": "sticky", "type": "checkbox", "label": "Sticky header", "default": true },
+    { "id": "show_search", "type": "checkbox", "label": "Show search trigger", "default": true },
+    { "id": "nav_style", "type": "select", "label": "Navigation layout", "default": "split", "options": [
+      { "value": "split", "label": "Wordmark left, nav center" },
+      { "value": "minimal", "label": "Compact inline" }
+    ] },
+    { "id": "journal_url", "type": "url", "label": "Journal link", "default": "/collections/all" }
+  ],
+  "blocks": []
+}
+</solid-schema>
+<header class="m-header" :data-sticky="section.settings.sticky" :data-layout="section.settings.nav_style">
+  <div class="m-container m-header__inner">
+    <div class="m-header__left">
+      <button class="m-icon-btn m-header__menu-btn" type="button" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <line x1="2" y1="6" x2="18" y2="6" />
+          <line x1="2" y1="14" x2="18" y2="14" />
+        </svg>
+      </button>
+      <a class="m-brand" href="/">
+        <img v-if="section.settings.logo_image" class="m-brand__img" :src="section.settings.logo_image" :alt="store.name | default(section.settings.brand_label)">
+        <span v-else class="m-brand__wordmark">{{ store.name | default(section.settings.brand_label) | upper }}</span>
+      </a>
+    </div>
+
+    <nav class="m-nav" aria-label="Primary navigation">
+      <a class="m-nav__link" href="/collections/all">Objects</a>
+      <a class="m-nav__link" href="/collections/lighting">Lighting</a>
+      <a class="m-nav__link" href="/collections/ceramics">Ceramics</a>
+      <a class="m-nav__link" :href="section.settings.journal_url">Craft</a>
+      <a class="m-nav__link" href="/search">Index</a>
+    </nav>
+
+    <div class="m-header__actions">
+      <button v-if="section.settings.show_search" class="m-header__action" type="button" data-action="open-search" aria-label="Search catalog">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" />
+          <line x1="13.5" y1="13.5" x2="18" y2="18" />
+        </svg>
+        <span class="m-header__action-label">Search</span>
+      </button>
+      <button class="m-header__action m-header__cart-btn" type="button" data-action="open-cart" aria-label="Open shopping bag">
+        <span class="m-header__action-label">Bag</span>
+        <span class="m-cart-count" data-cart-count>{{ cart.item_count | default(0) }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="m-mobile-nav" data-mobile-nav hidden>
+    <div class="m-container m-mobile-nav__inner">
+      <a class="m-mobile-nav__link" href="/collections/all">All Objects</a>
+      <a class="m-mobile-nav__link" href="/collections/lighting">Lighting &amp; Desk</a>
+      <a class="m-mobile-nav__link" href="/collections/ceramics">Ceramics &amp; Table</a>
+      <a class="m-mobile-nav__link" href="/search">Search Index</a>
+      <a class="m-mobile-nav__link" href="/cart">Shopping Bag ({{ cart.item_count | default(0) }})</a>
+    </div>
+  </div>
+</header>

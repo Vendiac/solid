@@ -1,0 +1,53 @@
+<solid-schema>
+{
+  "name": "Architectural values strip",
+  "category": "Editorial",
+  "settings": [
+    { "id": "enabled", "type": "checkbox", "label": "Show values strip", "default": true },
+    { "id": "item_1_title", "type": "text", "label": "Pillar 1 title", "default": "Precision Anodized" },
+    { "id": "item_1_note", "type": "text", "label": "Pillar 1 note", "default": "Bead-blasted 6061-T6 aluminum" },
+    { "id": "item_2_title", "type": "text", "label": "Pillar 2 title", "default": "Kyoto & Zurich" },
+    { "id": "item_2_note", "type": "text", "label": "Pillar 2 note", "default": "Small-batch numbered production" },
+    { "id": "item_3_title", "type": "text", "label": "Pillar 3 title", "default": "Lifetime Service" },
+    { "id": "item_3_note", "type": "text", "label": "Pillar 3 note", "default": "Modular, user-serviceable parts" },
+    { "id": "item_4_title", "type": "text", "label": "Pillar 4 title", "default": "Global Dispatch" },
+    { "id": "item_4_note", "type": "text", "label": "Pillar 4 note", "default": "Climate-compensated express courier" },
+    { "id": "border_color", "type": "color", "label": "Hairline color", "default": "#E6E3DC" }
+  ],
+  "blocks": []
+}
+</solid-schema>
+<section v-if="section.settings.enabled" class="m-values" aria-label="Studio principles">
+  <div class="m-container">
+    <ul class="m-values__grid">
+      <li class="m-values__item">
+        <span class="m-values__idx">01</span>
+        <div>
+          <p class="m-values__title">{{ section.settings.item_1_title }}</p>
+          <p class="m-values__note">{{ section.settings.item_1_note }}</p>
+        </div>
+      </li>
+      <li class="m-values__item">
+        <span class="m-values__idx">02</span>
+        <div>
+          <p class="m-values__title">{{ section.settings.item_2_title }}</p>
+          <p class="m-values__note">{{ section.settings.item_2_note }}</p>
+        </div>
+      </li>
+      <li class="m-values__item">
+        <span class="m-values__idx">03</span>
+        <div>
+          <p class="m-values__title">{{ section.settings.item_3_title }}</p>
+          <p class="m-values__note">{{ section.settings.item_3_note }}</p>
+        </div>
+      </li>
+      <li class="m-values__item">
+        <span class="m-values__idx">04</span>
+        <div>
+          <p class="m-values__title">{{ section.settings.item_4_title }}</p>
+          <p class="m-values__note">{{ section.settings.item_4_note }}</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

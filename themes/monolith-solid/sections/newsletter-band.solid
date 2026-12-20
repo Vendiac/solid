@@ -1,0 +1,33 @@
+<solid-schema>
+{
+  "name": "Newsletter dispatch",
+  "category": "Marketing",
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Eyebrow", "default": "STUDIO DISPATCH" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Private access to numbered editions." },
+    { "id": "subcopy", "type": "textarea", "label": "Description", "default": "Six letters a year—studio prototypes, kiln openings, and architectural essays. Never promotional noise." },
+    { "id": "button_label", "type": "text", "label": "Button label", "default": "Subscribe" },
+    { "id": "show_privacy_note", "type": "checkbox", "label": "Show privacy note", "default": true },
+    { "id": "bg_color", "type": "color", "label": "Background", "default": "#111111" }
+  ],
+  "blocks": []
+}
+</solid-schema>
+<section class="m-newsletter">
+  <div class="m-container m-newsletter__inner">
+    <div class="m-newsletter__copy">
+      <p v-if="section.settings.eyebrow" class="m-eyebrow m-eyebrow--inv">{{ section.settings.eyebrow | upper }}</p>
+      <h2 class="m-newsletter__title">{{ section.settings.heading }}</h2>
+      <p v-if="section.settings.subcopy" class="m-newsletter__sub">{{ section.settings.subcopy }}</p>
+    </div>
+    <form class="m-newsletter__form" method="post" action="/newsletter" data-newsletter-form>
+      <label class="m-sr-only" for="NewsletterEmail">Email address</label>
+      <div class="m-newsletter__row">
+        <input id="NewsletterEmail" class="m-newsletter__input" type="email" name="email" placeholder="architect@studio.com" required>
+        <button class="m-btn m-btn--inv" type="submit">{{ section.settings.button_label }}</button>
+      </div>
+      <p v-if="section.settings.show_privacy_note" class="m-newsletter__note">Unsubscribe in one click. Powered by Vendiac Solid 1.0.</p>
+      <p class="m-newsletter__status" data-newsletter-status aria-live="polite"></p>
+    </form>
+  </div>
+</section>

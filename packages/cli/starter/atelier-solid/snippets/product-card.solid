@@ -1,0 +1,11 @@
+<solid-schema>
+{ "name": "Product card", "props": ["item"] }
+</solid-schema>
+<article class="atelier-card">
+  <a class="atelier-card__media" :href="item.url">
+    <img v-if="item.image" :src="item.image" :alt="item.title" loading="lazy">
+  </a>
+  <h3 class="atelier-card__title"><a :href="item.url">{{ item.title }}</a></h3>
+  <p class="atelier-card__price">{{ item.price | money }}</p>
+  <p v-if="item.in_stock == false" class="atelier-card__badge">Sold out</p>
+</article>

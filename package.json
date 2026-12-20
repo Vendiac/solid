@@ -1,0 +1,50 @@
+{
+  "name": "@vendiac/solid",
+  "version": "0.1.0",
+  "description": "Vendiac Solid — the TypeScript toolkit for the Vendiac storefront code layer: Solid file rules, section preparation for strict CSP, and the window.VendiacStore storefront SDK.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": "./docs/assets/solid.browser.js"
+  },
+  "files": [
+    "dist",
+    "docs/assets/solid.browser.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vendiac/solid.git"
+  },
+  "homepage": "https://vendiac.github.io/solid/",
+  "bugs": {
+    "url": "https://github.com/Vendiac/solid/issues"
+  },
+  "keywords": [
+    "vendiac",
+    "solid",
+    "storefront",
+    "themes",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-browser.mjs",
+    "test": "tsc -p tsconfig.json && node scripts/build-browser.mjs && node --test test/*.test.mjs test/parity/*.test.mjs",
+    "prepare": "npm run build",
+    "prepack": "npm run build",
+    "bench": "npm run build && node benchmarks/render-bench.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Monolith",
+  "engine": "vendiac-solid",
+  "solid_version": "1.0",
+  "theme_version": "1.0.0",
+  "author": "Vendiac Design Studio",
+  "description": "Editorial architectural luxury flagship theme showcasing every Vendiac Solid 1.0 capability: schemas, slots, app blocks, filters, and strict-CSP SSR.",
+  "templates": [
+    "home",
+    "product",
+    "collection",
+    "cart",
+    "search"
+  ]
+}

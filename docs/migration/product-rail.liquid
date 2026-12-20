@@ -1,0 +1,64 @@
+<section class="product-rail">
+  <style>
+    .product-rail .product-rail__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; }
+    .product-rail .product-rail__price--sale { color: #b42318; }
+    @media (max-width: 749px) { .product-rail .product-rail__list { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+
+  <h2 class="product-rail__heading">{{ section.settings.heading | default: 'Featured products' }}</h2>
+
+  {% assign items = collection.products | limit: section.settings.limit %}
+  <ul class="product-rail__list">
+    {% for item in items %}
+      {% assign on_sale = false %}
+      {% if item.compare_at_price > item.price %}
+        {% assign on_sale = true %}
+      {% endif %}
+      <li class="product-rail__item">
+        <a class="product-rail__link" href="{{ item.url }}">
+          {{ item.image | image_url: width: 600 | image_tag: alt: item.title }}
+          <h3 class="product-rail__title">{{ item.title | escape }}</h3>
+        </a>
+        {% if section.settings.show_vendor %}
+          <p class="product-rail__vendor">{{ item.vendor | escape }}</p>
+        {% endif %}
+        <p class="product-rail__prices">
+          <span class="product-rail__price {% if on_sale %}product-rail__price--sale{% endif %}">{{ item.price | money }}</span>
+          {% if on_sale %}
+            <s class="product-rail__compare">{{ item.compare_at_price | money }}</s>
+          {% endif %}
+        </p>
+        {% if item.in_stock == false %}
+          <span class="product-rail__badge">Sold out</span>
+        {% elsif on_sale %}
+          {% assign saved = item.compare_at_price | minus: item.price | times: 100 | divided_by: item.compare_at_price %}
+          <span class="product-rail__badge">Save {{ saved }}%</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if items.size == 0 %}
+    <p class="product-rail__empty">No products yet.</p>
+  {% endif %}
+
+  {% for block in section.blocks %}
+    {% if block.type == '@app' %}
+      {% render block %}
+    {% endif %}
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Product rail",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Product rail" }]
+}
+{% endschema %}

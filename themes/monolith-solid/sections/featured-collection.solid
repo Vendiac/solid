@@ -1,0 +1,42 @@
+<solid-schema>
+{
+  "name": "Featured collection",
+  "category": "Products",
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Eyebrow", "default": "CURATED ARCHIVE" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Objects of permanence" },
+    { "id": "description", "type": "textarea", "label": "Intro copy", "default": "Every piece is machined or kiln-fired to age gracefully on a working desk or dining table." },
+    { "id": "collection", "type": "collection", "label": "Collection" },
+    { "id": "limit", "type": "range", "label": "Objects to display", "min": 4, "max": 12, "step": 2, "default": 8 },
+    { "id": "columns", "type": "select", "label": "Desktop columns", "default": "4", "options": [
+      { "value": "3", "label": "3 columns" },
+      { "value": "4", "label": "4 columns" }
+    ] },
+    { "id": "show_view_all", "type": "checkbox", "label": "Show View All link", "default": true },
+    { "id": "view_all_url", "type": "url", "label": "View All URL", "default": "/collections/all" }
+  ],
+  "blocks": [{ "type": "@app" }]
+}
+</solid-schema>
+<section class="m-section m-featured" :data-columns="section.settings.columns">
+  <div class="m-container">
+    <div class="m-section-head">
+      <div class="m-section-head__left">
+        <p v-if="section.settings.eyebrow" class="m-eyebrow">{{ section.settings.eyebrow | upper }}</p>
+        <h2 class="m-section-title">{{ section.settings.heading }}</h2>
+        <p v-if="section.settings.description" class="m-section-sub">{{ section.settings.description }}</p>
+      </div>
+      <div class="m-section-head__right">
+        <span class="m-count-pill">{{ collection.products | length }} objects</span>
+        <a v-if="section.settings.show_view_all" class="m-text-link" :href="section.settings.view_all_url">View full index</a>
+      </div>
+    </div>
+
+    <div class="m-grid" v-if="collection.products | length">
+      <div v-for="(item, i) in collection.products" v-if="i < section.settings.limit" class="m-grid__cell">
+        <v-import name="product-card" :item="item" />
+      </div>
+    </div>
+    <p v-else class="m-empty">No objects are currently published in this edition.</p>
+  </div>
+</section>

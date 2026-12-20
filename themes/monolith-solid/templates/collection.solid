@@ -1,0 +1,43 @@
+<section class="m-section m-collection">
+  <div class="m-container">
+    <header class="m-collection__head">
+      <div>
+        <p class="m-eyebrow">COLLECTION INDEX</p>
+        <h1 class="m-display-h1">{{ collection.title | default("All Objects") }}</h1>
+        <p v-if="collection.description" class="m-section-sub">{{ collection.description }}</p>
+        <p v-else class="m-section-sub">Numbered architectural instruments for lighting, desk organization, and daily ritual.</p>
+      </div>
+      <span class="m-count-pill" data-collection-count>{{ collection.products | length }} objects</span>
+    </header>
+
+    <div class="m-toolbar">
+      <div class="m-toolbar__filters" role="group" aria-label="Filter by category">
+        <button type="button" class="m-chip m-chip--active" data-filter-cat="all">All</button>
+        <button type="button" class="m-chip" data-filter-cat="lighting">Lighting</button>
+        <button type="button" class="m-chip" data-filter-cat="desk">Desk</button>
+        <button type="button" class="m-chip" data-filter-cat="ceramics">Ceramics</button>
+      </div>
+      <div class="m-toolbar__sort">
+        <label class="m-sort-label" for="CollectionSort">Sort</label>
+        <select id="CollectionSort" class="m-select" data-collection-sort>
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="title-asc">Alphabetical</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="m-grid" data-collection-grid v-if="collection.products | length">
+      <div v-for="item in collection.products" class="m-grid__cell">
+        <v-import name="product-card" :item="item" />
+      </div>
+    </div>
+    <div v-else class="m-empty-box">
+      <p class="m-empty">No objects in this collection yet.</p>
+      <a class="m-btn m-btn--outline" href="/">Return home</a>
+    </div>
+
+    <v-slot name="app-blocks" />
+  </div>
+</section>

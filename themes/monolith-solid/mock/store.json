@@ -1,0 +1,1104 @@
+{
+  "store": {
+    "id": "vnd_kobo_studio",
+    "name": "KŌBŌ STUDIO",
+    "currency": "USD",
+    "url": "https://kobostudio.vendiac.com",
+    "founded_date": "2026-01-01T00:00:00Z"
+  },
+  "products": [
+    {
+      "id": "vprd_kobo_01",
+      "handle": "kobo-01-monolith-lamp",
+      "title": "KŌBŌ-01 Monolith Task Lamp",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-01-OBS",
+      "category": "lighting",
+      "material": "6061-T6 Anodized Aluminum",
+      "dimensions": "340 × 190 × 390 mm · 2.1 kg",
+      "origin": "Zurich, Switzerland",
+      "finish": "Anodized Obsidian",
+      "badge": "Edition 04",
+      "description": "Machined from a single billet of aerospace-grade 6061-T6 aluminum with a cantilevered 97+ CRI optical diffuser and weighted solid C360 brass stepless dimmer collar.",
+      "price": 34000,
+      "compare_at_price": 39000,
+      "image": "https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1772108134053-b2412baf8a2b?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/kobo-01-monolith-lamp",
+      "in_stock": true,
+      "inventory_quantity": 14,
+      "created_at": "2026-09-15T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Anodized Obsidian"
+        },
+        {
+          "name": "Raw Silver"
+        },
+        {
+          "name": "Warm Bronze"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_01_obs",
+          "title": "Anodized Obsidian",
+          "price": 34000
+        },
+        {
+          "id": "var_01_slv",
+          "title": "Raw Silver",
+          "price": 34000
+        },
+        {
+          "id": "var_01_brz",
+          "title": "Warm Bronze",
+          "price": 36500
+        }
+      ],
+      "sizes": [
+        "EU / UK / US Universal 24V",
+        "Japan 100V"
+      ]
+    },
+    {
+      "id": "vprd_kobo_02",
+      "handle": "sora-porcelain-pour-over",
+      "title": "Sora Matte Porcelain Pour-Over Set",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-02-SHG",
+      "category": "ceramics",
+      "material": "Shigaraki Stoneware & Glass",
+      "dimensions": "118 × 118 × 210 mm · 400 ml",
+      "origin": "Shigaraki, Japan",
+      "finish": "Chalk Stoneware",
+      "badge": "New",
+      "description": "Hand-thrown matte porcelain dripper with calibrated internal ribs paired with a laboratory-grade borosilicate carafe for clean, balanced thermal extraction.",
+      "price": 11800,
+      "compare_at_price": 0,
+      "image": "https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/sora-porcelain-pour-over",
+      "in_stock": true,
+      "inventory_quantity": 22,
+      "created_at": "2026-10-02T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Chalk Stoneware"
+        },
+        {
+          "name": "Anodized Obsidian"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_02_chk",
+          "title": "Chalk Stoneware",
+          "price": 11800
+        },
+        {
+          "id": "var_02_ink",
+          "title": "Iron Charcoal",
+          "price": 12400
+        }
+      ],
+      "sizes": [
+        "400 ml (1–2 Cups)",
+        "650 ml (3–4 Cups)"
+      ]
+    },
+    {
+      "id": "vprd_kobo_03",
+      "handle": "machined-aluminum-valet-tray",
+      "title": "Machined 6061 Aluminum Valet Tray",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-03-SLV",
+      "category": "desk",
+      "material": "Bead-Blasted Aluminum",
+      "dimensions": "240 × 125 × 18 mm · 680 g",
+      "origin": "Zurich, Switzerland",
+      "finish": "Bead-Blasted Silver",
+      "badge": "",
+      "description": "Dual-compartment architectural desk tray milled from a solid aluminum block with micro-chamfered rims and a recessed cork base that rests silently on timber or stone.",
+      "price": 9500,
+      "compare_at_price": 0,
+      "image": "https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1518118014377-ce94f3eae7af?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/machined-aluminum-valet-tray",
+      "in_stock": true,
+      "inventory_quantity": 19,
+      "created_at": "2026-08-18T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Bead-Blasted Silver"
+        },
+        {
+          "name": "Space Grey"
+        },
+        {
+          "name": "Anodized Obsidian"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_03_slv",
+          "title": "Bead-Blasted Silver",
+          "price": 9500
+        },
+        {
+          "id": "var_03_gry",
+          "title": "Space Grey",
+          "price": 9500
+        },
+        {
+          "id": "var_03_obs",
+          "title": "Anodized Obsidian",
+          "price": 10200
+        }
+      ],
+      "sizes": [
+        "Standard 240 mm",
+        "Extended 320 mm"
+      ]
+    },
+    {
+      "id": "vprd_kobo_04",
+      "handle": "solid-brass-drafting-pen",
+      "title": "C360 Solid Brass Drafting Instrument",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-04-BRS",
+      "category": "desk",
+      "material": "Unlacquered C360 Brass",
+      "dimensions": "138 × 9.5 mm · 46 g",
+      "origin": "Osaka, Japan",
+      "finish": "Brushed Brass",
+      "badge": "",
+      "description": "Balanced architectural rollerball turned from raw solid C360 brass with a precision Japanese 0.5 mm ceramic tip and silent bolt-action mechanism.",
+      "price": 8400,
+      "compare_at_price": 9800,
+      "image": "https://images.unsplash.com/photo-1577950248429-7530424d9682?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1577950248429-7530424d9682?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/solid-brass-drafting-pen",
+      "in_stock": true,
+      "inventory_quantity": 3,
+      "created_at": "2026-07-11T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Brushed Brass"
+        },
+        {
+          "name": "Raw Silver"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_04_brs",
+          "title": "Brushed Brass",
+          "price": 8400
+        },
+        {
+          "id": "var_04_stl",
+          "title": "Stainless 316L",
+          "price": 8800
+        }
+      ],
+      "sizes": [
+        "0.5 mm Black Ink",
+        "0.7 mm Archival Ink"
+      ]
+    },
+    {
+      "id": "vprd_kobo_05",
+      "handle": "cast-aluminum-incense-chamber",
+      "title": "Cast Aluminum Architectural Incense Chamber",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-05-CHR",
+      "category": "lighting",
+      "material": "Sand-Cast Charcoal Aluminum",
+      "dimensions": "78 × 78 × 260 mm · 1.1 kg",
+      "origin": "Kyoto, Japan",
+      "finish": "Anodized Obsidian",
+      "badge": "New",
+      "description": "Monolithic vertical incense chimney that conceals ash completely while releasing a single calm ribbon of hinoki or sandalwood smoke through its precision vertical aperture.",
+      "price": 14500,
+      "compare_at_price": 0,
+      "image": "https://images.unsplash.com/photo-1509726360306-3f44543aea4c?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1509726360306-3f44543aea4c?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1792963964886-0a1704fbc941?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/cast-aluminum-incense-chamber",
+      "in_stock": true,
+      "inventory_quantity": 9,
+      "created_at": "2026-11-01T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Anodized Obsidian"
+        },
+        {
+          "name": "Raw Silver"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_05_obs",
+          "title": "Charcoal Cast",
+          "price": 14500
+        },
+        {
+          "id": "var_05_raw",
+          "title": "Raw Cast",
+          "price": 14500
+        }
+      ],
+      "sizes": [
+        "Standard Chamber"
+      ]
+    },
+    {
+      "id": "vprd_kobo_06",
+      "handle": "kuro-stackable-espresso-pair",
+      "title": "Kuro Stackable Espresso Pair",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-06-KUR",
+      "category": "ceramics",
+      "material": "Iron-Glazed Stoneware",
+      "dimensions": "62 × 62 × 68 mm · 120 ml (Set of 2)",
+      "origin": "Shigaraki, Japan",
+      "finish": "Anodized Obsidian",
+      "badge": "",
+      "description": "Thick-walled espresso vessels glazed in matte black iron oxide above an unglazed raw clay foot ring for thermal retention and quiet tactile grip.",
+      "price": 6800,
+      "compare_at_price": 0,
+      "image": "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1753069490867-06d52f5342ba?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/kuro-stackable-espresso-pair",
+      "in_stock": true,
+      "inventory_quantity": 31,
+      "created_at": "2026-06-20T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Anodized Obsidian"
+        },
+        {
+          "name": "Chalk Stoneware"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_06_kur",
+          "title": "Kuro Iron Glaze",
+          "price": 6800
+        },
+        {
+          "id": "var_06_chk",
+          "title": "Chalk Stoneware",
+          "price": 6800
+        }
+      ],
+      "sizes": [
+        "Set of 2",
+        "Set of 4"
+      ]
+    },
+    {
+      "id": "vprd_kobo_07",
+      "handle": "monolith-milled-steel-bookends",
+      "title": "Monolith Milled Steel Bookends",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-07-SLT",
+      "category": "desk",
+      "material": "Powder-Coated Solid Steel",
+      "dimensions": "110 × 120 × 195 mm · 2.4 kg Pair",
+      "origin": "Zurich, Switzerland",
+      "finish": "Matte Slate",
+      "badge": "",
+      "description": "Architectural L-section bookends cut from 10 mm solid steel plate, finished in fine-texture matte slate powder coat with flush silicone feet.",
+      "price": 16000,
+      "compare_at_price": 0,
+      "image": "https://images.unsplash.com/photo-1566460515138-fcc72d83caf7?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1566460515138-fcc72d83caf7?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1773425350191-ff05d7e59e77?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/monolith-milled-steel-bookends",
+      "in_stock": true,
+      "inventory_quantity": 11,
+      "created_at": "2026-08-05T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Matte Slate"
+        },
+        {
+          "name": "Anodized Obsidian"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_07_slt",
+          "title": "Matte Slate",
+          "price": 16000
+        },
+        {
+          "id": "var_07_obs",
+          "title": "Obsidian Black",
+          "price": 16000
+        }
+      ],
+      "sizes": [
+        "Pair (2.4 kg)"
+      ]
+    },
+    {
+      "id": "vprd_kobo_08",
+      "handle": "acoustic-merino-desk-pad",
+      "title": "Merino Wool & Saddle Leather Desk Pad",
+      "vendor": "KŌBŌ STUDIO",
+      "sku": "KB-08-WOO",
+      "category": "desk",
+      "material": "4 mm German Merino Felt",
+      "dimensions": "800 × 380 × 4 mm",
+      "origin": "Munich, Germany",
+      "finish": "Matte Slate",
+      "badge": "",
+      "description": "Dense 4 mm architectural acoustic merino wool felt framed with a vegetable-tanned saddle leather cable tab to dampen keyboard resonance and define your workspace.",
+      "price": 12800,
+      "compare_at_price": 0,
+      "image": "https://images.unsplash.com/photo-1769991442675-02ef3361883a?auto=format&fit=crop&w=900&q=85",
+      "images": [
+        "https://images.unsplash.com/photo-1769991442675-02ef3361883a?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1518118014377-ce94f3eae7af?auto=format&fit=crop&w=900&q=85"
+      ],
+      "url": "/products/acoustic-merino-desk-pad",
+      "in_stock": false,
+      "inventory_quantity": 0,
+      "created_at": "2026-05-12T00:00:00Z",
+      "swatches": [
+        {
+          "name": "Matte Slate"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_08_slt",
+          "title": "Charcoal Merino",
+          "price": 12800
+        }
+      ],
+      "sizes": [
+        "800 × 380 mm"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "vcol_all",
+      "handle": "all",
+      "title": "Edition 04 — All Objects",
+      "description": "Every numbered architectural instrument currently in production across our Kyoto and Zurich workshops.",
+      "products": [
+        {
+          "id": "vprd_kobo_01",
+          "handle": "kobo-01-monolith-lamp",
+          "title": "KŌBŌ-01 Monolith Task Lamp",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-01-OBS",
+          "category": "lighting",
+          "material": "6061-T6 Anodized Aluminum",
+          "dimensions": "340 × 190 × 390 mm · 2.1 kg",
+          "origin": "Zurich, Switzerland",
+          "finish": "Anodized Obsidian",
+          "badge": "Edition 04",
+          "description": "Machined from a single billet of aerospace-grade 6061-T6 aluminum with a cantilevered 97+ CRI optical diffuser and weighted solid C360 brass stepless dimmer collar.",
+          "price": 34000,
+          "compare_at_price": 39000,
+          "image": "https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1772108134053-b2412baf8a2b?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/kobo-01-monolith-lamp",
+          "in_stock": true,
+          "inventory_quantity": 14,
+          "created_at": "2026-09-15T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Anodized Obsidian"
+            },
+            {
+              "name": "Raw Silver"
+            },
+            {
+              "name": "Warm Bronze"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_01_obs",
+              "title": "Anodized Obsidian",
+              "price": 34000
+            },
+            {
+              "id": "var_01_slv",
+              "title": "Raw Silver",
+              "price": 34000
+            },
+            {
+              "id": "var_01_brz",
+              "title": "Warm Bronze",
+              "price": 36500
+            }
+          ],
+          "sizes": [
+            "EU / UK / US Universal 24V",
+            "Japan 100V"
+          ]
+        },
+        {
+          "id": "vprd_kobo_02",
+          "handle": "sora-porcelain-pour-over",
+          "title": "Sora Matte Porcelain Pour-Over Set",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-02-SHG",
+          "category": "ceramics",
+          "material": "Shigaraki Stoneware & Glass",
+          "dimensions": "118 × 118 × 210 mm · 400 ml",
+          "origin": "Shigaraki, Japan",
+          "finish": "Chalk Stoneware",
+          "badge": "New",
+          "description": "Hand-thrown matte porcelain dripper with calibrated internal ribs paired with a laboratory-grade borosilicate carafe for clean, balanced thermal extraction.",
+          "price": 11800,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/sora-porcelain-pour-over",
+          "in_stock": true,
+          "inventory_quantity": 22,
+          "created_at": "2026-10-02T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Chalk Stoneware"
+            },
+            {
+              "name": "Anodized Obsidian"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_02_chk",
+              "title": "Chalk Stoneware",
+              "price": 11800
+            },
+            {
+              "id": "var_02_ink",
+              "title": "Iron Charcoal",
+              "price": 12400
+            }
+          ],
+          "sizes": [
+            "400 ml (1–2 Cups)",
+            "650 ml (3–4 Cups)"
+          ]
+        },
+        {
+          "id": "vprd_kobo_03",
+          "handle": "machined-aluminum-valet-tray",
+          "title": "Machined 6061 Aluminum Valet Tray",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-03-SLV",
+          "category": "desk",
+          "material": "Bead-Blasted Aluminum",
+          "dimensions": "240 × 125 × 18 mm · 680 g",
+          "origin": "Zurich, Switzerland",
+          "finish": "Bead-Blasted Silver",
+          "badge": "",
+          "description": "Dual-compartment architectural desk tray milled from a solid aluminum block with micro-chamfered rims and a recessed cork base that rests silently on timber or stone.",
+          "price": 9500,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1518118014377-ce94f3eae7af?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/machined-aluminum-valet-tray",
+          "in_stock": true,
+          "inventory_quantity": 19,
+          "created_at": "2026-08-18T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Bead-Blasted Silver"
+            },
+            {
+              "name": "Space Grey"
+            },
+            {
+              "name": "Anodized Obsidian"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_03_slv",
+              "title": "Bead-Blasted Silver",
+              "price": 9500
+            },
+            {
+              "id": "var_03_gry",
+              "title": "Space Grey",
+              "price": 9500
+            },
+            {
+              "id": "var_03_obs",
+              "title": "Anodized Obsidian",
+              "price": 10200
+            }
+          ],
+          "sizes": [
+            "Standard 240 mm",
+            "Extended 320 mm"
+          ]
+        },
+        {
+          "id": "vprd_kobo_04",
+          "handle": "solid-brass-drafting-pen",
+          "title": "C360 Solid Brass Drafting Instrument",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-04-BRS",
+          "category": "desk",
+          "material": "Unlacquered C360 Brass",
+          "dimensions": "138 × 9.5 mm · 46 g",
+          "origin": "Osaka, Japan",
+          "finish": "Brushed Brass",
+          "badge": "",
+          "description": "Balanced architectural rollerball turned from raw solid C360 brass with a precision Japanese 0.5 mm ceramic tip and silent bolt-action mechanism.",
+          "price": 8400,
+          "compare_at_price": 9800,
+          "image": "https://images.unsplash.com/photo-1577950248429-7530424d9682?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1577950248429-7530424d9682?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1688296524530-a916565cf7dc?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/solid-brass-drafting-pen",
+          "in_stock": true,
+          "inventory_quantity": 3,
+          "created_at": "2026-07-11T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Brushed Brass"
+            },
+            {
+              "name": "Raw Silver"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_04_brs",
+              "title": "Brushed Brass",
+              "price": 8400
+            },
+            {
+              "id": "var_04_stl",
+              "title": "Stainless 316L",
+              "price": 8800
+            }
+          ],
+          "sizes": [
+            "0.5 mm Black Ink",
+            "0.7 mm Archival Ink"
+          ]
+        },
+        {
+          "id": "vprd_kobo_05",
+          "handle": "cast-aluminum-incense-chamber",
+          "title": "Cast Aluminum Architectural Incense Chamber",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-05-CHR",
+          "category": "lighting",
+          "material": "Sand-Cast Charcoal Aluminum",
+          "dimensions": "78 × 78 × 260 mm · 1.1 kg",
+          "origin": "Kyoto, Japan",
+          "finish": "Anodized Obsidian",
+          "badge": "New",
+          "description": "Monolithic vertical incense chimney that conceals ash completely while releasing a single calm ribbon of hinoki or sandalwood smoke through its precision vertical aperture.",
+          "price": 14500,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1509726360306-3f44543aea4c?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1509726360306-3f44543aea4c?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1792963964886-0a1704fbc941?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/cast-aluminum-incense-chamber",
+          "in_stock": true,
+          "inventory_quantity": 9,
+          "created_at": "2026-11-01T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Anodized Obsidian"
+            },
+            {
+              "name": "Raw Silver"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_05_obs",
+              "title": "Charcoal Cast",
+              "price": 14500
+            },
+            {
+              "id": "var_05_raw",
+              "title": "Raw Cast",
+              "price": 14500
+            }
+          ],
+          "sizes": [
+            "Standard Chamber"
+          ]
+        },
+        {
+          "id": "vprd_kobo_06",
+          "handle": "kuro-stackable-espresso-pair",
+          "title": "Kuro Stackable Espresso Pair",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-06-KUR",
+          "category": "ceramics",
+          "material": "Iron-Glazed Stoneware",
+          "dimensions": "62 × 62 × 68 mm · 120 ml (Set of 2)",
+          "origin": "Shigaraki, Japan",
+          "finish": "Anodized Obsidian",
+          "badge": "",
+          "description": "Thick-walled espresso vessels glazed in matte black iron oxide above an unglazed raw clay foot ring for thermal retention and quiet tactile grip.",
+          "price": 6800,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1753069490867-06d52f5342ba?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/kuro-stackable-espresso-pair",
+          "in_stock": true,
+          "inventory_quantity": 31,
+          "created_at": "2026-06-20T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Anodized Obsidian"
+            },
+            {
+              "name": "Chalk Stoneware"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_06_kur",
+              "title": "Kuro Iron Glaze",
+              "price": 6800
+            },
+            {
+              "id": "var_06_chk",
+              "title": "Chalk Stoneware",
+              "price": 6800
+            }
+          ],
+          "sizes": [
+            "Set of 2",
+            "Set of 4"
+          ]
+        },
+        {
+          "id": "vprd_kobo_07",
+          "handle": "monolith-milled-steel-bookends",
+          "title": "Monolith Milled Steel Bookends",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-07-SLT",
+          "category": "desk",
+          "material": "Powder-Coated Solid Steel",
+          "dimensions": "110 × 120 × 195 mm · 2.4 kg Pair",
+          "origin": "Zurich, Switzerland",
+          "finish": "Matte Slate",
+          "badge": "",
+          "description": "Architectural L-section bookends cut from 10 mm solid steel plate, finished in fine-texture matte slate powder coat with flush silicone feet.",
+          "price": 16000,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1566460515138-fcc72d83caf7?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1566460515138-fcc72d83caf7?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1773425350191-ff05d7e59e77?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/monolith-milled-steel-bookends",
+          "in_stock": true,
+          "inventory_quantity": 11,
+          "created_at": "2026-08-05T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Matte Slate"
+            },
+            {
+              "name": "Anodized Obsidian"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_07_slt",
+              "title": "Matte Slate",
+              "price": 16000
+            },
+            {
+              "id": "var_07_obs",
+              "title": "Obsidian Black",
+              "price": 16000
+            }
+          ],
+          "sizes": [
+            "Pair (2.4 kg)"
+          ]
+        },
+        {
+          "id": "vprd_kobo_08",
+          "handle": "acoustic-merino-desk-pad",
+          "title": "Merino Wool & Saddle Leather Desk Pad",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-08-WOO",
+          "category": "desk",
+          "material": "4 mm German Merino Felt",
+          "dimensions": "800 × 380 × 4 mm",
+          "origin": "Munich, Germany",
+          "finish": "Matte Slate",
+          "badge": "",
+          "description": "Dense 4 mm architectural acoustic merino wool felt framed with a vegetable-tanned saddle leather cable tab to dampen keyboard resonance and define your workspace.",
+          "price": 12800,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1769991442675-02ef3361883a?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1769991442675-02ef3361883a?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1518118014377-ce94f3eae7af?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/acoustic-merino-desk-pad",
+          "in_stock": false,
+          "inventory_quantity": 0,
+          "created_at": "2026-05-12T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Matte Slate"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_08_slt",
+              "title": "Charcoal Merino",
+              "price": 12800
+            }
+          ],
+          "sizes": [
+            "800 × 380 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vcol_lighting",
+      "handle": "lighting",
+      "title": "Lighting & Atmosphere",
+      "description": "Precision anodized task lighting and cast aluminum atmospheric objects.",
+      "products": [
+        {
+          "id": "vprd_kobo_01",
+          "handle": "kobo-01-monolith-lamp",
+          "title": "KŌBŌ-01 Monolith Task Lamp",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-01-OBS",
+          "category": "lighting",
+          "material": "6061-T6 Anodized Aluminum",
+          "dimensions": "340 × 190 × 390 mm · 2.1 kg",
+          "origin": "Zurich, Switzerland",
+          "finish": "Anodized Obsidian",
+          "badge": "Edition 04",
+          "description": "Machined from a single billet of aerospace-grade 6061-T6 aluminum with a cantilevered 97+ CRI optical diffuser and weighted solid C360 brass stepless dimmer collar.",
+          "price": 34000,
+          "compare_at_price": 39000,
+          "image": "https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1772108134053-b2412baf8a2b?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/kobo-01-monolith-lamp",
+          "in_stock": true,
+          "inventory_quantity": 14,
+          "created_at": "2026-09-15T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Anodized Obsidian"
+            },
+            {
+              "name": "Raw Silver"
+            },
+            {
+              "name": "Warm Bronze"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_01_obs",
+              "title": "Anodized Obsidian",
+              "price": 34000
+            },
+            {
+              "id": "var_01_slv",
+              "title": "Raw Silver",
+              "price": 34000
+            },
+            {
+              "id": "var_01_brz",
+              "title": "Warm Bronze",
+              "price": 36500
+            }
+          ],
+          "sizes": [
+            "EU / UK / US Universal 24V",
+            "Japan 100V"
+          ]
+        },
+        {
+          "id": "vprd_kobo_05",
+          "handle": "cast-aluminum-incense-chamber",
+          "title": "Cast Aluminum Architectural Incense Chamber",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-05-CHR",
+          "category": "lighting",
+          "material": "Sand-Cast Charcoal Aluminum",
+          "dimensions": "78 × 78 × 260 mm · 1.1 kg",
+          "origin": "Kyoto, Japan",
+          "finish": "Anodized Obsidian",
+          "badge": "New",
+          "description": "Monolithic vertical incense chimney that conceals ash completely while releasing a single calm ribbon of hinoki or sandalwood smoke through its precision vertical aperture.",
+          "price": 14500,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1509726360306-3f44543aea4c?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1509726360306-3f44543aea4c?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1792963964886-0a1704fbc941?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/cast-aluminum-incense-chamber",
+          "in_stock": true,
+          "inventory_quantity": 9,
+          "created_at": "2026-11-01T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Anodized Obsidian"
+            },
+            {
+              "name": "Raw Silver"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_05_obs",
+              "title": "Charcoal Cast",
+              "price": 14500
+            },
+            {
+              "id": "var_05_raw",
+              "title": "Raw Cast",
+              "price": 14500
+            }
+          ],
+          "sizes": [
+            "Standard Chamber"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vcol_ceramics",
+      "handle": "ceramics",
+      "title": "Ceramics & Table",
+      "description": "Reduction-fired Shigaraki stoneware and laboratory glass for daily ritual.",
+      "products": [
+        {
+          "id": "vprd_kobo_02",
+          "handle": "sora-porcelain-pour-over",
+          "title": "Sora Matte Porcelain Pour-Over Set",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-02-SHG",
+          "category": "ceramics",
+          "material": "Shigaraki Stoneware & Glass",
+          "dimensions": "118 × 118 × 210 mm · 400 ml",
+          "origin": "Shigaraki, Japan",
+          "finish": "Chalk Stoneware",
+          "badge": "New",
+          "description": "Hand-thrown matte porcelain dripper with calibrated internal ribs paired with a laboratory-grade borosilicate carafe for clean, balanced thermal extraction.",
+          "price": 11800,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/sora-porcelain-pour-over",
+          "in_stock": true,
+          "inventory_quantity": 22,
+          "created_at": "2026-10-02T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Chalk Stoneware"
+            },
+            {
+              "name": "Anodized Obsidian"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_02_chk",
+              "title": "Chalk Stoneware",
+              "price": 11800
+            },
+            {
+              "id": "var_02_ink",
+              "title": "Iron Charcoal",
+              "price": 12400
+            }
+          ],
+          "sizes": [
+            "400 ml (1–2 Cups)",
+            "650 ml (3–4 Cups)"
+          ]
+        },
+        {
+          "id": "vprd_kobo_06",
+          "handle": "kuro-stackable-espresso-pair",
+          "title": "Kuro Stackable Espresso Pair",
+          "vendor": "KŌBŌ STUDIO",
+          "sku": "KB-06-KUR",
+          "category": "ceramics",
+          "material": "Iron-Glazed Stoneware",
+          "dimensions": "62 × 62 × 68 mm · 120 ml (Set of 2)",
+          "origin": "Shigaraki, Japan",
+          "finish": "Anodized Obsidian",
+          "badge": "",
+          "description": "Thick-walled espresso vessels glazed in matte black iron oxide above an unglazed raw clay foot ring for thermal retention and quiet tactile grip.",
+          "price": 6800,
+          "compare_at_price": 0,
+          "image": "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85",
+          "images": [
+            "https://images.unsplash.com/photo-1524095731963-b4e38d1b3329?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1753069490867-06d52f5342ba?auto=format&fit=crop&w=900&q=85"
+          ],
+          "url": "/products/kuro-stackable-espresso-pair",
+          "in_stock": true,
+          "inventory_quantity": 31,
+          "created_at": "2026-06-20T00:00:00Z",
+          "swatches": [
+            {
+              "name": "Anodized Obsidian"
+            },
+            {
+              "name": "Chalk Stoneware"
+            }
+          ],
+          "variants": [
+            {
+              "id": "var_06_kur",
+              "title": "Kuro Iron Glaze",
+              "price": 6800
+            },
+            {
+              "id": "var_06_chk",
+              "title": "Chalk Stoneware",
+              "price": 6800
+            }
+          ],
+          "sizes": [
+            "Set of 2",
+            "Set of 4"
+          ]
+        }
+      ]
+    }
+  ],
+  "cart": {
+    "items": [
+      {
+        "id": "vprd_kobo_01",
+        "title": "KŌBŌ-01 Monolith Task Lamp",
+        "variant_title": "Anodized Obsidian · Universal 24V",
+        "price": 34000,
+        "quantity": 1,
+        "line_price": 34000,
+        "url": "/products/kobo-01-monolith-lamp",
+        "image": "https://images.unsplash.com/photo-1628558546330-d64fa012c9d1?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "vprd_kobo_02",
+        "title": "Sora Matte Porcelain Pour-Over Set",
+        "variant_title": "Chalk Stoneware · 400 ml",
+        "price": 11800,
+        "quantity": 1,
+        "line_price": 11800,
+        "url": "/products/sora-porcelain-pour-over",
+        "image": "https://images.unsplash.com/photo-1586848384751-aa8f7ee302c7?auto=format&fit=crop&w=900&q=85"
+      }
+    ],
+    "item_count": 2,
+    "total_price": 45800
+  },
+  "settings": {
+    "sections/hero-editorial.solid": {
+      "eyebrow": "EDITION 04 · KYOTO & ZURICH",
+      "heading": "Quiet instruments for considered spaces.",
+      "hero_image": "https://images.unsplash.com/photo-1779120388138-6ccf9c7bc5b0?auto=format&fit=crop&w=1600&q=85"
+    },
+    "sections/lookbook-split.solid": {
+      "image": "https://images.unsplash.com/photo-1741315549839-8a9a76bb30c1?auto=format&fit=crop&w=1600&q=85"
+    }
+  },
+  "app_blocks": [
+    {
+      "app_id": "vendiac-reviews",
+      "handle": "star-summary",
+      "target": "product-after-price",
+      "templates": [
+        "product"
+      ],
+      "settings": {
+        "rating": "4.9",
+        "count": "128",
+        "installment": "or 4 interest-free payments of $85.00 · Lifetime repair included"
+      },
+      "template": "<div class=\"m-app-stars\"><span class=\"m-app-stars__score\">★★★★★ {{ block.settings.rating }} / 5.0 ({{ block.settings.count }} verified reviews)</span><span class=\"m-app-stars__installment\">{{ block.settings.installment }}</span></div>"
+    },
+    {
+      "app_id": "vendiac-reviews",
+      "handle": "customer-reviews",
+      "target": "app-blocks",
+      "templates": [
+        "product",
+        "home"
+      ],
+      "settings": {
+        "r1_author": "Kenji Takahashi · Architect, Tokyo",
+        "r1_quote": "The machining tolerance on the KŌBŌ-01 dimmer collar rivals precision camera lenses. Zero glare on drafting paper even at midnight.",
+        "r2_author": "Elena Lindqvist · Industrial Designer, Stockholm",
+        "r2_quote": "The Shigaraki pour-over holds heat noticeably longer than thin porcelain and the unglazed exterior feels extraordinary in the hand.",
+        "r3_author": "Marcus Weber · Studio Director, Zurich",
+        "r3_quote": "We outfitted six studio desks with the valet trays and milled steel bookends. Unapologetically heavy, silent, and free of any logo clutter."
+      },
+      "template": "<div class=\"m-app-reviews\"><article class=\"m-review-card\"><div class=\"m-review-card__top\"><span class=\"m-review-card__stars\">★★★★★</span><span>Verified Purchase</span></div><p class=\"m-review-card__quote\">“{{ block.settings.r1_quote }}”</p><p class=\"m-review-card__author\">{{ block.settings.r1_author }}</p></article><article class=\"m-review-card\"><div class=\"m-review-card__top\"><span class=\"m-review-card__stars\">★★★★★</span><span>Verified Purchase</span></div><p class=\"m-review-card__quote\">“{{ block.settings.r2_quote }}”</p><p class=\"m-review-card__author\">{{ block.settings.r2_author }}</p></article><article class=\"m-review-card\"><div class=\"m-review-card__top\"><span class=\"m-review-card__stars\">★★★★★</span><span>Verified Purchase</span></div><p class=\"m-review-card__quote\">“{{ block.settings.r3_quote }}”</p><p class=\"m-review-card__author\">{{ block.settings.r3_author }}</p></article></div>"
+    }
+  ]
+}

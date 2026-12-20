@@ -1,0 +1,41 @@
+<solid-schema>
+{
+  "name": "Product rail",
+  "settings": [
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Featured products" },
+    { "id": "collection", "type": "collection", "label": "Collection" },
+    { "id": "limit", "type": "range", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "id": "show_vendor", "type": "checkbox", "label": "Show vendor", "default": false }
+  ],
+  "presets": [{ "name": "Product rail" }]
+}
+</solid-schema>
+<section class="product-rail" v-let="items = collection.products | limit(section.settings.limit)">
+  <style>
+    .product-rail__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; }
+    .product-rail__price--sale { color: #b42318; }
+    @media (max-width: 749px) { .product-rail__list { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+
+  <h2 class="product-rail__heading">{{ section.settings.heading | default('Featured products') }}</h2>
+
+  <ul class="product-rail__list">
+    <li class="product-rail__item" v-for="(item, i) in items" v-let="on_sale = item.compare_at_price > item.price">
+      <a class="product-rail__link" :href="item.url">
+        {{ item.image | image_tag: width: 600, alt: item.title }}
+        <h3 class="product-rail__title">{{ item.title }}</h3>
+      </a>
+      <p v-if="section.settings.show_vendor" class="product-rail__vendor">{{ item.vendor }}</p>
+      <p class="product-rail__prices">
+        <span class="product-rail__price" :class="on_sale ? 'product-rail__price--sale' : ''">{{ item.price | money }}</span>
+        <s v-if="on_sale" class="product-rail__compare">{{ item.compare_at_price | money }}</s>
+      </p>
+      <span v-if="item.in_stock == false" class="product-rail__badge">Sold out</span>
+      <span v-else-if="on_sale" class="product-rail__badge">Save {{ item.price | discount_percent(item.compare_at_price) }}%</span>
+    </li>
+  </ul>
+
+  <p v-if="items | length == 0" class="product-rail__empty">No products yet.</p>
+
+  <v-slot name="app-blocks" />
+</section>

@@ -1,0 +1,64 @@
+<solid-schema>
+{
+  "name": "Material craftsmanship",
+  "category": "Editorial",
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Eyebrow", "default": "MATERIAL SPECIFICATIONS" },
+    { "id": "heading", "type": "text", "label": "Heading", "default": "Three honest materials, zero coatings." },
+    { "id": "intro", "type": "textarea", "label": "Intro", "default": "Nothing is plated, veneered, or disguised. Every surface patinates honestly through daily handling." },
+    { "id": "warranty_years", "type": "number", "label": "Service horizon (years)", "default": 25 },
+    { "id": "density", "type": "select", "label": "Card density", "default": "spacious", "options": [
+      { "value": "spacious", "label": "Spacious" },
+      { "value": "compact", "label": "Compact" }
+    ] },
+    { "id": "show_origin", "type": "checkbox", "label": "Show origin coordinates", "default": true }
+  ],
+  "blocks": []
+}
+</solid-schema>
+<section class="m-section m-craft" :data-density="section.settings.density">
+  <div class="m-container">
+    <div class="m-section-head">
+      <div class="m-section-head__left">
+        <p v-if="section.settings.eyebrow" class="m-eyebrow">{{ section.settings.eyebrow | upper }}</p>
+        <h2 class="m-section-title">{{ section.settings.heading }}</h2>
+        <p v-if="section.settings.intro" class="m-section-sub">{{ section.settings.intro }}</p>
+      </div>
+      <div class="m-section-head__right">
+        <span class="m-count-pill">{{ section.settings.warranty_years }}-year repair horizon</span>
+      </div>
+    </div>
+
+    <div class="m-craft__grid">
+      <article class="m-craft-card">
+        <div class="m-craft-card__top">
+          <span class="m-craft-card__code">MAT · 01</span>
+          <span v-if="section.settings.show_origin" class="m-craft-card__origin">ZURICH · CH</span>
+        </div>
+        <h3 class="m-craft-card__title">6061-T6 Billet Aluminum</h3>
+        <p class="m-craft-card__copy">5-axis CNC milled from solid extruded bar stock, bead-blasted with #180 glass media, and Type-III matte anodized for enduring architectural neutrality.</p>
+        <p class="m-craft-card__meta">Hardness 60 HRC · Finish Ra 1.6 μm</p>
+      </article>
+
+      <article class="m-craft-card">
+        <div class="m-craft-card__top">
+          <span class="m-craft-card__code">MAT · 02</span>
+          <span v-if="section.settings.show_origin" class="m-craft-card__origin">SHIGARAKI · JP</span>
+        </div>
+        <h3 class="m-craft-card__title">Unglazed Stoneware</h3>
+        <p class="m-craft-card__copy">Thrown by fourth-generation ceramicists from mineral-rich clay and reduction-fired at 1260°C, yielding a dry tactile exterior with a vitrified interior.</p>
+        <p class="m-craft-card__meta">Kiln 1260°C · Thermal Shock Rated</p>
+      </article>
+
+      <article class="m-craft-card">
+        <div class="m-craft-card__top">
+          <span class="m-craft-card__code">MAT · 03</span>
+          <span v-if="section.settings.show_origin" class="m-craft-card__origin">OSAKA · JP</span>
+        </div>
+        <h3 class="m-craft-card__title">Unlacquered C360 Brass</h3>
+        <p class="m-craft-card__copy">Precision-turned solid brass components left completely raw so natural oils darken the chamfered edges into a unique personal record of use.</p>
+        <p class="m-craft-card__meta">Density 8.5 g/cm³ · Zero Lacquer</p>
+      </article>
+    </div>
+  </div>
+</section>

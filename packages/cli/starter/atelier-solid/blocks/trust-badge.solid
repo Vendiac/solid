@@ -1,0 +1,4 @@
+<solid-schema>
+{ "name": "Trust badge", "settings": [{ "id": "label", "type": "text", "label": "Label", "default": "Secure checkout" }] }
+</solid-schema>
+<p class="atelier-trust">{{ block.settings.label }}</p>

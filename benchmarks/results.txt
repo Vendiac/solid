@@ -1,0 +1,35 @@
+
+> @vendiac/solid@0.1.0 build
+> tsc -p tsconfig.json && node scripts/build-browser.mjs
+
+Vendiac Solid 1.0 render benchmark
+Node v24.24.0 (V8 13.6.233.17-node.66) on Linux 6.12.115+ x64
+CPU: Intel(R) Xeon(R) Processor (8 logical cores), RAM: 15.6 GB
+Iterations: 2000 per measurement, after 200 warm-up iterations. Times in milliseconds.
+Measured at: 2026-12-20T02:45:36.246Z
+
+Section                                   Measurement                  HTML chars  median    p95    p99   mean  ops/sec
+----------------------------------------  ---------------------------  ----------  ------  -----  -----  -----  -------
+atelier-solid/hero.solid                  compile (no cache) + render         406   0.100  0.191  0.266  0.112    8,879
+atelier-solid/hero.solid                  compile (cached) + render           406   0.026  0.029  0.106  0.028   35,674
+atelier-solid/hero.solid                  render only (precompiled)           406   0.008  0.015  0.046  0.010   97,165
+atelier-solid/featured-products.solid     compile (no cache) + render        1504   0.181  0.308  0.367  0.193    5,156
+atelier-solid/featured-products.solid     compile (cached) + render          1504   0.100  0.118  0.219  0.105    9,503
+atelier-solid/featured-products.solid     render only (precompiled)          1504   0.081  0.102  0.197  0.085   11,679
+atelier-solid/templates/product.solid     compile (no cache) + render         741   0.170  0.223  0.318  0.178    5,601
+atelier-solid/templates/product.solid     compile (cached) + render           741   0.033  0.040  0.051  0.035   28,819
+atelier-solid/templates/product.solid     render only (precompiled)           741   0.014  0.015  0.023  0.015   66,572
+atelier-solid/templates/collection.solid  compile (no cache) + render        1457   0.149  0.168  0.302  0.155    6,465
+atelier-solid/templates/collection.solid  compile (cached) + render          1457   0.095  0.108  0.204  0.098   10,187
+atelier-solid/templates/collection.solid  render only (precompiled)          1457   0.077  0.088  0.183  0.080   12,506
+monolith-solid/hero-editorial.solid       compile (no cache) + render        1479   0.309  0.346  0.474  0.317    3,150
+monolith-solid/hero-editorial.solid       compile (cached) + render          1479   0.096  0.106  0.144  0.098   10,209
+monolith-solid/hero-editorial.solid       render only (precompiled)          1479   0.021  0.022  0.035  0.022   45,418
+monolith-solid/featured-collection.solid  compile (no cache) + render       12934   0.829  1.053  1.192  0.856    1,168
+monolith-solid/featured-collection.solid  compile (cached) + render         12934   0.430  0.476  0.640  0.443    2,254
+monolith-solid/featured-collection.solid  render only (precompiled)         12934   0.354  0.404  0.564  0.366    2,733
+monolith-solid/templates/product.solid    compile (no cache) + render       13429   3.416  3.782  4.059  3.459      289
+monolith-solid/templates/product.solid    compile (cached) + render         13429   0.381  0.430  0.628  0.392    2,549
+monolith-solid/templates/product.solid    render only (precompiled)         13429   0.298  0.320  0.471  0.303    3,297
+
+Cold compile (first compile, empty cache): hero.solid 0.372 ms, featured-products.solid 0.187 ms, templates/product.solid 0.235 ms, templates/collection.solid 0.124 ms, hero-editorial.solid 0.482 ms, featured-collection.solid 0.561 ms, templates/product.solid 3.070 ms

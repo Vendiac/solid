@@ -1,0 +1,26 @@
+<article class="atelier-product" v-if="product">
+  <div class="atelier-product__media">
+    <img v-if="product.image" :src="product.image" :alt="product.title">
+    <div class="atelier-product__thumbs" v-if="product.images | length">
+      <img v-for="src in product.images" :src="src" :alt="product.title" loading="lazy">
+    </div>
+  </div>
+  <div class="atelier-product__info">
+    <h1 class="atelier-product__title">{{ product.title }}</h1>
+    <p class="atelier-product__price">{{ product.price | money_with_currency }}</p>
+    <v-slot name="product-after-price" />
+    <p v-if="product.in_stock == false" class="atelier-product__soldout">Sold out</p>
+    <form v-else class="atelier-product__form" method="post" action="/cart/add">
+      <input type="hidden" name="id" :value="product.id">
+      <label class="atelier-label" for="Quantity">Quantity</label>
+      <input id="Quantity" class="atelier-input" type="number" name="quantity" value="1" min="1">
+      <button class="atelier-button" type="submit">Add to cart</button>
+    </form>
+    <div v-if="product.description" class="atelier-product__description">{{ product.description }}</div>
+    <v-slot name="app-blocks" />
+  </div>
+</article>
+<section v-else class="atelier-empty-page">
+  <h1>Product not found</h1>
+  <a class="atelier-link" href="/collections/all">Continue shopping</a>
+</section>
