@@ -61,7 +61,7 @@ export function page({ prefix, current, title, description, h1, lead, toc = "", 
     ${nav}
     <div class="nav-ext">
       <a href="https://github.com/Vendiac/solid">GitHub repository</a>
-      <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://discord.com/invite/vendiac" target="_blank" rel="noopener noreferrer">Vendiac Discord</a>
       <a href="https://vendiac.github.io/solid/">Vendiac Solid documentation</a>
       <a href="https://vendiac.dev">Vendiac API documentation</a>
     </div>
@@ -76,7 +76,7 @@ ${body}
   <footer class="site">
     <span>Vendiac Company Limited</span>
     <a href="https://github.com/Vendiac/solid">GitHub</a>
-    <a href="https://discord.gg/vendiac" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://discord.com/invite/vendiac" target="_blank" rel="noopener noreferrer">Vendiac Discord</a>
     <a href="https://vendiac.github.io/solid/">vendiac.github.io/solid</a>
     <a href="mailto:support@vendiac.com">support@vendiac.com</a>
   </footer>

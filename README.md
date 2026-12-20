@@ -10,7 +10,7 @@ Solid is standalone and open-source: you can write, compile and render Solid tem
 
 Documentation and live playground: **https://vendiac.github.io/solid/**
 
-Community Discord: **https://discord.gg/vendiac**
+Community Discord: [Vendiac Discord](https://discord.com/invite/vendiac)
 
 ## Getting started
 
