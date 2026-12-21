@@ -37,20 +37,54 @@
   spy();
 })();
 
-// Circular language picker: toggles the EN / TH / ZH / FR menu.
+// Vendiac language button: opens the same language sheet as vendiac.com (slide up on mobile, centred on desktop).
 (function () {
-  var pickers = Array.prototype.slice.call(document.querySelectorAll('.lang-picker'));
-  if (!pickers.length) return;
-  function close(p) { p.classList.remove('open'); p.querySelector('.lang-btn').setAttribute('aria-expanded', 'false'); }
-  pickers.forEach(function (p) {
-    var btn = p.querySelector('.lang-btn');
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = !p.classList.contains('open');
-      pickers.forEach(close);
-      if (open) { p.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
-    p.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(p); btn.focus(); } });
-  });
-  document.addEventListener('click', function (e) { pickers.forEach(function (p) { if (!p.contains(e.target)) close(p); }); });
+  var dialog = document.getElementById('vendiac-language-dialog');
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-site-language-toggle]'));
+  if (!dialog || !triggers.length || typeof dialog.showModal !== 'function') return;
+  var panel = dialog.querySelector('.site-language__panel');
+  var input = dialog.querySelector('.site-language__search input');
+  var cancel = dialog.querySelector('.site-language__cancel');
+  var options = Array.prototype.slice.call(dialog.querySelectorAll('.site-language__option'));
+  var empty = dialog.querySelector('.site-language__empty');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var opener = null, closeTimer = null;
+  function filter() {
+    var q = (input.value || '').trim().toLowerCase(), shown = 0;
+    options.forEach(function (o) { var hit = !q || (o.getAttribute('data-search') || '').indexOf(q) !== -1; o.hidden = !hit; if (hit) shown++; });
+    empty.hidden = shown !== 0;
+  }
+  function open(trigger) {
+    if (dialog.open) return;
+    opener = trigger;
+    input.value = ''; filter();
+    dialog.showModal();
+    document.body.classList.add('language-open');
+    triggers.forEach(function (b) { b.setAttribute('aria-expanded', String(b === trigger)); });
+    dialog.classList.remove('is-entered'); void dialog.offsetWidth;
+    if (reduced && reduced.matches) dialog.classList.add('is-entered');
+    else window.requestAnimationFrame(function () { if (dialog.open) dialog.classList.add('is-entered'); });
+    var current = dialog.querySelector('.site-language__option[aria-pressed="true"]');
+    if (current) current.focus({ preventScroll: true });
+  }
+  function finish() {
+    closeTimer = null;
+    if (dialog.open) dialog.close();
+    document.body.classList.remove('language-open');
+    triggers.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (opener && opener.getClientRects().length) opener.focus({ preventScroll: true });
+    opener = null;
+  }
+  function close() {
+    if (!dialog.open || closeTimer !== null) return;
+    dialog.classList.remove('is-entered');
+    if (reduced && reduced.matches) finish(); else closeTimer = window.setTimeout(finish, 260);
+  }
+  triggers.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  cancel.addEventListener('click', close);
+  input.addEventListener('input', filter);
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  dialog.addEventListener('close', function () { document.body.classList.remove('language-open'); triggers.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); });
+  panel.addEventListener('click', function (e) { e.stopPropagation(); });
 })();
