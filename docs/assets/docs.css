@@ -234,6 +234,9 @@ a{text-decoration-skip-ink:none;-webkit-text-decoration-skip-ink:none}
 .site-header__language [data-flag]{display:block;width:32px;height:32px;overflow:visible;border-radius:50%}
 .site-header__language img{display:block;width:32px;height:32px;max-width:none;object-fit:cover;filter:none;opacity:1;mix-blend-mode:normal;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .site-header__language:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.site-header__language{transition:scale .12s cubic-bezier(.22,1,.36,1)}
+.site-header__language:active{scale:.98}
+@media (prefers-reduced-motion:reduce){.site-header__language:active{scale:none}}
 .lang-top{display:none}
 @media (max-width: 960px){
   .lang-top{display:grid;margin-left:10px}
@@ -263,6 +266,7 @@ html body #vendiac-language-dialog .site-language__options{flex:1;min-height:0;o
 html body #vendiac-language-dialog a.site-language__option{display:flex!important;align-items:center;gap:14px;width:100%;min-height:64px;margin:0;padding:10px 12px!important;border:1px solid transparent!important;border-radius:999px;background:transparent!important;color:#000000!important;-webkit-text-fill-color:#000000!important;font:inherit;font-size:17px;font-weight:500!important;text-align:start;text-decoration:none;cursor:pointer}
 html body #vendiac-language-dialog a.site-language__option[hidden]{display:none!important}
 html body #vendiac-language-dialog a.site-language__option[aria-pressed="true"]{background:transparent!important;border-color:#000000!important}
+html body #vendiac-language-dialog .site-language__option,html body #vendiac-language-dialog .site-language__name{font-weight:400!important}
 #vendiac-language-dialog .site-language__option img.site-language__flag{flex:none;display:block;width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;border:0!important;border-radius:50%!important;object-fit:cover!important;box-shadow:0 0 0 1px #000000}
 html body #vendiac-language-dialog .site-language__name{font-weight:500;color:#000000!important;-webkit-text-fill-color:#000000!important}
 #vendiac-language-dialog .site-language__empty{margin:0;padding:20px 12px;color:#000000!important;-webkit-text-fill-color:#000000!important;font-size:15px;text-align:center}
