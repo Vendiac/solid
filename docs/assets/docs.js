@@ -36,3 +36,21 @@
   window.addEventListener('resize', spy);
   spy();
 })();
+
+// Circular language picker: toggles the EN / TH / ZH / FR menu.
+(function () {
+  var pickers = Array.prototype.slice.call(document.querySelectorAll('.lang-picker'));
+  if (!pickers.length) return;
+  function close(p) { p.classList.remove('open'); p.querySelector('.lang-btn').setAttribute('aria-expanded', 'false'); }
+  pickers.forEach(function (p) {
+    var btn = p.querySelector('.lang-btn');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !p.classList.contains('open');
+      pickers.forEach(close);
+      if (open) { p.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(p); btn.focus(); } });
+  });
+  document.addEventListener('click', function (e) { pickers.forEach(function (p) { if (!p.contains(e.target)) close(p); }); });
+})();
