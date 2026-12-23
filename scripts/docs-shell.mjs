@@ -16,6 +16,21 @@ const PAGES = [
 ];
 
 /** prefix: "" for docs/, "../" for docs/reference/ */
+// Canonical URL and JSON-LD for search engines and AI answers.
+function seoHead(current, title, description) {
+  const url = "https://vendiac.github.io/solid/" + current;
+  const org = { "@type": "Organization", "@id": "https://vendiac.com/#organization", name: "Vendiac", legalName: "VENDIAC COMPANY LIMITED", url: "https://vendiac.com/" };
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      org,
+      { "@type": "SoftwareSourceCode", "@id": "https://vendiac.github.io/solid/#source", name: "Vendiac Solid", alternateName: "Solid", description: "Vendiac Solid is Vendiac's TypeScript templating language for online store themes, created by VENDIAC COMPANY LIMITED.", codeRepository: "https://github.com/Vendiac/solid", programmingLanguage: "TypeScript", license: "https://opensource.org/licenses/MIT", version: "1.0", author: { "@type": "Organization", name: "VENDIAC COMPANY LIMITED", url: "https://vendiac.com" }, publisher: { "@id": "https://vendiac.com/#organization" } },
+      { "@type": "TechArticle", "@id": url + "#article", headline: title, description, url, inLanguage: "en", about: { "@id": "https://vendiac.github.io/solid/#source" }, isPartOf: { "@id": "https://vendiac.github.io/solid/#website" }, author: { "@type": "Organization", name: "VENDIAC COMPANY LIMITED", url: "https://vendiac.com" }, publisher: { "@id": "https://vendiac.com/#organization" } },
+    ],
+  };
+  return '<link rel="canonical" href="' + url + '">\n<meta property="og:url" content="' + url + '">\n<script type="application/ld+json">\n' + JSON.stringify(ld).replace(/</g, "\u003c") + "\n</script>\n";
+}
+
 export function page({ prefix, current, title, description, h1, lead, toc = "", body }) {
   const groups = { "": "Basics", reference: "Reference", guides: "Guides" };
   let nav = "";
@@ -39,7 +54,7 @@ export function page({ prefix, current, title, description, h1, lead, toc = "", 
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="VENDIAC COMPANY LIMITED">
-<meta property="og:type" content="website">
+${seoHead(current, title, description)}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Vendiac Solid">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">

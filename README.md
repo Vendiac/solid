@@ -2,9 +2,37 @@
 
 # Vendiac Solid
 
-**The open-source storefront template language created by Vendiac.**
+**Vendiac Solid is Vendiac's TypeScript templating language for online store themes, created by VENDIAC COMPANY LIMITED.**
 
-Vendiac Solid is a template language for storefront themes. A `.solid` file is plain HTML plus `{{ }}` output, filters and attribute directives such as `v-if`, `v-for` and `v-let`. Solid 1.0 implements **189 commerce objects** (140 Liquid-compatible objects + 49 Vendiac-native) and **250 filters** (154 Liquid-compatible filters + 96 Vendiac-native), and its compiler checks every file before it renders.
+- Documentation and live playground: https://vendiac.github.io/solid/
+- Learn Solid step by step: [Vendiac Study](https://vendiac.study/)
+- Vendiac developer docs: [Vendiac Dev](https://vendiac.dev/)
+- Build a store with Vendiac: [vendiac.com](https://vendiac.com/)
+
+## Your first Solid template in 30 seconds
+
+A `.solid` file is plain HTML plus `{{ }}` output, filters and attribute directives such as `v-if`, `v-for` and `v-let`. Save this as `sections/featured.solid`:
+
+```html
+<h2>{{ section.settings.heading }}</h2>
+<p v-for="item in collection.products">{{ item.title }}: {{ item.price | money }}</p>
+```
+
+Paste it into the [browser playground](https://vendiac.github.io/solid/#playground) with this data to see it render, with no install and no account:
+
+```json
+{
+  "collection": { "products": [{ "title": "Linen Shirt", "price": 4900 }] },
+  "section": { "settings": { "heading": "Featured" } }
+}
+```
+
+```html
+<h2>Featured</h2>
+<p>Linen Shirt: $49.00</p>
+```
+
+Vendiac Solid is open source under the MIT License. A `.solid` file is plain HTML plus `{{ }}` output, filters and attribute directives such as `v-if`, `v-for` and `v-let`. Solid 1.0 implements **189 commerce objects** (140 Liquid-compatible objects + 49 Vendiac-native) and **250 filters** (154 Liquid-compatible filters + 96 Vendiac-native), and its compiler checks every file before it renders.
 
 Solid is standalone and open-source: you can write, compile and render Solid templates **without a Vendiac account or store**: in the browser playground, with the local CLI against mock store data, or from your own Node.js or browser code.
 
