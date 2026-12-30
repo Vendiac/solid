@@ -34,7 +34,6 @@ The source passes 586 core and parity tests, plus 16 CLI tests.
 
 ## Vendiac
 
-- [Vendiac Study](https://vendiac.study/): learn Vendiac Solid with guided lessons.
 - [Vendiac Dev](https://vendiac.dev/): Vendiac developer documentation.
 - [Vendiac](https://vendiac.com/): build an online store with Vendiac.
 
