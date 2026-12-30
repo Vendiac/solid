@@ -5,7 +5,6 @@
 **Vendiac Solid is Vendiac's TypeScript templating language for online store themes, created by VENDIAC COMPANY LIMITED.**
 
 - Documentation and live playground: https://vendiac.github.io/solid/
-- Learn Solid step by step: [Vendiac Study](https://vendiac.study/)
 - Vendiac developer docs: [Vendiac Dev](https://vendiac.dev/)
 - Build a store with Vendiac: [vendiac.com](https://vendiac.com/)
 
