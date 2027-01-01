@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/docs.css">
 <link rel="stylesheet" href="../assets/reference.css">
+<link rel="stylesheet" href="../assets/apple.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +44,7 @@
 </aside>
 <main class="content" id="main">
 <div class="wrap">
-  <p class="eyebrow">Vendiac Solid 1.0</p>
+  <img class="ap-logo" src="../assets/solid-logo-black.png" width="1024" height="1024" alt="Vendiac Solid logo">
   <h1>Schema setting types</h1>
   <p class="lead">All 24 setting types supported by &lt;solid-schema&gt; in Vendiac Solid 1.0.</p>
 <p>A <code>&lt;solid-schema&gt;</code> block declares the settings a merchant can edit. Vendiac Solid 1.0 supports <strong>24 setting types</strong>. Every setting needs <code>type</code> and <code>label</code>; every setting except <code>header</code> and <code>paragraph</code> also needs a unique <code>id</code>. Optional keys: <code>default</code>, <code>info</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>unit</code>, <code>placeholder</code> and <code>options</code>. A <code>default</code> that does not match its type is a compile-time <code>INVALID_SCHEMA</code> error.</p>

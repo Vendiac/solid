@@ -1,0 +1,221 @@
+/* Vendiac Solid docs: Apple-style concept (2 Jan 2027).
+   Light grey canvas, white rounded cards, Apple system font and pill buttons.
+   Icons come only from TK's icon set, copied into assets/icons/. */
+
+:root{
+  --ap-bg:#f5f5f7;
+  --ap-card:#ffffff;
+  --ap-ink:#1d1d1f;
+  --ap-muted:#6e6e73;
+  --ap-line:#d2d2d7;
+  --ap-hair:rgba(0,0,0,.08);
+  --ap-blue:#0071e3;
+  --ap-blue-hover:#0077ed;
+  --ap-link:#0066cc;
+  --ap-code:#f5f5f7;
+  --ap-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --ap-col:760px;
+  --ink:var(--ap-ink);--muted:var(--ap-muted);--line:var(--ap-hair);--bg:var(--ap-bg);--accent:var(--ap-link);
+}
+
+html{background:var(--ap-bg)}
+body{background:var(--ap-bg);color:var(--ap-ink);font-family:var(--ap-font);font-size:17px;line-height:1.58;letter-spacing:-.003em}
+a{color:var(--ap-link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3,h4{color:var(--ap-ink);font-family:var(--ap-font)}
+h1{font-weight:700;letter-spacing:-.02em}
+h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:64px 0 16px}
+h3{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
+p{margin:0 0 16px}
+code{background:#ececf0;border:0;border-radius:6px;color:var(--ap-ink)}
+
+/* Icon helper: TK's SVGs drawn as masks so they follow the text colour. */
+.ap-ico{display:inline-block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ap-i-book{--i:url(icons/BookIcon.svg)}
+.ap-i-contract{--i:url(icons/ContractIcon.svg)}
+.ap-i-replace{--i:url(icons/ReplaceIcon.svg)}
+.ap-i-terminal{--i:url(icons/TerminalIcon.svg)}
+.ap-i-variable{--i:url(icons/VariableIcon.svg)}
+.ap-i-refresh{--i:url(icons/RefreshIcon.svg)}
+.ap-i-github{--i:url(icons/GitHubIcon.svg)}
+.ap-i-stopwatch{--i:url(icons/StopwatchIcon.svg)}
+.ap-i-home{--i:url(icons/HomeIcon.svg)}
+.ap-i-rocket{--i:url(icons/RocketIcon.svg)}
+.ap-i-hierarchy{--i:url(icons/HierarchyIcon.svg)}
+.ap-i-store{--i:url(icons/StoreIcon.svg)}
+.ap-i-product{--i:url(icons/ProductIcon.svg)}
+.ap-i-wrench{--i:url(icons/WrenchIcon.svg)}
+.ap-i-themetemplate{--i:url(icons/ThemeTemplateIcon.svg)}
+.ap-i-code{--i:url(icons/CodeIcon.svg)}
+.ap-i-settings{--i:url(icons/SettingsIcon.svg)}
+.ap-i-appextension{--i:url(icons/AppExtensionIcon.svg)}
+.ap-i-brush{--i:url(icons/BrushIcon.svg)}
+.ap-i-layers{--i:url(icons/LayersIcon.svg)}
+.ap-i-shieldcheck{--i:url(icons/ShieldCheckIcon.svg)}
+.ap-i-split{--i:url(icons/SplitIcon.svg)}
+.ap-i-bag{--i:url(icons/ShoppingBagIcon.svg)}
+.ap-i-history{--i:url(icons/HistoryIcon.svg)}
+.ap-i-alert{--i:url(icons/AlertTriangleIcon.svg)}
+.ap-i-connect{--i:url(icons/ConnectIcon.svg)}
+.ap-i-mail{--i:url(icons/MailIcon.svg)}
+.ap-i-menu{--i:url(icons/MenuIcon.svg)}
+.ap-i-close{--i:url(icons/CloseIcon.svg)}
+.ap-i-search{--i:url(icons/SearchIcon.svg)}
+.ap-i-globe{--i:url(icons/GlobeIcon.svg)}
+.ap-i-chevron{--i:url(icons/ChevronRightIcon.svg)}
+.ap-i-chevrondown{--i:url(icons/ChevronDownIcon.svg)}
+.ap-i-arrow{--i:url(icons/ArrowRightIcon.svg)}
+.ap-i-back{--i:url(icons/BackArrowIcon.svg)}
+.ap-i-external{--i:url(icons/ExternalIcon.svg)}
+.ap-i-link{--i:url(icons/LinkIcon.svg)}
+.ap-i-clipboard{--i:url(icons/ClipboardIcon.svg)}
+.ap-i-check{--i:url(icons/CheckIcon.svg)}
+.ap-i-info{--i:url(icons/InfoIcon.svg)}
+/* Missing icons, supplied later by TK. Drop each SVG into assets/icons/ and point its line here.
+   Until then these spots stay label only.
+.ap-i-discord{--i:url(icons/DiscordIcon.svg)}
+.ap-i-package{--i:url(icons/PackageIcon.svg)}
+.ap-i-function{--i:url(icons/FunctionIcon.svg)}
+.ap-i-event{--i:url(icons/EventIcon.svg)}
+.ap-i-server{--i:url(icons/ServerIcon.svg)}
+.ap-i-filter{--i:url(icons/FilterIcon.svg)}
+.ap-i-operators{--i:url(icons/OperatorsIcon.svg)}
+.ap-i-robot{--i:url(icons/RobotIcon.svg)}
+*/
+
+/* Top bar on every width: menu, Solid logo, language */
+.topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:15;height:52px;padding:0 16px;background:rgba(245,245,247,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--ap-hair);color:var(--ap-ink)}
+.topbar .menu-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--ap-ink);height:40px;padding:0 8px;border-radius:980px;font:inherit;font-size:15px;cursor:pointer}
+.topbar .menu-btn:hover{background:rgba(0,0,0,.05)}
+.topbar .menu-btn svg{display:none}
+.topbar .menu-btn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url(icons/MenuIcon.svg) center/contain no-repeat;mask:url(icons/MenuIcon.svg) center/contain no-repeat}
+.topbar .brand-top{display:inline-flex;flex-direction:row;align-items:center;gap:8px;margin:0 auto 0 4px;padding:0;border:0;color:var(--ap-ink);text-decoration:none}
+.topbar .brand-top .solid-mark{display:block;width:26px;height:26px;filter:brightness(0)}
+.topbar .brand-top .brand-name{font-size:17px;line-height:1;font-weight:600;letter-spacing:-.01em;color:var(--ap-ink);padding:0;border:0}
+.topbar .lang-top{margin-left:auto}
+
+/* Sidebar becomes a drawer on every width so the column stays centered */
+.sidebar,.sidebar.open{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:30;overflow-y:auto;background:rgba(251,251,253,.98);color:var(--ap-ink);border-right:1px solid var(--ap-hair);padding:0 0 28px;display:flex;flex-direction:column;transform:translateX(-105%);visibility:hidden;transition:transform .24s cubic-bezier(.4,0,.2,1),visibility 0s linear .24s;box-shadow:none}
+.sidebar.open{transform:translateX(0);visibility:visible;transition:transform .24s cubic-bezier(.4,0,.2,1);box-shadow:12px 0 40px rgba(0,0,0,.12)}
+body.ap-nav-open::before{content:"";position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.28)}
+.sidebar .brand-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 24px;margin:0 0 8px;border-bottom:1px solid var(--ap-hair)}
+.sidebar .brand{display:inline-flex;flex-direction:row;align-items:center;gap:10px;margin:0;padding:16px 24px;border:0;color:var(--ap-ink);text-decoration:none}
+.sidebar .brand-row .brand{padding:0}
+.sidebar .brand .solid-mark{display:block;width:28px;height:28px;filter:brightness(0)}
+.sidebar .brand .brand-name{font-size:19px;line-height:1;font-weight:600;color:var(--ap-ink);letter-spacing:-.01em}
+.sidebar .nav-title{color:var(--ap-muted);font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:0 24px 6px}
+.sidebar .nav-group{margin:18px 0 0}
+.sidebar .nav-list a{position:relative;display:block;padding:6px 24px;color:var(--ap-ink);font-size:15px;font-weight:400;text-decoration:none}
+.sidebar .nav-list a:hover{background:rgba(0,0,0,.04);color:var(--ap-ink)}
+.sidebar .nav-list a[aria-current]{color:var(--ap-blue);font-weight:600;box-shadow:none}
+.sidebar .nav-list a[aria-current]::before{display:none}
+.sidebar .nav-ext{border-top:1px solid var(--ap-hair);margin-top:22px;padding:16px 24px 0}
+.sidebar .nav-ext a{color:var(--ap-muted);font-weight:400;text-decoration:none;font-size:14px;padding:4px 0}
+.sidebar .nav-ext a:hover{color:var(--ap-ink);text-decoration:none}
+.sidebar a:focus-visible,.sidebar button:focus-visible{outline:2px solid var(--ap-blue);outline-offset:2px}
+
+/* Centered content column */
+.content{margin-left:0;padding:0 24px 96px}
+.wrap{max-width:var(--ap-col);margin:0 auto}
+
+/* Portal header: logo, big title, intro lines, actions */
+.hero{padding:64px 0 8px;text-align:left}
+.ap-logo{display:block;width:64px;height:64px;margin:56px 0 24px;object-fit:contain}
+.hero h1,.wrap>h1{font-size:56px;line-height:1.06;font-weight:700;letter-spacing:-.022em;color:var(--ap-ink);margin:0 0 18px}
+.wrap>h1{margin-top:24px}
+.hero .lead,.lead{margin:0 0 8px;max-width:none;font-size:21px;line-height:1.4;font-weight:400;letter-spacing:-.01em;color:var(--ap-muted)}
+.hero .actions{justify-content:flex-start;gap:22px;margin:24px 0 0;align-items:center}
+
+/* Collapsible intro lines */
+.ap-intro{border-bottom:1px solid var(--ap-hair);margin:0}
+.ap-intro+.ap-intro{margin-top:0}
+.hero .ap-intro:first-of-type{margin-top:22px}
+.ap-intro summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:14px 0;font-size:17px;font-weight:600;color:var(--ap-ink);letter-spacing:-.01em}
+.ap-intro summary::-webkit-details-marker{display:none}
+.ap-intro summary::after{content:"";flex:none;width:14px;height:14px;background:var(--ap-muted);-webkit-mask:url(icons/ChevronRightIcon.svg) center/contain no-repeat;mask:url(icons/ChevronRightIcon.svg) center/contain no-repeat;transition:transform .2s}
+.ap-intro[open] summary::after{transform:rotate(90deg)}
+.ap-intro p{margin:0 0 16px;font-size:17px;line-height:1.5;color:var(--ap-muted)}
+
+/* Eyebrow kept as a quiet label, no dots */
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ap-muted);margin:56px 0 8px}
+.eyebrow+.ap-logo,.ap-logo+h1{}
+.wrap>.eyebrow{margin-top:56px}
+.wrap>.eyebrow~h1{margin-top:0}
+
+/* Buttons: Apple pill primary and blue chevron link */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;height:auto;padding:0 22px;border-radius:980px;border:0;background:#e8e8ed;color:var(--ap-ink);font:inherit;font-size:17px;font-weight:400;text-decoration:none;box-shadow:none}
+.btn:hover{background:#dedee3;color:var(--ap-ink);text-decoration:none}
+.btn-primary{background:var(--ap-blue);border:0;color:#fff}
+.btn-primary:hover{background:var(--ap-blue-hover);color:#fff}
+.btn.ap-link,.actions .btn:not(.btn-primary){background:transparent;padding:0 4px;color:var(--ap-link);font-size:17px}
+.actions .btn:not(.btn-primary)::after{content:"\203A";font-size:22px;line-height:1;margin-left:4px;position:relative;top:-1px}
+.actions .btn:not(.btn-primary):hover{background:transparent;color:var(--ap-link);text-decoration:underline;text-underline-offset:3px}
+
+/* Callout */
+.callout,.note,.solid-tip{margin:28px 0;padding:18px 20px;border:0;border-radius:18px;background:var(--ap-card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px var(--ap-hair);color:var(--ap-ink)}
+.note{border-left:0}
+.callout p,.note p{margin:0;color:var(--ap-ink)}
+.callout strong{font-weight:600}
+.solid-tip{display:flex;align-items:flex-start;gap:12px}
+.solid-tip::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;background:var(--ap-blue);-webkit-mask:url(icons/InfoIcon.svg) center/contain no-repeat;mask:url(icons/InfoIcon.svg) center/contain no-repeat}
+.solid-tip__bubble{border:0;background:transparent;padding:0;margin:0;color:var(--ap-muted);max-width:none;font-size:16px}
+.solid-tip__bubble strong{color:var(--ap-ink)}
+.solid-tip__bubble::before,.solid-tip__bubble::after{display:none}
+
+/* Card grid: large white panels, centered icon, label row under */
+.cards,.ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0 32px}
+.card-link{display:flex;flex-direction:column;min-height:200px;padding:0;border:0;border-radius:18px;background:var(--ap-card);box-shadow:0 1px 3px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.04);color:var(--ap-ink);text-decoration:none;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.card-link:hover{color:var(--ap-ink);text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04)}
+.card-link .ap-card__art{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:124px;color:#1d1d1f}
+.card-link .ap-card__art .ap-ico{width:44px;height:44px}
+.card-link strong{display:block;margin:0;padding:14px 18px 2px;font-size:17px;font-weight:600;letter-spacing:-.01em;border-top:1px solid var(--ap-hair)}
+.card-link span:not(.ap-card__art):not(.ap-ico){display:block;padding:0 18px 16px;color:var(--ap-muted);font-size:14px;line-height:1.4}
+.card-link strong:last-child{padding-bottom:16px}
+
+/* Code, tables, playground */
+.codeblock{border:0;border-radius:14px;background:var(--ap-card);box-shadow:0 0 0 1px var(--ap-hair)}
+.codeblock-head{border-bottom:1px solid var(--ap-hair);background:transparent}
+.copy{color:var(--ap-link)}
+pre{background:transparent}
+.table-wrap{border-radius:14px;background:var(--ap-card);box-shadow:0 0 0 1px var(--ap-hair);overflow-x:auto}
+table{background:transparent}
+th{background:transparent;color:var(--ap-muted);font-weight:600}
+td,th{border-color:var(--ap-hair)}
+.playground{border:0;border-radius:18px;background:var(--ap-card);box-shadow:0 1px 3px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.04)}
+.pg-toolbar{border-bottom:1px solid var(--ap-hair)}
+.pg-tabs{background:#e8e8ed;border-radius:980px}
+.pg-tab{border-radius:980px}
+.pg-reset{border-radius:980px;border:1px solid var(--ap-line)}
+.ex-col{border:0;border-radius:14px;box-shadow:0 0 0 1px var(--ap-hair);background:var(--ap-card)}
+.ex-label{background:transparent;border-bottom:1px solid var(--ap-hair);letter-spacing:0;text-transform:none;color:var(--ap-muted)}
+.ex-col pre{background:transparent}
+.count{background:#e8e8ed;color:var(--ap-muted)}
+.ref{border-bottom:1px solid var(--ap-hair)}
+pre.bench{background:var(--ap-card);border:0;border-radius:14px;box-shadow:0 0 0 1px var(--ap-hair)}
+footer.site{margin-top:72px;padding-top:24px;border-top:1px solid var(--ap-hair);color:var(--ap-muted);font-size:13px}
+footer.site a{color:var(--ap-muted)}
+footer.site a:hover{color:var(--ap-ink)}
+
+@media (min-width:1280px){
+  :root{--ap-col:1120px}
+  .cards,.ap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .content{margin-left:0;padding:0 22px 72px}
+  .topbar{height:52px;background:rgba(245,245,247,.82);color:var(--ap-ink);border-bottom:1px solid var(--ap-hair);padding:0 12px}
+  .hero{padding:48px 0 4px;text-align:left}
+  .hero h1,.wrap>h1{font-size:44px}
+  .hero .lead,.lead{font-size:19px}
+  h2{font-size:28px}
+}
+@media (max-width:640px){
+  .cards,.ap-grid{grid-template-columns:1fr;gap:14px}
+  .card-link{min-height:176px}
+  .card-link .ap-card__art{min-height:104px}
+  .hero h1,.wrap>h1{font-size:38px}
+  .content{padding:0 16px 64px}
+  .ap-logo{width:56px;height:56px;margin-bottom:22px}
+}
+
+.hero .ap-logo{margin-top:0}
+.hero{padding-top:64px}

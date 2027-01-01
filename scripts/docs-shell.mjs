@@ -15,6 +15,35 @@ const PAGES = [
   ["benchmark.html", "Render benchmark", "guides"],
 ];
 
+
+// Apple-style concept: card grids get a centered icon from TK's icon set. Spots whose icon TK
+// has not supplied yet (Discord, Filters, Operators) keep an empty art area and show the label only.
+const CARD_ICONS = [
+  [/discord\.com/, null],
+  [/filters\.html/, null],
+  [/operators\.html/, null],
+  [/directives\.html/, "split"],
+  [/objects\.html/, "bag"],
+  [/schema\.html/, "settings"],
+  [/reference\/index\.html|reference\/$/, "book"],
+  [/spec\.html/, "contract"],
+  [/migration-from-liquid\.html/, "replace"],
+  [/#playground/, "terminal"],
+  [/benchmark\.html/, "stopwatch"],
+  [/github\.com/, "github"],
+  [/index\.html$/, "home"],
+];
+export function decorateCards(body) {
+  return body.replace(/<a class="card-link"([^>]*)>([\s\S]*?)<\/a>/g, (m, attrs, inner) => {
+    if (inner.includes("ap-card__art")) return m;
+    const href = (attrs.match(/href="([^"]+)"/) || [])[1] || "";
+    let icon;
+    for (const [re, name] of CARD_ICONS) { if (re.test(href)) { icon = name; break; } }
+    const art = '<span class="ap-card__art">' + (icon ? '<span class="ap-ico ap-i-' + icon + '" aria-hidden="true"></span>' : '') + '</span>';
+    return '<a class="card-link"' + attrs + '>' + art + inner + '</a>';
+  });
+}
+
 /** prefix: "" for docs/, "../" for docs/reference/ */
 // Canonical URL and JSON-LD for search engines and AI answers.
 function seoHead(current, title, description) {
@@ -63,6 +92,7 @@ ${seoHead(current, title, description)}<meta property="og:type" content="website
 <link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png">
 <link rel="stylesheet" href="${prefix}assets/docs.css">
 <link rel="stylesheet" href="${prefix}assets/reference.css">
+<link rel="stylesheet" href="${prefix}assets/apple.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -84,10 +114,10 @@ ${seoHead(current, title, description)}<meta property="og:type" content="website
 </aside>
 <main class="content" id="main">
 <div class="wrap">
-  <p class="eyebrow">Vendiac Solid 1.0</p>
+  <img class="ap-logo" src="${prefix}assets/solid-logo-black.png" width="1024" height="1024" alt="Vendiac Solid logo">
   <h1>${h1}</h1>
   <p class="lead">${lead}</p>
-${body}
+${decorateCards(body)}
   <footer class="site">
     <span>Vendiac Company Limited</span>
     <a href="https://github.com/Vendiac/solid">GitHub</a>

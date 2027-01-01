@@ -88,3 +88,21 @@
   dialog.addEventListener('close', function () { document.body.classList.remove('language-open'); triggers.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); });
   panel.addEventListener('click', function (e) { e.stopPropagation(); });
 })();
+
+// Apple-style concept: the sidebar is a drawer on every width. Close it from the backdrop or Escape.
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var side = document.getElementById('sidebar');
+  if (!btn || !side) return;
+  function sync() { document.body.classList.toggle('ap-nav-open', side.classList.contains('open')); }
+  btn.addEventListener('click', sync);
+  side.addEventListener('click', function (e) { if (e.target.closest('a')) { side.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); sync(); } });
+  document.addEventListener('click', function (e) {
+    if (!side.classList.contains('open')) return;
+    if (side.contains(e.target) || btn.contains(e.target)) return;
+    side.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); sync();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && side.classList.contains('open')) { side.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); sync(); btn.focus(); }
+  });
+})();
