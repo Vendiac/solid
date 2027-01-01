@@ -219,3 +219,16 @@ footer.site a:hover{color:var(--ap-ink)}
 
 .hero .ap-logo{margin-top:0}
 .hero{padding-top:64px}
+
+/* Equal mobile header padding on both sides */
+@media (max-width:640px){
+  .topbar{padding-left:16px;padding-right:16px}
+  .topbar .menu-btn{padding-left:0}
+  .topbar .site-header__language.lang-top{margin-right:-6px}
+}
+@media (max-width:340px){
+  .topbar{gap:8px}
+}
+/* Wrap long URLs and code text in localized pages and icon cards */
+.content p,.content .ap-intro,.card-link{overflow-wrap:anywhere}
+.content pre,.content pre *{overflow-wrap:normal}
